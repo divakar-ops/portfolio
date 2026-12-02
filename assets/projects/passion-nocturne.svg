@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="nocBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="50%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#030405"/>
+    </linearGradient>
+    <linearGradient id="neonStreak" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#F43F5E" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#nocBg)"/>
+
+  <!-- Medium Format 6x7 Film Negative Border -->
+  <g transform="translate(180, 50)">
+    <rect width="440" height="340" rx="4" fill="#0A0B0E" stroke="#222" stroke-width="3"/>
+    <!-- Film Rebate Sprocket Holes / Numbers -->
+    <text x="20" y="22" fill="#E2E8F0" font-family="monospace" font-size="11" opacity="0.6">KODAK TRI-X 400 &middot; 120 FILM</text>
+    <text x="360" y="22" fill="#D4AF37" font-family="monospace" font-size="11" opacity="0.8">FRAME 08</text>
+
+    <!-- Photo Frame (Silver Gelatin Tone) -->
+    <rect x="20" y="35" width="400" height="280" fill="#0E1017"/>
+
+    <!-- Victorian Gothic Architectural Silhouette (Kala Ghoda / Fort, Mumbai) -->
+    <path d="M 40 280 L 40 180 L 80 140 L 120 180 L 120 280 Z" fill="#07080B"/>
+    <path d="M 120 280 L 120 120 L 160 80 L 200 120 L 200 280 Z" fill="#050608"/>
+    <!-- Clock Tower Steeple -->
+    <polygon points="160,80 150,40 170,40" fill="#030406"/>
+    <!-- Archway -->
+    <path d="M 145 280 C 145 240, 175 240, 175 280 Z" fill="#1C1E2A"/>
+
+    <!-- Long Exposure Light Streaks (Passing Taxi & Neon Sign) -->
+    <path d="M 30 290 Q 200 250, 410 270" fill="none" stroke="url(#neonStreak)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 30 300 Q 220 265, 410 282" fill="none" stroke="#FDE047" stroke-width="2.5" opacity="0.75" stroke-linecap="round"/>
+    <path d="M 30 306 Q 240 275, 410 290" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.6" stroke-linecap="round"/>
+
+    <!-- Subtle Grain Texture Layer -->
+    <circle cx="280" cy="110" r="1.5" fill="#FFF" opacity="0.4"/>
+    <circle cx="340" cy="90" r="1" fill="#FFF" opacity="0.3"/>
+    <circle cx="90" cy="100" r="2" fill="#D4AF37" opacity="0.5"/>
+  </g>
+
+  <!-- Editorial Title Below -->
+  <text x="400" y="430" fill="#F7F5F0" font-family="'Cormorant Garamond', serif" font-size="26" font-style="italic" text-anchor="middle">Kala Ghoda Nocturnes</text>
+  <text x="400" y="455" fill="#9E9EA7" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" letter-spacing="0.25em" text-anchor="middle">NIGHT ARCHITECTURE &middot; ANALOG SILVER GELATIN ESSAYS &middot; 2024</text>
+</svg>

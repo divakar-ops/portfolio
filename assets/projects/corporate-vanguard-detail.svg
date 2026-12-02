@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="vgDetBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B08"/>
+      <stop offset="100%" stop-color="#101C15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#vgDetBg)"/>
+
+  <text x="60" y="60" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="22" font-weight="700">EDITORIAL PUBLICATION SPECIFICATION</text>
+  <text x="60" y="85" fill="#34D399" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="0.2em">140-PAGE CLOTHBOUND EDITION &middot; COLORPLAN SMOKE</text>
+  <line x1="60" y1="105" x2="740" y2="105" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+  <!-- Open Book Editorial Spread -->
+  <g transform="translate(60, 130)">
+    <!-- Spread Frame -->
+    <rect width="680" height="310" rx="8" fill="#14211B" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <line x1="340" y1="0" x2="340" y2="310" stroke="#000" stroke-width="3"/>
+    <line x1="341" y1="0" x2="341" y2="310" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- Left Page -->
+    <text x="40" y="55" fill="#34D399" font-family="'Cormorant Garamond', serif" font-size="22" font-style="italic">Executive Summary</text>
+    <line x1="40" y1="70" x2="160" y2="70" stroke="#34D399" stroke-width="1"/>
+    
+    <g fill="rgba(255,255,255,0.2)">
+      <rect x="40" y="90" width="250" height="4" rx="2"/>
+      <rect x="40" y="102" width="240" height="4" rx="2"/>
+      <rect x="40" y="114" width="245" height="4" rx="2"/>
+      <rect x="40" y="126" width="220" height="4" rx="2"/>
+      <rect x="40" y="150" width="250" height="4" rx="2"/>
+      <rect x="40" y="162" width="230" height="4" rx="2"/>
+      <rect x="40" y="174" width="240" height="4" rx="2"/>
+    </g>
+
+    <text x="40" y="235" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="32" font-weight="800">&euro;4.82B</text>
+    <text x="40" y="255" fill="#34D399" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600">CONSOLIDATED ASSETS UNDER DIRECT MANAGEMENT</text>
+
+    <!-- Right Page: Geometric Grid -->
+    <text x="380" y="55" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="14" font-weight="700">GLOBAL PORTFOLIO DISTRIBUTION</text>
+    <rect x="380" y="80" width="260" height="180" rx="6" fill="#0C1410" stroke="rgba(52,211,153,0.3)" stroke-width="1"/>
+
+    <!-- Bar Chart -->
+    <rect x="410" y="180" width="25" height="60" fill="#34D399"/>
+    <rect x="455" y="140" width="25" height="100" fill="#34D399"/>
+    <rect x="500" y="110" width="25" height="130" fill="#D4AF37"/>
+    <rect x="545" y="160" width="25" height="80" fill="#34D399"/>
+    <rect x="590" y="130" width="25" height="110" fill="#34D399"/>
+
+    <text x="500" y="100" fill="#D4AF37" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" text-anchor="middle">PEAK Q3</text>
+  </g>
+</svg>

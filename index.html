@@ -1,0 +1,3945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Divakar &mdash; Visual Designer &amp; Art Director</title>
+  <meta name="description" content="Portfolio of Divakar, a multidisciplinary graphic designer and art director specializing in brand identity systems, typography, and visual storytelling.">
+  <meta name="theme-color" content="#0A0A0C">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Divakar &mdash; Visual Designer &amp; Art Director">
+  <meta property="og:description" content="A scroll-driven narrative of identity, craft, and visual direction.">
+  <meta property="og:site_name" content="Divakar Studio">
+
+  <!-- Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0C'/%3E%3Cpath d='M22 16h12c8.8 0 16 6.2 16 16s-7.2 16-16 16H22V16zm7 25h5c5 0 9-3.6 9-9s-4-9-9-9h-5v18z' fill='%23D4AF37'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Plus Jakarta Sans (Body & Editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- GSAP 3 & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* Local Font Face: Momo Trust Display */
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      /* Palette: Quiet Luxury / Gallery Obsidian & Warm Alabaster */
+      --bg-dark: #0A0A0C;
+      --bg-surface: #141418;
+      --bg-surface-elevated: #1B1B22;
+      --bg-light: #F7F5F0;
+      --bg-light-dim: #EDE9E1;
+
+      --text-primary: #F7F5F0;
+      --text-muted: #9E9EA7;
+      --text-subtle: #686772;
+      --text-dark: #0A0A0C;
+
+      --accent-gold: #D4AF37;
+      --accent-gold-soft: rgba(212, 175, 55, 0.15);
+      --accent-gold-glow: rgba(212, 175, 55, 0.35);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.16);
+      --border-light: rgba(10, 10, 12, 0.08);
+
+      /* Typography */
+      --font-display: 'Momo Trust Display', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-serif: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+      /* Fluid Type Scale */
+      --fs-xs: clamp(0.72rem, 0.7rem + 0.15vw, 0.8rem);
+      --fs-sm: clamp(0.82rem, 0.78rem + 0.25vw, 0.95rem);
+      --fs-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.08rem);
+      --fs-md: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+      --fs-lg: clamp(1.4rem, 1.25rem + 0.9vw, 1.85rem);
+      --fs-xl: clamp(1.8rem, 1.5rem + 1.6vw, 2.75rem);
+      --fs-2xl: clamp(2.4rem, 1.9rem + 2.8vw, 4.4rem);
+      --fs-giant: clamp(3.2rem, 2.4rem + 4.8vw, 7.2rem);
+
+      /* Playing Cards Token Set */
+      --card-stock: #FAF8F5;
+      --card-crimson: #9B1E22;
+      --card-navy: #152A4A;
+      --card-gold: #C99726;
+      --card-ink: #111115;
+      --card-border: #E0D9CC;
+
+      /* Easing */
+      --ease-lux: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+      --duration-fast: 0.25s;
+      --duration-normal: 0.5s;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      text-size-adjust: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      overflow-x: clip;
+      cursor: default;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      line-height: 1.6;
+      background-color: var(--bg-dark);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+
+    :focus-visible {
+      outline: 1.5px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+
+    /* Subtle Film Grain Texture Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Minimal Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.4);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       2. REFINED NAVIGATION & PROGRESS
+       ========================================================================== */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: max(1.1rem, env(safe-area-inset-top)) clamp(1.15rem, 3.5vw, 2.5rem) 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      pointer-events: none;
+      transition: transform 0.4s var(--ease-lux);
+    }
+
+    .site-nav__brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-monogram {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      letter-spacing: 0.02em;
+      color: #0A0A0C;
+      transition: color 0.4s var(--ease-lux);
+    }
+
+    .brand-badge {
+      font-family: var(--font-body);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: #7A5B00;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 99px;
+    }
+
+    .site-nav__links {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: rgba(18, 18, 22, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.45rem 1.4rem;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      transition: opacity 0.4s var(--ease-lux), transform 0.4s var(--ease-lux);
+    }
+
+    .nav-item {
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--duration-fast);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover, .nav-item.is-active {
+      color: var(--text-primary);
+    }
+
+    .site-nav__actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .site-nav__cta {
+      pointer-events: auto;
+    }
+
+    .btn-lux {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.58rem 1.25rem;
+      border-radius: 99px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #0A0A0C;
+      color: #FFFFFF;
+      border: 1px solid transparent;
+      transition: all var(--duration-fast) var(--ease-lux);
+      white-space: nowrap;
+    }
+
+    .btn-lux:hover {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+    }
+
+    .nav-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 99px;
+      background: rgba(10, 10, 12, 0.08);
+      border: 1px solid rgba(10, 10, 12, 0.18);
+      color: #0A0A0C;
+      transition: background-color 0.3s var(--ease-lux), color 0.3s var(--ease-lux), border-color 0.3s var(--ease-lux);
+    }
+
+    .nav-menu-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .nav-menu-toggle .icon-close {
+      display: none;
+    }
+
+    .nav-menu-toggle[aria-expanded="true"] .icon-menu {
+      display: none;
+    }
+
+    .nav-menu-toggle[aria-expanded="true"] .icon-close {
+      display: block;
+    }
+
+    /* Mobile Slide-Down Navigation Drawer */
+    .mobile-nav-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(10, 10, 14, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5.5rem 1.75rem 2.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-lux), visibility 0.35s var(--ease-lux);
+    }
+
+    .mobile-nav-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 1rem 0.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.is-active {
+      color: var(--accent-gold);
+    }
+
+    .mobile-nav-num {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .mobile-nav-footer {
+      max-width: 420px;
+      width: 100%;
+      margin: 2rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .progress-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent-gold));
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       3. PINNED SCROLL STORY STAGE (HERO)
+       ========================================================================== */
+    .hero-pin-container {
+      position: relative;
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background-color: #FFFFFF;
+      color: #0A0A0C;
+    }
+
+    /* Ambient Subtle Stage Glow */
+    .stage-ambient-glow {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 65vw;
+      height: 65vw;
+      max-width: 900px;
+      max-height: 900px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Architectural Background Watermark */
+    .hero-bg-watermark {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3.2rem, 15vw, 16rem);
+      letter-spacing: 0.04em;
+      line-height: 0.85;
+      color: rgba(10, 10, 12, 0.045);
+      text-transform: uppercase;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Ground Floor Horizon Light */
+    .stage-floor-light {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 38vh;
+      background: radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.035) 0%, rgba(255, 255, 255, 0) 75%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* --------------------------------------------------------------------------
+       PORTRAIT SLOTS (USER SPEC: 80% SCREEN HEIGHT FROM BOTTOM CENTER)
+       -------------------------------------------------------------------------- */
+    .portrait-slot {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 80vh;
+      height: 80svh;
+      max-height: 80svh;
+      width: auto;
+      max-width: 85vw;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 10;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .portrait-figure-img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.65));
+      display: block;
+    }
+
+    #heroPortraitSlot .portrait-figure-img {
+      filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.10));
+    }
+
+    /* Realistic Soft Contact Floor Shadow */
+    .portrait-contact-shadow {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 75%;
+      height: 36px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9;
+      opacity: 0.8;
+    }
+
+    /* Realistic Studio Portrait Silhouette Fallback */
+    .portrait-placeholder-render {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .portrait-placeholder-render svg {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: 0.58;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    }
+
+    .portrait-upload-tag {
+      position: absolute;
+      bottom: 25%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 20, 26, 0.85);
+      border: 1px dashed var(--accent-gold);
+      backdrop-filter: blur(12px);
+      padding: 0.45rem 0.9rem;
+      border-radius: 99px;
+      font-size: var(--fs-xs);
+      color: var(--accent-gold);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      pointer-events: auto;
+      transition: all var(--duration-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    .portrait-upload-tag:hover {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      border-style: solid;
+    }
+
+    /* Hidden File Input for instant testing */
+    .hidden-file-input {
+      display: none;
+    }
+
+    /* --------------------------------------------------------------------------
+       EDITORIAL WHISPER BADGES (CLEAN, SOPHISTICATED FLOATING QUOTES)
+       -------------------------------------------------------------------------- */
+    .whisper-badge {
+      position: absolute;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(10, 10, 12, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 0.65rem 1.25rem;
+      border-radius: 99px;
+      font-family: var(--font-body);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: #0A0A0C;
+      letter-spacing: 0.01em;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .whisper-dot {
+      display: none;
+    }
+
+    .whisper-badge--gold {
+      background: rgba(255, 248, 230, 0.96);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #7A5B00;
+    }
+
+    /* Phase 2 Stage (After Silhouette Blackout) Whisper Badges */
+    .phase-two-stage .whisper-badge {
+      background: rgba(22, 22, 28, 0.85);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .phase-two-stage .whisper-badge--gold {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: rgba(212, 175, 55, 0.4);
+      color: #FFF3CC;
+    }
+
+    .whisper-badge--punchline {
+      font-family: var(--font-display);
+      font-size: var(--fs-md);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.85rem 1.85rem;
+      background: var(--text-primary);
+      color: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .whisper-badge--punchline .whisper-dot {
+      display: none;
+    }
+
+    /* Hero & Phase 2 Whisper Placement (Responsive via CSS) */
+    #whisper1 {
+      top: 10%;
+      left: calc(50% + clamp(110px, 15vw, 240px));
+    }
+
+    #whisper2 {
+      top: 22%;
+      left: calc(50% + clamp(130px, 18vw, 280px));
+      opacity: 0;
+    }
+
+    #whisperCurrent1 {
+      top: 14%;
+      left: calc(50% + clamp(90px, 14vw, 240px));
+      opacity: 0;
+      z-index: 35;
+    }
+
+    #whisperCurrent2 {
+      top: 18%;
+      right: calc(50% + clamp(90px, 14vw, 240px));
+      opacity: 0;
+      z-index: 35;
+    }
+
+    #whisperCurrent3 {
+      bottom: 10%;
+      left: 50%;
+      opacity: 0;
+      z-index: 40;
+    }
+
+    /* --------------------------------------------------------------------------
+       REALISTIC HUMAN SHADOW SILHOUETTES (CLOSING IN)
+       5 full-resolution silhouettes surrounding the hero child
+       -------------------------------------------------------------------------- */
+    .silhouettes-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 14;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .shadow-figure {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .shadow-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
+    }
+
+    .shadow-slot-1 .shadow-img { object-position: right top; }
+    .shadow-slot-2 .shadow-img { object-position: right bottom; }
+    .shadow-slot-4 .shadow-img { object-position: left bottom; }
+    .shadow-slot-5 .shadow-img { object-position: left top; }
+
+    /* Transform origins centered at each silhouette's body/pivot for realistic expansion */
+    .shadow-slot-1 { transform-origin: 83% 25%; }
+    .shadow-slot-2 { transform-origin: 78% 72%; }
+    .shadow-slot-4 { transform-origin: 24% 75%; }
+    .shadow-slot-5 { transform-origin: 15% 25%; }
+
+    /* The Crowd Whispers Layer (Positioned Above Each Silhouette's Head) */
+    .crowd-whispers-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 22;
+      pointer-events: none;
+    }
+
+    .shadow-whisper-badge {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(10, 10, 12, 0.2);
+      color: #0A0A0C;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Precise placement directly above each silhouette's head */
+    #cWhisper1 { top: 9%;  left: 83%; transform: translate(-50%, -100%); opacity: 0; }
+    #cWhisper2 { top: 46%; left: 77%; transform: translate(-50%, -100%); opacity: 0; }
+    #cWhisper4 { top: 49%; left: 24%; transform: translate(-50%, -100%); opacity: 0; }
+    #cWhisper5 { top: 10%; left: 15%; transform: translate(-50%, -100%); opacity: 0; }
+
+    /* Cinematic Blackout Overlay */
+    .cinematic-blackout {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Radial Reveal Glow for Second Phase */
+    .phase-two-glow {
+      display: none;
+    }
+
+    /* Phase 2 Stage (After Silhouette Scroll) - 100% Mathematically Centered */
+    .phase-two-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .jack-middle-figure,
+    .jack-flank-figure {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      pointer-events: none;
+      user-select: none;
+      line-height: 0;
+    }
+
+    .jack-middle-figure {
+      height: 80vh;
+      max-height: 80vh;
+      z-index: 22;
+    }
+
+    .jack-flank-figure {
+      height: 76.8vh;
+      max-height: 76.8vh;
+      z-index: 19;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .jack-flank--right {
+      height: 77.3vh;
+      max-height: 77.3vh;
+    }
+
+    .jack-middle-figure img,
+    .jack-flank-figure img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+      display: block;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+
+    /* Scroll Prompt Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      left: auto;
+      transform: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.4s var(--ease-lux);
+    }
+
+    .scroll-indicator__text {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      text-align: center;
+    }
+
+    .scroll-indicator__line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--accent-gold), transparent);
+      animation: scrollPulse 2.2s infinite ease-in-out;
+    }
+
+    .scroll-indicator__arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: arrowBounce 1.8s infinite ease-in-out;
+    }
+
+    .scroll-indicator__arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-gold);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.3; transform-origin: top; }
+      50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.5; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       PRACTICE PROFILE & DESIGN STATEMENT (ABOVE CARDS)
+       ========================================================================== */
+    .profile-statement-section {
+      position: relative;
+      width: 100%;
+      background: #0A0A0C;
+      padding: clamp(3.75rem, 8.5vw, 8.5rem) clamp(1.15rem, 4vw, 4rem);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .statement-ambient-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(850px, 92vw);
+      height: min(420px, 60vh);
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 45%, transparent 75%);
+      pointer-events: none;
+      filter: blur(40px);
+    }
+
+    .statement-container {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(2rem, 3.5vw, 3.2rem);
+    }
+
+    .statement-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .statement-kicker {
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .statement-live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 99px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #FFF3CC;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .live-status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 10px #4ADE80;
+      animation: statusBlink 2.4s infinite ease-in-out;
+    }
+
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .statement-lead {
+      font-family: var(--font-body);
+      font-size: clamp(1.12rem, 2.1vw + 0.45rem, 2.35rem);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      text-align: justify;
+      text-justify: inter-word;
+      text-align-last: left;
+      margin: 0;
+    }
+
+    .word-token {
+      display: inline-block;
+      opacity: 0.22;
+      transform: translateY(4px);
+      transition: color 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+      will-change: opacity, transform;
+      cursor: default;
+    }
+
+    .word-token--highlight {
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .word-token.is-hovered {
+      transform: translateY(-2px) scale(1.04);
+      color: #FFFFFF !important;
+      text-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
+    }
+
+    .statement-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(20, 20, 26, 0.6);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+      transition: all 0.35s var(--ease-lux);
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: rgba(26, 26, 34, 0.85);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 175, 55, 0.15);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pillar-symbol {
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .pillar-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .pillar-desc {
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       4. SECTION 2: THE DECK OF CARDS (REAL PLAYING CARDS)
+       ========================================================================== */
+    .deck-section {
+      position: relative;
+      width: 100%;
+      background: #0E0E12;
+      min-height: 100vh;
+      color: var(--text-primary);
+    }
+
+    .deck-stage {
+      --deck-card-w: clamp(190px, 18vw, 255px);
+      --deck-center-y: calc(50% + clamp(25px, 5vh, 60px));
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      background: radial-gradient(circle at 50% 50%, #171720 0%, #0A0A0E 80%);
+    }
+
+    .deck-section-header {
+      position: absolute;
+      /* Keep the pinned section header clear of the fixed site navigation */
+      top: clamp(5.5rem, 9vh, 7rem);
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      width: 92%;
+      max-width: 640px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .deck-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--fs-2xl);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .deck-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--fs-base);
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       REALISTIC PLAYING CARD ARCHITECTURE (USPCC / LUXURY SPEC)
+       -------------------------------------------------------------------------- */
+    .cards-arena {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    /* Physical Table Cast Shadows */
+    .card-table-shadow {
+      position: absolute;
+      width: clamp(220px, 34vw, 420px);
+      height: clamp(64px, 11vh, 120px);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 72%);
+      border-radius: 50%;
+      top: calc(var(--deck-center-y) + clamp(110px, 17vh, 190px));
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(10px);
+    }
+
+    /* Physical Layered Deck Stack (Simulates 52 compressed playing cards) */
+    .physical-deck-stack {
+      position: absolute;
+      top: var(--deck-center-y);
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--deck-card-w);
+      aspect-ratio: 2.5 / 3.5;
+      z-index: 5;
+      pointer-events: none;
+      border-radius: 10px;
+      background: #FDFBF7;
+      /* Realistic 3D card deck edge striations representing 52 individual ivory sheets */
+      box-shadow:
+        0 1px 0 #EDE6D8,
+        0 2px 0 #DDD5C2,
+        0 3px 0 #ECE5D6,
+        0 4px 0 #D3CAB6,
+        0 5px 0 #ECE5D6,
+        0 6px 0 #CBC1AB,
+        0 7px 0 #EBE4D4,
+        0 8px 0 #C2B79F,
+        0 9px 0 #EBE4D4,
+        0 10px 0 #BAAF95,
+        0 11px 0 #E9E2D2,
+        0 12px 0 #B0A58B,
+        0 13px 0 #E9E2D2,
+        0 14px 0 #A69B81,
+        0 15px 0 #9E9379,
+        0 26px 55px -6px rgba(0, 0, 0, 0.9),
+        0 12px 24px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    .physical-deck-stack::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(0,0,0,0.2) 100%);
+      pointer-events: none;
+    }
+
+    .deck-stack-sheet {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: #FAF8F2;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .deck-stack-sheet:nth-child(1) { transform: translate(0, 0) rotate(-0.2deg); }
+    .deck-stack-sheet:nth-child(2) { transform: translate(0.4px, 1.5px) rotate(0.25deg); }
+    .deck-stack-sheet:nth-child(3) { transform: translate(-0.4px, 3px) rotate(-0.1deg); }
+    .deck-stack-sheet:nth-child(4) { transform: translate(0, 4.5px) rotate(0.1deg); }
+    .deck-stack-sheet:nth-child(5) {
+      transform: translate(0, 6px) rotate(0deg);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Individual Interactive Playing Card */
+    .real-card-wrapper {
+      position: absolute;
+      top: var(--deck-center-y);
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--deck-card-w);
+      aspect-ratio: 2.5 / 3.5;
+      z-index: 12;
+      perspective: 1200px;
+      cursor: pointer;
+      will-change: transform;
+    }
+
+    .real-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      transform-style: preserve-3d;
+      transition: box-shadow 0.35s var(--ease-soft);
+      /* Real playing card edge bevel and multi-layer physical shadow */
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.95) inset,
+        0 1px 1px rgba(255, 255, 255, 0.85) inset,
+        0 -1px 1px rgba(0, 0, 0, 0.28) inset,
+        0 25px 50px -8px rgba(0, 0, 0, 0.55),
+        0 12px 22px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    .real-card-wrapper:hover .real-card-inner {
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 1) inset,
+        0 2px 2px rgba(255, 255, 255, 0.95) inset,
+        0 -1px 2px rgba(0, 0, 0, 0.35) inset,
+        0 38px 75px -12px rgba(0, 0, 0, 0.7),
+        0 18px 32px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    .real-card-face,
+    .real-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* Full Realistic Card Render Image */
+    .card-rendered-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Back of Card: Luxury Guilloche Intricate Pattern with Monogram */
+    .real-card-back {
+      background: #09090D;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      z-index: 2;
+    }
+
+    .card-back-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      border: 1px solid #C89828;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090D;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px #FAF8F2 inset;
+    }
+
+    /* Face of Card: Real French Pattern Court Jack */
+    .real-card-face {
+      background-color: #FAF8F2;
+      color: #111116;
+      border: 1px solid #E2D9C8;
+      border-radius: 10px;
+      transform: rotateY(180deg);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Authentic Air-Cushion Embossed Linen Texture Simulation */
+    .card-linen-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0.18;
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.18) 12%, transparent 14%),
+        radial-gradient(rgba(255, 255, 255, 0.8) 12%, transparent 14%);
+      background-size: 3px 3px;
+      background-position: 0 0, 1.5px 1.5px;
+    }
+
+    /* Card Dynamic Light Sheen */
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.06) 100%);
+      opacity: 0.6;
+      mix-blend-mode: soft-light;
+      z-index: 15;
+    }
+
+    .card-inner-gilded-border {
+      position: absolute;
+      inset: 6px;
+      border: 1.5px solid #C89828;
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 4;
+      box-shadow: 0 0 0 1.5px #FAF8F2 inset, 0 0 0 2.5px #E8DEC9 inset;
+    }
+
+    .card-corner-index {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.95;
+      font-family: 'Momo Trust Display', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+      z-index: 8;
+      user-select: none;
+      letter-spacing: 0.02em;
+    }
+
+    .card-corner-index--tl { top: 7px; left: 8px; }
+    .card-corner-index--br { bottom: 7px; right: 8px; transform: rotate(180deg); }
+
+    .card-pip {
+      font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+      margin-top: 1px;
+      line-height: 1;
+    }
+
+    .suit-spades { color: #16161C; }
+    .suit-hearts { color: #B3191F; }
+
+    /* Center Double-Ended Court Figure Slot */
+    .card-court-figure {
+      position: absolute;
+      inset: 22px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    /* Authentic Gilded Engraved Waist Banner */
+    .card-waist-ribbon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 16px);
+      background: #FAF8F2;
+      color: #121217;
+      border: 1.5px solid #C89828;
+      box-shadow:
+        0 0 0 1px #FAF8F2 inset,
+        0 2px 6px rgba(0, 0, 0, 0.25);
+      padding: clamp(2.5px, 0.6vw, 4px) clamp(4px, 0.8vw, 6px);
+      text-align: center;
+      z-index: 9;
+      border-radius: 2px;
+    }
+
+    .card-waist-ribbon--crimson {
+      border-color: #B3191F;
+    }
+
+    .card-waist-ribbon--diamonds {
+      border-color: #C89828;
+    }
+
+    .card-waist-ribbon span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.52rem, 1.35vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: clamp(0.05em, 0.1vw, 0.12em);
+      text-transform: uppercase;
+      display: block;
+      white-space: nowrap;
+      color: #111116;
+    }
+
+    .card-waist-ribbon--crimson span {
+      color: #B3191F;
+    }
+
+    .card-waist-ribbon--diamonds span {
+      color: #966C0C;
+    }
+
+    .card-view-hint {
+      position: absolute;
+      bottom: -44px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(22, 22, 28, 0.9);
+      border: 1px solid var(--border-medium);
+      backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease-lux);
+      z-index: 20;
+    }
+
+    .real-card-wrapper:hover .card-view-hint {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .deck-touch-cue {
+      position: absolute;
+      bottom: clamp(1rem, 3.5vh, 2.25rem);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(20, 20, 26, 0.72);
+      border: 1px solid var(--border-subtle);
+      padding: 0.4rem 1rem;
+      border-radius: 99px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 15;
+      display: none;
+    }
+
+    @media (hover: none), (max-width: 900px) {
+      .deck-touch-cue {
+        display: inline-flex;
+        align-items: center;
+      }
+      .card-view-hint {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       5. WIDE PROJECT CASE STUDY MODAL
+       ========================================================================== */
+    .project-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      overflow-y: auto;
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .project-modal-backdrop.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .project-modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 1320px;
+      max-height: 70vh;
+      margin: 10vh auto;
+      background: #111114;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 0.45s var(--ease-lux), opacity 0.45s var(--ease-lux);
+    }
+
+    .project-modal-backdrop.is-active .project-modal-panel {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(17, 17, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .modal-category-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .modal-suit-emblem {
+      font-size: 1.3rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .modal-title-wrap h3 {
+      font-family: var(--font-display);
+      font-size: var(--fs-base);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .modal-title-wrap p {
+      font-family: var(--font-body);
+      font-size: var(--fs-xs);
+      font-weight: 400;
+      color: var(--text-subtle);
+    }
+
+    .modal-close-trigger {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .modal-close-trigger:hover {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .modal-grid-body {
+      padding: 2rem 2.5rem 2.5rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .work-item-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .work-item-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .work-item-card__visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0A0A0C;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-item-card__body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .work-item-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--text-subtle);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .work-item-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-base);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .work-item-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-subtle);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .work-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    @media (max-width: 860px) {
+      .project-modal-panel {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        max-height: none;
+      }
+      .modal-head {
+        padding: 0.9rem 1.25rem;
+      }
+      .modal-grid-body {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+      }
+    }
+
+    .work-tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text-subtle);
+    }
+
+    /* ==========================================================================
+       6. SECTION 3: EDITORIAL CONTACT & COLOPHON
+       ========================================================================== */
+    .contact-section {
+      position: relative;
+      width: 100%;
+      background: #08080A;
+      color: var(--text-primary);
+      padding: clamp(4.5rem, 12vh, 10rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 6vh, 4rem);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .contact-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(2.5rem, 7vw, 6rem);
+      align-items: start;
+    }
+
+    .contact-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .contact-lead {
+      font-size: var(--fs-base);
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .direct-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .direct-link-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--font-display);
+      font-size: var(--fs-md);
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .direct-link-row a {
+      border-bottom: 1px solid var(--accent-gold);
+      transition: color var(--duration-fast);
+    }
+    .direct-link-row a:hover {
+      color: var(--accent-gold);
+    }
+
+    .socials-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #14141A;
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 0.45rem 1rem;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all var(--duration-fast);
+    }
+
+    .social-pill:hover {
+      background: var(--text-primary);
+      color: var(--bg-dark);
+      border-color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .contact-form-panel {
+      background: #121217;
+      border: 1px solid var(--border-medium);
+      border-radius: 20px;
+      padding: clamp(1.35rem, 4vw, 3rem);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      min-width: 0;
+    }
+
+    .contact-form-panel h3 {
+      font-family: var(--font-display);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-form-panel p {
+      font-family: var(--font-body);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .luxury-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .luxury-label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .luxury-input, .luxury-textarea {
+      width: 100%;
+      font-family: inherit;
+      background: #181820;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: max(16px, var(--fs-sm));
+      color: var(--text-primary);
+      transition: all var(--duration-fast);
+    }
+
+    .luxury-input:focus, .luxury-textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      background: #1C1C26;
+      box-shadow: 0 0 12px var(--accent-gold-soft);
+    }
+
+    .luxury-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      border-radius: 8px;
+      background: var(--accent-gold);
+      color: #0A0A0C;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all var(--duration-fast) var(--ease-lux);
+    }
+
+    .btn-submit:hover {
+      background: #E8C34E;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    }
+
+    .form-success-alert {
+      display: none;
+      padding: 1.25rem;
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold);
+      border-radius: 8px;
+      color: #FFF2CC;
+      font-size: var(--fs-sm);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .colophon-footer {
+      max-width: 1140px;
+      margin: clamp(4rem, 8vh, 7rem) auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: var(--fs-xs);
+      color: var(--text-subtle);
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .site-nav__links {
+        gap: 1.1rem;
+        padding: 0.42rem 1.05rem;
+      }
+      .nav-item {
+        font-size: 0.72rem;
+      }
+      .deck-stage {
+        --deck-card-w: clamp(170px, 24vw, 220px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .profile-statement-section {
+        /* Clear the fixed navigation on small/medium screens */
+        padding-top: 5.5rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .contact-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .statement-lead {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .site-nav__links {
+        display: none;
+      }
+      .nav-menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    /* Portrait / tall viewports: keep exact desktop spatial positions scaled cleanly */
+    @media (max-aspect-ratio: 6/5) {
+      .hero-bg-watermark {
+        top: auto;
+        bottom: calc(min(70svh, 94vw) - 0.18em);
+        font-size: clamp(3.1rem, 15.5vw, 15rem);
+      }
+
+      .portrait-slot {
+        height: min(70svh, 94vw);
+        max-height: min(70svh, 94vw);
+        width: 100%;
+        max-width: 100vw;
+        left: 0;
+        right: 0;
+        transform: none;
+      }
+
+      #whisper1 {
+        top: -1%;
+        right: 3.5%;
+        left: auto;
+      }
+
+      #whisper2 {
+        top: 10%;
+        right: 3.5%;
+        left: auto;
+      }
+
+      .shadow-figure {
+        inset: auto;
+        width: 118vw;
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+
+      .shadow-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .shadow-slot-1 { top: 14%; right: -4vw; transform-origin: 88% 36%; }
+      .shadow-slot-2 { bottom: 0; right: -17vw; transform-origin: 84% 76%; }
+      .shadow-slot-4 { bottom: 0; left: -17vw; transform-origin: 16% 76%; }
+      .shadow-slot-5 { top: 13%; left: -4vw; transform-origin: 12% 36%; }
+
+      /* Soften the lower edge of the top silhouettes so their cropped
+         shoulders fade instead of ending in a hard horizontal cut. */
+      .shadow-slot-1,
+      .shadow-slot-5 {
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 46%, transparent 96%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 46%, transparent 96%);
+      }
+
+      /* Keep all crowd whispers in the clear band above the portrait so
+         they never sit on the child's face on narrow screens. */
+      #cWhisper5 { top: max(84px, 10%); left: 3%; right: auto; bottom: auto; transform: none; }
+      #cWhisper1 { top: max(84px, 13%); right: 3%; left: auto; bottom: auto; transform: none; }
+      #cWhisper4 { top: auto; bottom: calc(30.3vw + 8px); left: 3%; right: auto; transform: none; }
+      #cWhisper2 { top: auto; bottom: calc(31.9vw + 8px); right: 3%; left: auto; transform: none; }
+
+      .jack-middle-figure {
+        height: min(72svh, 134vw);
+        max-height: min(72svh, 134vw);
+      }
+
+      .jack-flank-figure {
+        height: min(68svh, 124vw);
+        max-height: min(68svh, 124vw);
+      }
+
+      .jack-flank--right {
+        height: min(68.5svh, 125vw);
+        max-height: min(68.5svh, 125vw);
+      }
+
+      #whisperCurrent1 {
+        top: auto;
+        bottom: calc(min(72svh, 134vw) - 1.5svh);
+        left: auto;
+        right: 3%;
+        max-width: 40vw;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+      }
+
+      #whisperCurrent2 {
+        top: auto;
+        bottom: calc(min(68svh, 124vw) + 1.5svh);
+        right: auto;
+        left: 3%;
+      }
+
+      #whisperCurrent3 {
+        bottom: 8%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .deck-stage {
+        --deck-card-w: clamp(134px, 37vw, 175px);
+        --deck-center-y: calc(50% + clamp(18px, 4vh, 40px));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .whisper-badge {
+        font-size: clamp(0.64rem, 2.7vw, 0.78rem);
+        padding: 0.36rem 0.75rem;
+        max-width: calc(100vw - 1.5rem);
+      }
+      .whisper-badge--punchline {
+        font-size: clamp(0.84rem, 3.6vw, 1.02rem);
+        padding: 0.6rem 1.2rem;
+      }
+      /* Lift the opening whispers above the portrait so they never sit on the face */
+      #whisper1 {
+        top: auto;
+        bottom: calc(100% + 3.2rem);
+        right: 1rem;
+        left: auto;
+      }
+      #whisper2 {
+        top: auto;
+        bottom: calc(100% + 0.5rem);
+        right: 1rem;
+        left: auto;
+      }
+      /* Crowd whispers stay in the clear band above the portrait on phones;
+         tablets (601px+) keep the original edge placement. */
+      #cWhisper5 {
+        top: max(84px, 10%);
+        bottom: auto;
+        left: 3%;
+        right: auto;
+        transform: none;
+      }
+      #cWhisper1 {
+        top: max(84px, 13%);
+        bottom: auto;
+        right: 3%;
+        left: auto;
+        transform: none;
+      }
+      #cWhisper4 {
+        top: 22%;
+        bottom: auto;
+        left: 3%;
+        right: auto;
+        transform: none;
+      }
+      #cWhisper2 {
+        top: max(30%, 250px);
+        bottom: auto;
+        right: 3%;
+        left: auto;
+        transform: none;
+      }
+      .scroll-indicator {
+        bottom: 1rem;
+        right: 0.9rem;
+        gap: 0.35rem;
+        padding: 0.45rem 0.55rem;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(10, 10, 12, 0.08);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+      .scroll-indicator__line {
+        height: 24px;
+      }
+      .colophon-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+        margin-top: 3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .shadow-whisper-badge {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+        max-width: 41vw;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .btn-lux {
+        padding: 0.5rem 0.95rem;
+      }
+      .whisper-badge {
+        font-size: 0.64rem;
+        padding: 0.32rem 0.64rem;
+      }
+    }
+
+    /* Short Landscape Viewports (e.g. mobile landscape) */
+    @media (max-height: 560px) and (orientation: landscape) {
+      .site-nav {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+      .hero-bg-watermark {
+        top: 14%;
+        bottom: auto;
+      }
+      .portrait-slot {
+        height: 76svh;
+        max-height: 76svh;
+        width: auto;
+        max-width: 80vw;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+      }
+      .whisper-badge {
+        font-size: 0.72rem;
+        padding: 0.35rem 0.75rem;
+      }
+      #whisper1 {
+        top: 12%;
+        bottom: auto;
+        left: calc(50% + clamp(75px, 13vw, 160px));
+        right: auto;
+      }
+      #whisper2 {
+        top: 26%;
+        bottom: auto;
+        left: calc(50% + clamp(85px, 15vw, 180px));
+        right: auto;
+      }
+      #cWhisper1, #cWhisper5 { top: 14%; }
+      #cWhisper2 { top: 52%; }
+      #cWhisper4 { top: 54%; }
+      .jack-middle-figure {
+        height: 76svh;
+        max-height: 76svh;
+      }
+      .jack-flank-figure {
+        height: 72svh;
+        max-height: 72svh;
+      }
+      .jack-flank--right {
+        height: 72.5svh;
+        max-height: 72.5svh;
+      }
+      #whisperCurrent1 {
+        top: 14%;
+        bottom: auto;
+        left: calc(50% + clamp(70px, 12vw, 150px));
+        right: auto;
+      }
+      #whisperCurrent2 {
+        top: 22%;
+        bottom: auto;
+        right: calc(50% + clamp(70px, 12vw, 150px));
+        left: auto;
+      }
+      #whisperCurrent3 {
+        bottom: 5%;
+        padding: 0.45rem 1rem;
+        font-size: 0.85rem;
+      }
+      .scroll-indicator {
+        bottom: 0.75rem;
+        right: 1rem;
+        gap: 0.25rem;
+      }
+      .scroll-indicator__line {
+        height: 18px;
+      }
+      .deck-stage {
+        --deck-card-w: clamp(105px, 24vh, 160px);
+        --deck-center-y: calc(50% + 42px);
+      }
+      .card-waist-ribbon {
+        width: calc(100% - 10px);
+        padding: 2px 3px;
+      }
+      .card-waist-ribbon span {
+        font-size: 0.44rem;
+        letter-spacing: 0.04em;
+      }
+      .deck-section-header {
+        top: 4rem;
+      }
+      .deck-title {
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+      }
+      .deck-subtitle {
+        font-size: 0.82rem;
+        margin-top: 0.2rem;
+      }
+      .deck-touch-cue {
+        bottom: 0.5rem;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.68rem;
+      }
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Film Grain Atmosphere Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Smooth Story Progress Line -->
+  <div class="progress-line" id="storyProgress" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-nav">
+    <a href="#heroStoryWrapper" class="site-nav__brand" aria-label="Divakar Portfolio Home">
+      <span class="brand-monogram">Divakar</span>
+    </a>
+    <nav class="site-nav__links" aria-label="Main Navigation">
+      <a href="#heroStoryWrapper" class="nav-item is-active">01 Narrative</a>
+      <a href="#workDeck" class="nav-item">02 Archive</a>
+      <a href="projects.html" class="nav-item">03 Projects</a>
+      <a href="#contactColophon" class="nav-item">04 Connect</a>
+    </nav>
+    <div class="site-nav__actions">
+      <div class="site-nav__cta">
+        <a href="assets/Divakar-Resume.pdf" download="Divakar-Resume.pdf" class="btn-lux" aria-label="Download Resume">
+          Resume
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <button type="button" class="nav-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+      <a href="#heroStoryWrapper" class="mobile-nav-link is-active">
+        <span>Narrative</span>
+        <span class="mobile-nav-num">01</span>
+      </a>
+      <a href="#workDeck" class="mobile-nav-link">
+        <span>The Archive Deck</span>
+        <span class="mobile-nav-num">02</span>
+      </a>
+      <a href="projects.html" class="mobile-nav-link">
+        <span>Projects Cylinder</span>
+        <span class="mobile-nav-num">03</span>
+      </a>
+      <a href="#contactColophon" class="mobile-nav-link">
+        <span>Connect</span>
+        <span class="mobile-nav-num">04</span>
+      </a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <span>Visual Designer &amp; Art Director</span>
+      <a href="assets/Divakar-Resume.pdf" download="Divakar-Resume.pdf" style="color: var(--accent-gold); font-weight: 600;">Download Resume &darr;</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ========================================================================
+         SECTION 1: THE PINNED SCROLL-STORY (ORIGIN NARRATIVE)
+         ======================================================================== -->
+    <div class="hero-pin-container" id="heroStoryWrapper">
+      <section class="hero-stage" id="heroStage" aria-label="Divakar's Narrative Story">
+
+        <!-- Atmosphere Lighting & Watermark -->
+        <div class="stage-ambient-glow" aria-hidden="true"></div>
+        <div class="hero-bg-watermark" aria-hidden="true">DIVAKAR</div>
+        <div class="stage-floor-light" aria-hidden="true"></div>
+
+        <!-- Radial Lighting for Phase Two Reveal -->
+        <div class="phase-two-glow" id="phaseTwoGlow" aria-hidden="true"></div>
+
+        <!-- --------------------------------------------------------------------
+             PORTRAIT 1: INITIAL / LANDING PHOTO
+             USER SPEC: Bottom center, covering 80% screen height vertically
+             -------------------------------------------------------------------- -->
+        <div class="portrait-slot" id="heroPortraitSlot">
+          <div class="portrait-placeholder-render" id="portraitSlot1Content">
+            <img src="assets/hero-photo.png" alt="Childhood portrait of Divakar" class="portrait-figure-img">
+          </div>
+          <div class="portrait-contact-shadow" aria-hidden="true"></div>
+
+          <!-- Whisper 0: "Hi, I am Divakar" -->
+          <div class="whisper-badge" id="whisper1">
+            <span>Hi, I am Divakar</span>
+          </div>
+
+          <!-- Whisper 1: "and I am a…" -->
+          <div class="whisper-badge whisper-badge--gold" id="whisper2">
+            <span>and I am a&hellip;</span>
+          </div>
+        </div>
+
+        <!-- --------------------------------------------------------------------
+             PORTRAIT 2: CURRENT DIVAKAR (AFTER SILHOUETTE SCROLL) & JACK OF ALL TRADES
+             Centered Stage: Middle Image centered, Left & Right emerging on Step 7
+             -------------------------------------------------------------------- -->
+        <div class="phase-two-stage" id="phaseTwoStage" aria-hidden="true">
+          <!-- Left Flanking Figure (emerges from behind middle on Step 7) -->
+          <div class="jack-flank-figure jack-flank--left" id="jackFigureLeft">
+            <img src="assets/left-cutout.png" alt="Divakar alternate craft" class="portrait-figure-img">
+          </div>
+
+          <!-- Right Flanking Figure (emerges from behind middle on Step 7) -->
+          <div class="jack-flank-figure jack-flank--right" id="jackFigureRight">
+            <img src="assets/right-cutout.png" alt="Divakar alternate craft" class="portrait-figure-img">
+          </div>
+
+          <!-- Middle Center Figure (covers 80% screen height vertically) -->
+          <div class="jack-middle-figure" id="jackFigureMiddle">
+            <img src="assets/middle-cutout.png" alt="Divakar current portrait" class="portrait-figure-img">
+            <div class="portrait-contact-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Reveal Whisper: "a self-taught graphic designer" -->
+          <div class="whisper-badge whisper-badge--gold" id="whisperCurrent1">
+            <span>a self-taught graphic designer</span>
+          </div>
+
+          <!-- Whisper: "and also…" -->
+          <div class="whisper-badge" id="whisperCurrent2">
+            <span>and also&hellip;</span>
+          </div>
+
+          <!-- Punchline Whisper: "A JACK OF ALL TRADES" -->
+          <div class="whisper-badge whisper-badge--punchline" id="whisperCurrent3">
+            <span>A JACK OF ALL TRADES</span>
+          </div>
+        </div>
+
+        <!-- --------------------------------------------------------------------
+             REALISTIC HUMAN SHADOW SILHOUETTES (CLOSING IN)
+             5 silhouettes that appear one by one with advice above their heads
+             -------------------------------------------------------------------- -->
+        <div class="silhouettes-stage" id="silhouettesLayer" aria-hidden="true">
+          <div class="shadow-figure shadow-slot-1" id="shadowSil1">
+            <img src="assets/Shadow-1.png" alt="Doctor shadow silhouette" class="shadow-img" draggable="false">
+          </div>
+          <div class="shadow-figure shadow-slot-2" id="shadowSil2">
+            <img src="assets/Shadow-2.png" alt="Engineer shadow silhouette" class="shadow-img" draggable="false">
+          </div>
+          <div class="shadow-figure shadow-slot-4" id="shadowSil4">
+            <img src="assets/Shadow-4.png" alt="Lawyer shadow silhouette" class="shadow-img" draggable="false">
+          </div>
+          <div class="shadow-figure shadow-slot-5" id="shadowSil5">
+            <img src="assets/Shadow-5.png" alt="Accountant shadow silhouette" class="shadow-img" draggable="false">
+          </div>
+        </div>
+
+        <!-- --------------------------------------------------------------------
+             THE ELDERS' ADVICE WHISPERS (ABOVE EACH SILHOUETTE'S HEAD)
+             -------------------------------------------------------------------- -->
+        <div class="crowd-whispers-stage" id="crowdWhispersLayer">
+          <!-- Above Shadow-1 head (top right) -->
+          <div class="whisper-badge shadow-whisper-badge" id="cWhisper1">
+            <span>“Become a Doctor.”</span>
+          </div>
+          <!-- Above Shadow-2 head (bottom right) -->
+          <div class="whisper-badge shadow-whisper-badge" id="cWhisper2">
+            <span>“Engineering is the secure path.”</span>
+          </div>
+          <!-- Above Shadow-4 head (bottom left) -->
+          <div class="whisper-badge shadow-whisper-badge" id="cWhisper4">
+            <span>“Practice Corporate Law.”</span>
+          </div>
+          <!-- Above Shadow-5 head (top left) -->
+          <div class="whisper-badge shadow-whisper-badge" id="cWhisper5">
+            <span>“Chartered Accountancy.”</span>
+          </div>
+        </div>
+
+        <!-- Cinematic Blackout Layer -->
+        <div class="cinematic-blackout" id="stageBlackout" aria-hidden="true"></div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" id="scrollHint">
+          <span class="scroll-indicator__text">Scroll to<br>uncover</span>
+          <div class="scroll-indicator__line"></div>
+          <div class="scroll-indicator__arrow">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ========================================================================
+         SECTION: PRACTICE PROFILE & DESIGN STATEMENT (ABOVE CARDS)
+         ======================================================================== -->
+    <section class="profile-statement-section" id="profileStatement" aria-label="Professional Profile and Vision">
+      <div class="statement-ambient-glow" aria-hidden="true"></div>
+      <div class="statement-container">
+        <p class="statement-lead" id="statementLead">
+          An experienced Graphic Designer with over a year of expertise in creating engaging content for platforms like Instagram, LinkedIn, and Facebook, designing logos, brochures, and motion graphics, and effectively communicating with clients to understand their vision and deliver tailored creative solutions.
+        </p>
+
+        <!-- Tactile Craft Matrix -->
+        <div class="statement-pillars">
+          <div class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-symbol">&diams;</span>
+              <span class="pillar-label">Social Content</span>
+            </div>
+            <p class="pillar-desc">Engaging, audience-tested creative systems designed for Instagram, LinkedIn &amp; Facebook.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-symbol">&diams;</span>
+              <span class="pillar-label">Brand &amp; Collateral</span>
+            </div>
+            <p class="pillar-desc">Distinctive logos, editorial brochures, and tactile brand collateral with lasting presence.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-symbol">&diams;</span>
+              <span class="pillar-label">Motion Graphics</span>
+            </div>
+            <p class="pillar-desc">Dynamic animated visuals and tailored creative solutions aligned with client visions.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: THE DECK OF CARDS (TWO REAL PLAYING CARDS)
+         ======================================================================== -->
+    <section class="deck-section" id="workDeck" aria-label="Portfolio Commissions">
+      <div class="deck-stage" id="deckStage">
+
+        <!-- Ambient Section Header -->
+        <div class="deck-section-header">
+          <div class="section-eyebrow">
+            <span>02 / The Archive</span>
+          </div>
+          <h2 class="deck-title">Pick a card.</h2>
+          <p class="deck-subtitle">Two distinct halves of craft, dealt straight from the deck.</p>
+        </div>
+
+        <!-- Arena containing the realistic physical deck & cards -->
+        <div class="cards-arena">
+
+          <!-- Realistic Soft Table Cast Shadow -->
+          <div class="card-table-shadow" aria-hidden="true"></div>
+
+          <!-- Physical Stacked Card Deck (Layered Thickness) -->
+          <div class="physical-deck-stack" aria-hidden="true">
+            <div class="deck-stack-sheet"></div>
+            <div class="deck-stack-sheet"></div>
+            <div class="deck-stack-sheet"></div>
+            <div class="deck-stack-sheet"></div>
+            <div class="deck-stack-sheet">
+              <div class="real-card-back" style="border:none;">
+                <img src="assets/deck-back.png" alt="Playing Card Deck Back" class="card-rendered-img">
+              </div>
+            </div>
+          </div>
+
+          <!-- ------------------------------------------------------------------
+               CARD 1: CLASSIC JACK OF DIAMONDS (CORPORATE WORK)
+               ------------------------------------------------------------------ -->
+          <div class="real-card-wrapper" id="cardSpades" role="button" tabindex="0" aria-label="Classic Jack of Diamonds: Open Corporate Work Projects">
+            <div class="real-card-inner">
+              <div class="card-glare" aria-hidden="true"></div>
+
+              <!-- Card Back -->
+              <div class="real-card-back">
+                <img src="assets/deck-back.png" alt="Playing card back" class="card-rendered-img">
+              </div>
+
+              <!-- Card Face: Classic Jack of Diamonds -->
+              <div class="real-card-face">
+                <div class="card-linen-texture" aria-hidden="true"></div>
+                <img src="assets/card-diamonds.png" alt="Classic Jack of Diamonds Card" class="card-rendered-img">
+
+                <!-- Gilded Waist Ribbon -->
+                <div class="card-waist-ribbon card-waist-ribbon--diamonds">
+                  <span>Corporate Work</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-view-hint">Explore Corporate Work &rarr;</div>
+          </div>
+
+          <!-- ------------------------------------------------------------------
+               CARD 2: CRISP JACK OF HEARTS (PASSION PROJECTS)
+               ------------------------------------------------------------------ -->
+          <div class="real-card-wrapper" id="cardHearts" role="button" tabindex="0" aria-label="Crisp Jack of Hearts: Open Passion Projects">
+            <div class="real-card-inner">
+              <div class="card-glare" aria-hidden="true"></div>
+
+              <!-- Card Back -->
+              <div class="real-card-back">
+                <img src="assets/deck-back.png" alt="Playing card back" class="card-rendered-img">
+              </div>
+
+              <!-- Card Face: Crisp Jack of Hearts -->
+              <div class="real-card-face">
+                <div class="card-linen-texture" aria-hidden="true"></div>
+                <img src="assets/card-hearts.png" alt="Crisp Jack of Hearts Playing Card" class="card-rendered-img">
+
+                <!-- Gilded Waist Ribbon -->
+                <div class="card-waist-ribbon card-waist-ribbon--crimson">
+                  <span>Passion Projects</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-view-hint">Explore Passion Projects &rarr;</div>
+          </div>
+
+          <div class="deck-touch-cue" aria-hidden="true">Tap a card to explore projects</div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 3: CONTACT & INQUIRY
+         ======================================================================== -->
+    <section class="contact-section" id="contactColophon" aria-label="Contact Divakar">
+      <div class="contact-container">
+        <div class="contact-hero-grid">
+
+          <!-- Left Column: Manifesto & Direct Coordinates -->
+          <div class="contact-info-col">
+            <div class="section-eyebrow">
+              <span>03 / Connect</span>
+            </div>
+            <h2 class="contact-headline">Let&rsquo;s create something timeless.</h2>
+            <p class="contact-lead">
+              Available for visual identity systems, bespoke editorial direction, brand strategy, and select collaborative inquiries.
+            </p>
+
+            <div class="direct-links-stack">
+              <div class="direct-link-row">
+                <span style="color: var(--accent-gold); font-size: 0.9em;">&rarr;</span>
+                <a href="mailto:divakarb13@gmail.com" id="contactEmail">divakarb13@gmail.com</a>
+              </div>
+              <div class="direct-link-row" style="font-family: var(--font-body); font-size: var(--fs-base); color: var(--text-muted);">
+                <span id="contactLocation">Mumbai, India &middot; Worldwide Remote</span>
+              </div>
+            </div>
+
+            <!-- Social Chips -->
+            <div class="socials-shelf" id="socialLinksGrid">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- Right Column: Minimalist Inquiry Form -->
+          <div class="contact-form-panel">
+            <h3>Send a Dispatch</h3>
+            <p>Direct studio channel. Expect a thoughtful reply within 24 hours.</p>
+
+            <form id="dispatchForm" novalidate>
+              <div class="luxury-input-group">
+                <label for="formName" class="luxury-label">Your Name</label>
+                <input type="text" id="formName" class="luxury-input" placeholder="Maya Patel" required>
+              </div>
+              <div class="luxury-input-group">
+                <label for="formEmail" class="luxury-label">Email Address</label>
+                <input type="email" id="formEmail" class="luxury-input" placeholder="maya@studio.com" required>
+              </div>
+              <div class="luxury-input-group">
+                <label for="formDetails" class="luxury-label">Project Scope &amp; Timeline</label>
+                <textarea id="formDetails" class="luxury-textarea" placeholder="Describe your vision, goals, and anticipated timeline..." required></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Dispatch Message &rarr;</button>
+            </form>
+
+            <div class="form-success-alert" id="formSuccessAlert">
+              Thank you. Your message has been received. Divakar will be in touch shortly.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Colophon Footer -->
+        <footer class="colophon-footer">
+          <div>&copy; 2026 Divakar. Handcrafted with precision &amp; care.</div>
+          <button type="button" id="backToTopTrigger" style="color: var(--accent-gold); font-weight: 500;">
+            Back to Top &uarr;
+          </button>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       PROJECT CASE STUDY MODAL (ACCESSIBLE FULL PANEL)
+       ======================================================================== -->
+  <div class="project-modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="project-modal-panel">
+      <div class="modal-head">
+        <div class="modal-category-group">
+          <div class="modal-suit-emblem" id="modalSuitIcon">&spades;</div>
+          <div class="modal-title-wrap">
+            <h3 id="modalHeading">Corporate Commissions</h3>
+            <p id="modalSubhead">Brand systems, visual architecture &amp; identity design</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-trigger" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-grid-body" id="modalWorksGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Photo Upload Inputs for Local Testing -->
+  <input type="file" id="heroPhotoUploadInput" class="hidden-file-input" accept="image/png, image/webp">
+  <input type="file" id="currentPhotoUploadInput" class="hidden-file-input" accept="image/png, image/webp">
+
+  <!-- ========================================================================
+       REUSABLE LUXURY CARD VECTOR ART & SYMBOLS
+       ======================================================================== -->
+  <svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+
+      <!-- Card Back Art: Intricate Luxury Guilloche Fine Engraving & Medallion -->
+      <symbol id="card-back-engraving" viewBox="0 0 200 280">
+        <!-- Parchment border margin -->
+        <rect width="200" height="280" fill="#FAF8F2"/>
+        <!-- Outer hairline border -->
+        <rect x="6" y="6" width="188" height="268" rx="6" fill="none" stroke="#C89828" stroke-width="1"/>
+        <rect x="8" y="8" width="184" height="264" rx="5" fill="#0C0D12"/>
+
+        <!-- Complex Guilloche Geometric Mesh -->
+        <pattern id="guillocheMesh" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 10 Q5 0 10 10 T20 10 M10 0 Q20 5 10 10 T10 20 M0 0 L20 20 M20 0 L0 20" stroke="#1D202D" stroke-width="0.6" fill="none"/>
+          <circle cx="10" cy="10" r="5" stroke="#C89828" stroke-width="0.4" fill="none" opacity="0.45"/>
+          <circle cx="10" cy="10" r="2" fill="#C89828" opacity="0.3"/>
+        </pattern>
+        <rect x="10" y="10" width="180" height="260" rx="4" fill="url(#guillocheMesh)"/>
+
+        <!-- Ornate Gold Filigree Inner Frame -->
+        <rect x="13" y="13" width="174" height="254" rx="4" fill="none" stroke="#C89828" stroke-width="1.2"/>
+        <rect x="16" y="16" width="168" height="248" rx="3" fill="none" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+        <!-- Corner Ornate Acanthus Flourishes -->
+        <g stroke="#C89828" stroke-width="1" fill="none">
+          <!-- Top Left -->
+          <path d="M18 36 C22 28 28 22 36 18 M20 28 C26 24 28 22 36 20 M24 38 C28 32 32 28 38 24"/>
+          <!-- Top Right -->
+          <path d="M182 36 C178 28 172 22 164 18 M180 28 C174 24 172 22 164 20 M176 38 C172 32 168 28 162 24"/>
+          <!-- Bottom Left -->
+          <path d="M18 244 C22 252 28 258 36 262 M20 252 C26 256 28 258 36 260 M24 242 C28 248 32 252 38 256"/>
+          <!-- Bottom Right -->
+          <path d="M182 244 C178 252 172 258 164 262 M180 252 C174 256 172 258 164 260 M176 242 C172 248 168 252 162 256"/>
+        </g>
+
+        <!-- Symmetrical Mandala / Radial Center Medallion -->
+        <circle cx="100" cy="140" r="44" fill="#0C0D12" stroke="#C89828" stroke-width="1.5"/>
+        <circle cx="100" cy="140" r="41" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="2 2"/>
+        <circle cx="100" cy="140" r="38" fill="none" stroke="#C89828" stroke-width="0.8"/>
+        
+        <!-- Radiant Star Rays -->
+        <g stroke="#C89828" stroke-width="0.6" opacity="0.65">
+          <line x1="100" y1="98" x2="100" y2="103"/><line x1="100" y1="177" x2="100" y2="182"/>
+          <line x1="58" y1="140" x2="63" y2="140"/><line x1="137" y1="140" x2="142" y2="140"/>
+          <line x1="70" y1="110" x2="74" y2="114"/><line x1="130" y1="170" x2="126" y2="166"/>
+          <line x1="130" y1="110" x2="126" y2="114"/><line x1="70" y1="170" x2="74" y2="166"/>
+        </g>
+
+        <circle cx="100" cy="140" r="30" fill="#111219" stroke="#C89828" stroke-width="1.8"/>
+        <circle cx="100" cy="140" r="26" fill="none" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="1.5 1.5"/>
+
+        <!-- Engraved Monogram "D" -->
+        <text x="100" y="152" font-family="'Momo Trust Display', 'Plus Jakarta Sans', sans-serif" font-size="34" font-weight="700" fill="#E2BD56" text-anchor="middle" letter-spacing="0.02em">D</text>
+      </symbol>
+
+    </defs>
+  </svg>
+
+  <!-- ========================================================================
+       JAVASCRIPT ARCHITECTURE & CONFIGURATION
+       ======================================================================== -->
+  <script>
+    /**
+     * ==========================================================================
+     * DIVAKAR PORTFOLIO ENGINE (AWWWARDS EDITORIAL EDITION)
+     * ==========================================================================
+     * To customize:
+     * - Drop your transparent portrait PNG/WebP into `assets/hero-photo.png`
+     * - Drop your second transparent portrait into `assets/current-photo.png`
+     * - Adjust projects and contact information in CONFIG below.
+     */
+    (function () {
+      'use strict';
+
+      /* ===== 1. MASTER CONFIGURATION OBJECT ===== */
+      const CONFIG = {
+        cutouts: {
+          /* File paths for transparent cutout photos */
+          heroPhoto: 'assets/hero-photo.png',       // Landing page portrait (80vh bottom center)
+          middlePhoto: 'assets/middle-cutout.png',  // Portrait after scroll (80vh bottom center)
+          leftPhoto: 'assets/left-cutout.png',      // Jack of trades left flank
+          rightPhoto: 'assets/right-cutout.png',    // Jack of trades right flank
+          deckBack: 'assets/deck-back.png',         // Real playing card back
+          cardDiamonds: 'assets/card-diamonds.png', // Corporate Work: Classic Jack of Diamonds
+          cardHearts: 'assets/card-hearts.png'      // Passion Projects: Crisp Jack of Hearts
+        },
+
+        contact: {
+          name: 'Divakar',
+          role: 'Visual Designer & Art Director',
+          email: 'divakarb13@gmail.com',
+          location: 'Mumbai, India &middot; Worldwide Remote',
+          socials: [
+            { name: 'Instagram', url: 'https://instagram.com' },
+            { name: 'Behance', url: 'https://behance.net' },
+            { name: 'Dribbble', url: 'https://dribbble.com' },
+            { name: 'LinkedIn', url: 'https://linkedin.com' }
+          ]
+        },
+
+        corporateProjects: [
+          {
+            title: 'EKKOO Luxury Fragrance Campaign',
+            client: 'EKKOO Fragrances',
+            year: '2025',
+            role: 'Luxury Packaging & Campaign Art Direction',
+            description: 'Warm, cinematic brand campaign and visual art direction for EKKOO\'s flagship fragrance collection balancing tactile sensuality with refined editorial authority.',
+            tags: ['Packaging', 'Fragrance', 'Art Direction'],
+            accent: '#D4AF37',
+            image: 'assets/projects/corporate-1.jpg',
+            images: [
+              'assets/projects/corporate-1.jpg',
+              'assets/projects/corporate-1-den733-silk.jpg',
+              'assets/projects/corporate-1-den733-entrance.jpg',
+              'assets/projects/corporate-1-madness.jpg',
+              'assets/projects/corporate-1-astral.jpg',
+              'assets/projects/corporate-1-goosebumps.jpg'
+            ]
+          },
+          {
+            title: 'D\'Euclid Cafe Brand Identity',
+            client: 'D\'Euclid Cafe',
+            year: '2024',
+            role: 'Brand Identity & Environmental Campaign',
+            description: 'Artisanal visual identity celebrating geometric precision and meditative beverage craft with crisp emerald typography and candid barista storytelling.',
+            tags: ['F&B Branding', 'Visual Identity', 'Social'],
+            accent: '#2C5E43',
+            image: 'assets/projects/corporate-2.jpg',
+            images: [
+              'assets/projects/corporate-2.jpg',
+              'assets/projects/corporate-2-storefront.jpg',
+              'assets/projects/corporate-2-tamping.jpg',
+              'assets/projects/corporate-2-grind-pour.jpg',
+              'assets/projects/corporate-2-roasted-beans.jpg',
+              'assets/projects/corporate-2-coffee-pairing.jpg'
+            ]
+          },
+          {
+            title: 'Spring Soft Touch FMCG Campaign',
+            client: 'Spring Soft Touch',
+            year: '2024',
+            role: 'FMCG Packaging & Campaign Visuals',
+            description: 'Packaging architecture, sunlit lifestyle collateral, and commercial video campaign for a waterless skincare and sunblock series.',
+            tags: ['Packaging', 'FMCG', 'Beauty'],
+            accent: '#E88C38',
+            image: 'assets/projects/corporate-3.jpg',
+            images: [
+              'assets/projects/corporate-3.jpg',
+              'assets/projects/corporate-3-foot-mask.jpg',
+              'assets/projects/corporate-3-sunblock-mirror.jpg',
+              'assets/projects/corporate-3-sunblock-bag.jpg',
+              'assets/projects/corporate-3-campaign-reel.mp4'
+            ]
+          },
+          {
+            title: 'Advanced ENT Centre Clinical Campaign',
+            client: 'Dr. Mitul Bhatt\'s Advanced ENT Centre',
+            year: '2024',
+            role: 'Healthcare Identity & Patient Outreach Design',
+            description: 'Clinical trust communications framework and patient acquisition campaign with accessible typography and architectural blue geometries.',
+            tags: ['Healthcare', 'Clinical Trust', 'Identity'],
+            accent: '#1976D2',
+            image: 'assets/projects/corporate-4.jpg',
+            images: [
+              'assets/projects/corporate-4.jpg',
+              'assets/projects/corporate-4-doctor-welcome.jpg',
+              'assets/projects/corporate-4-rhinoplasty.jpg',
+              'assets/projects/corporate-4-hearing-assessment.jpg',
+              'assets/projects/corporate-4-vocal-care.jpg',
+              'assets/projects/corporate-4-clinic-location.jpg'
+            ]
+          },
+          {
+            title: 'SRV Interiors "The Art of Contrast"',
+            client: 'SRV Interiors',
+            year: '2025',
+            role: 'Luxury Editorial Direction & Spatial Marketing',
+            description: 'Luxury architectural and interior branding highlighting harmony between organic wood, velvet, and metallic textures with bespoke serif styling.',
+            tags: ['Interior Design', 'Editorial', 'Luxury'],
+            accent: '#C49A58',
+            image: 'assets/projects/corporate-5.jpg',
+            images: [
+              'assets/projects/corporate-5.jpg',
+              'assets/projects/corporate-5-bedroom.jpg',
+              'assets/projects/corporate-5-bathroom.webp',
+              'assets/projects/corporate-5-reel-1.mp4',
+              'assets/projects/corporate-5-reel-2.mp4',
+              'assets/projects/corporate-5-reel-3.mp4'
+            ]
+          },
+          {
+            title: 'RenewSys TOPCon Solar Technology',
+            client: 'RenewSys India',
+            year: '2024',
+            role: 'Corporate Communications & Technical Campaign',
+            description: 'High-impact technical marketing campaign celebrating RenewSys TOPCon photovoltaic modules achieving India\'s official 5-Star BEE energy rating and Kiwa PVEL Top Performer recognition.',
+            tags: ['CleanTech', 'Solar Energy', 'B2B Campaign'],
+            accent: '#0088CC',
+            image: 'assets/projects/corporate-6.jpg',
+            images: [
+              'assets/projects/corporate-6.jpg',
+              'assets/projects/corporate-6-commercial-install.jpg',
+              'assets/projects/corporate-6-top-performer.jpg',
+              'assets/projects/corporate-6-pv-innovation.jpg',
+              'assets/projects/corporate-6-kiwa-perspective.jpg',
+              'assets/projects/corporate-6-kiwa-scorecard.jpg'
+            ]
+          }
+        ],
+
+        passionProjects: [
+          {
+            title: 'Beyond The Sugar "Super Sweetener"',
+            client: 'Beyond The Sugar',
+            year: '2025',
+            role: 'D2C Brand Identity, Packaging & Retention Marketing',
+            description: 'Disruptive packaging architecture, appetite-whetting editorial food photography, and retention emailer campaign declaring war on the sugar industrial complex.',
+            tags: ['Packaging', 'D2C Campaign', 'Editorial Emailer'],
+            accent: '#7054B6',
+            image: 'assets/projects/passion-sugar-cake.jpg',
+            images: [
+              'assets/projects/passion-sugar-cake.jpg',
+              'assets/projects/passion-sugar-dessert.jpg',
+              'assets/projects/passion-sugar-coffee.jpg',
+              'assets/projects/passion-sugar-emailer.png'
+            ]
+          },
+          {
+            title: 'SUNDAZE SPF 50 "Grab-and-Go" Campaign',
+            client: 'SUNDAZE Sun Care',
+            year: '2025',
+            role: 'Brand Identity, Packaging & Social Campaign Art Direction',
+            description: 'A sun-drenched, high-energy brand identity and social campaign for SUNDAZE SPF 50 sunscreen stick, uniting punchy typography with cobalt blue and tangerine orange aesthetics.',
+            tags: ['Sun Care', 'Packaging Design', 'Art Direction'],
+            accent: '#FF5F1F',
+            image: 'assets/projects/passion-sundaze-door.jpg',
+            images: [
+              'assets/projects/passion-sundaze-door.jpg',
+              'assets/projects/passion-sundaze-car.jpg',
+              'assets/projects/passion-sundaze-model.jpg',
+              'assets/projects/passion-sundaze-pocket.jpg'
+            ]
+          },
+          {
+            title: 'Youtube Thumbnails',
+            client: 'The Ranveer Show',
+            year: '2025',
+            role: 'YouTube Thumbnail Art Direction & Visual Packaging',
+            description: 'High-contrast 16:9 YouTube thumbnail art direction crafted for The Ranveer Show podcast episodes, pairing dramatic portrait lighting with bold typographic hooks.',
+            tags: ['YouTube Thumbnails', 'Art Direction', 'Photo Manipulation'],
+            accent: '#FF1F3D',
+            image: 'assets/projects/passion-trs-cover.jpg',
+            images: [
+              'assets/projects/passion-trs-cover.jpg',
+              'assets/projects/passion-trs-gut-health.jpg',
+              'assets/projects/passion-trs-neck-pain.jpg',
+              'assets/projects/passion-trs-chai-wala.jpg',
+              'assets/projects/passion-trs-ozempic.jpg',
+              'assets/projects/passion-trs-gold-note.jpg',
+              'assets/projects/passion-trs-neck-pain-green.jpg'
+            ]
+          },
+          {
+            title: 'Concrete Poetry Exhibition',
+            client: 'Gallery Installation',
+            year: '2023',
+            role: 'Print & Spatial Installation',
+            description: 'A 12-poster series exploring brutalist municipal infrastructure through overprinted spot colors and typographic poetry grids.',
+            tags: ['Posters', 'Exhibition', 'Spatial'],
+            accent: '#8E8D94'
+          }
+        ],
+
+        /* Detailed Realistic French-Court Jack Illustrations (Authentic Steel/Copperplate Engraving) */
+        jackSpadesArt: `
+          <svg viewBox="0 0 160 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="halberdSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="35%" stop-color="#C5CFDB"/>
+                <stop offset="70%" stop-color="#7B889B"/>
+                <stop offset="100%" stop-color="#4B5668"/>
+              </linearGradient>
+              <linearGradient id="goldFiligree" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F3DC82"/>
+                <stop offset="50%" stop-color="#C89828"/>
+                <stop offset="100%" stop-color="#936C12"/>
+              </linearGradient>
+              <pattern id="brocadeCheck" width="8" height="8" patternUnits="userSpaceOnUse">
+                <rect width="8" height="8" fill="#142540"/>
+                <path d="M0 4 L4 0 L8 4 L4 8 Z" fill="none" stroke="#C89828" stroke-width="0.6"/>
+                <circle cx="4" cy="4" r="0.75" fill="#FAF8F2"/>
+              </pattern>
+            </defs>
+
+            <!-- UPPER COURT FIGURE -->
+            <g transform="translate(0, 0)">
+              <!-- Cap / Chapeau with Ostrich Feather Plume -->
+              <path d="M42 34 C48 20 74 14 116 28 C120 38 116 46 108 46 L46 44 Z" fill="#9E1A22" stroke="#121217" stroke-width="1.2"/>
+              <!-- Gold Cap Brim & Jewels -->
+              <path d="M44 38 C56 26 85 24 114 36 L112 44 L44 44 Z" fill="url(#goldFiligree)" stroke="#121217" stroke-width="0.8"/>
+              <circle cx="56" cy="36" r="2.2" fill="#FAF8F2" stroke="#121217" stroke-width="0.6"/>
+              <circle cx="74" cy="34" r="2.2" fill="#9E1A22" stroke="#121217" stroke-width="0.6"/>
+              <circle cx="92" cy="35" r="2.2" fill="#FAF8F2" stroke="#121217" stroke-width="0.6"/>
+              <circle cx="106" cy="38" r="2.2" fill="#9E1A22" stroke="#121217" stroke-width="0.6"/>
+              <!-- Ostrich Feather with Plumage Hatching -->
+              <path d="M46 32 C38 18 48 8 72 10 C60 14 55 22 56 30 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.8"/>
+              <path d="M50 24 L44 22 M54 20 L50 16 M60 16 L58 12 M66 14 L68 10" stroke="#121217" stroke-width="0.5"/>
+
+              <!-- Flowing Hair Locks with Engraved Hatching -->
+              <path d="M42 44 C34 56 36 74 46 78 C42 66 46 54 52 46 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M38 58 C36 68 40 76 46 80 M42 52 C38 62 42 72 48 76" stroke="#121217" stroke-width="0.5" fill="none"/>
+              <path d="M96 46 C104 56 106 72 98 80 C102 68 98 56 94 48 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M100 56 C104 66 100 74 96 78" stroke="#121217" stroke-width="0.5" fill="none"/>
+
+              <!-- Realistic Head & Facial Profile (Engraved Classical Features) -->
+              <path d="M52 42 C48 52 50 64 54 74 C62 82 82 82 90 74 C94 64 96 52 92 42 Z" fill="#FAF8F2" stroke="#121217" stroke-width="1.2"/>
+              <!-- Realistic Eye, Brow & Eyelid -->
+              <path d="M60 52 C64 50 72 50 76 52" stroke="#121217" stroke-width="1" fill="none"/>
+              <path d="M63 56 C66 54 72 54 75 57 C72 59 66 59 63 56 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.7"/>
+              <circle cx="69" cy="56.5" r="1.6" fill="#142540"/>
+              <circle cx="68.4" cy="55.8" r="0.5" fill="#FAF8F2"/>
+              <!-- Nose & Cheek Shading Lines -->
+              <path d="M72 56 L73 66 L68 67" stroke="#121217" stroke-width="0.8" fill="none"/>
+              <line x1="74" y1="62" x2="77" y2="62" stroke="#121217" stroke-width="0.5"/>
+              <line x1="74" y1="64" x2="78" y2="64" stroke="#121217" stroke-width="0.5"/>
+              <line x1="73" y1="66" x2="76" y2="66" stroke="#121217" stroke-width="0.5"/>
+              <!-- Lips & Chin Contour -->
+              <path d="M68 70 C71 69 75 69 77 71" stroke="#9E1A22" stroke-width="0.8" fill="none"/>
+              <path d="M69 73 C72 74 74 74 76 73" stroke="#121217" stroke-width="0.6" fill="none"/>
+              <path d="M71 77 C73 78 75 78 77 77" stroke="#121217" stroke-width="0.5" fill="none"/>
+
+              <!-- Pleated Lace Ruff Collar -->
+              <path d="M48 76 C54 72 64 74 72 74 C80 74 90 72 96 76 L92 84 L52 84 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.9"/>
+              <path d="M54 75 L56 83 M62 74 L64 83 M70 74 L70 83 M78 74 L76 83 M86 75 L84 83" stroke="#121217" stroke-width="0.5"/>
+
+              <!-- Brocade Quilted Tunic Doublet -->
+              <path d="M38 84 L122 84 L128 110 L32 110 Z" fill="url(#brocadeCheck)" stroke="#121217" stroke-width="1.2"/>
+              <!-- Heraldic Crimson & Navy Inset V-Vest -->
+              <path d="M56 84 L80 110 L104 84 Z" fill="#9E1A22" stroke="#121217" stroke-width="1"/>
+              <!-- Gold Trim & Chain of Office -->
+              <path d="M58 84 L80 108 L102 84" stroke="url(#goldFiligree)" stroke-width="2" fill="none"/>
+              <circle cx="80" cy="96" r="4.5" fill="url(#goldFiligree)" stroke="#121217" stroke-width="0.8"/>
+              <!-- Spade Emblem Inset in Medallion -->
+              <path d="M80 93 C78 95 76 96 76 97.5 C76 99 77.5 100 79 99.5 L79 101 L81 101 L81 99.5 C82.5 100 84 99 84 97.5 C84 96 82 95 80 93 Z" fill="#121217"/>
+
+              <!-- Detailed Steel Halberd (Poleaxe Weapon) -->
+              <!-- Oak Pole Shaft -->
+              <line x1="26" y1="14" x2="26" y2="110" stroke="#7E5627" stroke-width="3"/>
+              <line x1="25.2" y1="14" x2="25.2" y2="110" stroke="#B88A52" stroke-width="0.7"/>
+              <line x1="27" y1="14" x2="27" y2="110" stroke="#121217" stroke-width="0.6"/>
+              <!-- Brass Ferrule with Rivets -->
+              <rect x="23.5" y="38" width="5" height="12" fill="url(#goldFiligree)" stroke="#121217" stroke-width="0.7"/>
+              <circle cx="26" cy="41" r="0.8" fill="#121217"/><circle cx="26" cy="47" r="0.8" fill="#121217"/>
+              <!-- Steel Spear Point & Curved Axe Blade with Specular Reflections -->
+              <path d="M26 12 L29 26 L23 26 Z" fill="url(#halberdSteel)" stroke="#121217" stroke-width="0.8"/>
+              <path d="M26 26 C12 28 8 44 24 50 C22 42 20 34 26 26 Z" fill="url(#halberdSteel)" stroke="#121217" stroke-width="0.8"/>
+              <path d="M26 28 C16 32 14 42 22 46" stroke="#FAF8F2" stroke-width="0.8" fill="none"/>
+              <!-- Small Engraved Spade Cutout on Axe Head -->
+              <circle cx="16" cy="37" r="1.8" fill="#121217"/>
+            </g>
+
+            <!-- Diagonal Symmetrical Engraving Dividing Line -->
+            <line x1="10" y1="110" x2="150" y2="110" stroke="#C89828" stroke-width="1.2"/>
+            <line x1="14" y1="108.5" x2="146" y2="108.5" stroke="#121217" stroke-width="0.5" stroke-dasharray="2 2"/>
+            <line x1="14" y1="111.5" x2="146" y2="111.5" stroke="#121217" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+            <!-- LOWER COURT FIGURE (PERFECT 180° REVERSED SYMMETRY) -->
+            <g transform="rotate(180 80 110)">
+              <path d="M42 34 C48 20 74 14 116 28 C120 38 116 46 108 46 L46 44 Z" fill="#9E1A22" stroke="#121217" stroke-width="1.2"/>
+              <path d="M44 38 C56 26 85 24 114 36 L112 44 L44 44 Z" fill="url(#goldFiligree)" stroke="#121217" stroke-width="0.8"/>
+              <circle cx="56" cy="36" r="2.2" fill="#FAF8F2" stroke="#121217" stroke-width="0.6"/>
+              <circle cx="74" cy="34" r="2.2" fill="#9E1A22" stroke="#121217" stroke-width="0.6"/>
+              <circle cx="92" cy="35" r="2.2" fill="#FAF8F2" stroke="#121217" stroke-width="0.6"/>
+              <circle cx="106" cy="38" r="2.2" fill="#9E1A22" stroke="#121217" stroke-width="0.6"/>
+              <path d="M46 32 C38 18 48 8 72 10 C60 14 55 22 56 30 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.8"/>
+              <path d="M42 44 C34 56 36 74 46 78 C42 66 46 54 52 46 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M38 58 C36 68 40 76 46 80 M42 52 C38 62 42 72 48 76" stroke="#121217" stroke-width="0.5" fill="none"/>
+              <path d="M96 46 C104 56 106 72 98 80 C102 68 98 56 94 48 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M52 42 C48 52 50 64 54 74 C62 82 82 82 90 74 C94 64 96 52 92 42 Z" fill="#FAF8F2" stroke="#121217" stroke-width="1.2"/>
+              <path d="M60 52 C64 50 72 50 76 52" stroke="#121217" stroke-width="1" fill="none"/>
+              <path d="M63 56 C66 54 72 54 75 57 C72 59 66 59 63 56 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.7"/>
+              <circle cx="69" cy="56.5" r="1.6" fill="#142540"/>
+              <path d="M72 56 L73 66 L68 67" stroke="#121217" stroke-width="0.8" fill="none"/>
+              <path d="M68 70 C71 69 75 69 77 71" stroke="#9E1A22" stroke-width="0.8" fill="none"/>
+              <path d="M48 76 C54 72 64 74 72 74 C80 74 90 72 96 76 L92 84 L52 84 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.9"/>
+              <path d="M38 84 L122 84 L128 110 L32 110 Z" fill="url(#brocadeCheck)" stroke="#121217" stroke-width="1.2"/>
+              <path d="M56 84 L80 110 L104 84 Z" fill="#9E1A22" stroke="#121217" stroke-width="1"/>
+              <path d="M58 84 L80 108 L102 84" stroke="url(#goldFiligree)" stroke-width="2" fill="none"/>
+              <circle cx="80" cy="96" r="4.5" fill="url(#goldFiligree)" stroke="#121217" stroke-width="0.8"/>
+              <line x1="26" y1="14" x2="26" y2="110" stroke="#7E5627" stroke-width="3"/>
+              <rect x="23.5" y="38" width="5" height="12" fill="url(#goldFiligree)" stroke="#121217" stroke-width="0.7"/>
+              <path d="M26 12 L29 26 L23 26 Z" fill="url(#halberdSteel)" stroke="#121217" stroke-width="0.8"/>
+              <path d="M26 26 C12 28 8 44 24 50 C22 42 20 34 26 26 Z" fill="url(#halberdSteel)" stroke="#121217" stroke-width="0.8"/>
+            </g>
+          </svg>
+        `,
+
+        jackHeartsArt: `
+          <svg viewBox="0 0 160 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldHilt" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFEFA8"/>
+                <stop offset="50%" stop-color="#C89828"/>
+                <stop offset="100%" stop-color="#8A6412"/>
+              </linearGradient>
+              <linearGradient id="crimsonVelvet" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#B82229"/>
+                <stop offset="100%" stop-color="#801217"/>
+              </linearGradient>
+              <pattern id="damaskPattern" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="10" height="10" fill="#9E1A22"/>
+                <circle cx="5" cy="5" r="2.5" fill="none" stroke="#C89828" stroke-width="0.6"/>
+                <path d="M0 5 Q5 0 10 5 Q5 10 0 5 Z" fill="none" stroke="#FAF8F2" stroke-width="0.4" opacity="0.6"/>
+              </pattern>
+            </defs>
+
+            <!-- UPPER COURT FIGURE -->
+            <g transform="translate(0, 0)">
+              <!-- Renaissance Beret with Medallion -->
+              <path d="M42 34 C44 18 78 12 118 26 C122 36 118 44 108 44 L44 42 Z" fill="#142540" stroke="#121217" stroke-width="1.2"/>
+              <circle cx="80" cy="24" r="5" fill="url(#goldHilt)" stroke="#121217" stroke-width="0.8"/>
+              <circle cx="80" cy="24" r="2.2" fill="#B3191F"/>
+              <!-- Ostrich Feather Curling Over Cap -->
+              <path d="M78 19 C86 8 106 10 114 18 C104 16 92 18 84 22 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.8"/>
+
+              <!-- Flowing Renaissance Curls with Engraved Shading -->
+              <path d="M42 42 C32 54 34 72 44 78 C40 66 44 54 50 44 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M38 56 C34 66 38 74 44 78 M42 50 C38 60 42 70 46 76" stroke="#121217" stroke-width="0.5" fill="none"/>
+              <path d="M96 44 C106 54 108 70 100 78 C104 66 100 54 96 46 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M102 54 C106 64 102 72 98 76" stroke="#121217" stroke-width="0.5" fill="none"/>
+
+              <!-- Sculpted Head Profile & Realistic Facial Engraving -->
+              <path d="M50 40 C46 50 48 62 52 72 C60 80 80 80 88 72 C92 62 94 50 90 40 Z" fill="#FAF8F2" stroke="#121217" stroke-width="1.2"/>
+              <!-- Eye, Brow & Eyelid -->
+              <path d="M58 50 C62 48 70 48 74 50" stroke="#121217" stroke-width="1" fill="none"/>
+              <path d="M61 54 C64 52 70 52 73 55 C70 57 64 57 61 54 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.7"/>
+              <circle cx="67" cy="54.5" r="1.6" fill="#142540"/>
+              <circle cx="66.4" cy="53.8" r="0.5" fill="#FAF8F2"/>
+              <!-- Nose & Hatching -->
+              <path d="M70 54 L71 64 L66 65" stroke="#121217" stroke-width="0.8" fill="none"/>
+              <line x1="72" y1="60" x2="75" y2="60" stroke="#121217" stroke-width="0.5"/>
+              <line x1="72" y1="62" x2="76" y2="62" stroke="#121217" stroke-width="0.5"/>
+              <!-- Lips & Chin Contour -->
+              <path d="M66 68 C69 67 73 67 75 69" stroke="#B3191F" stroke-width="0.8" fill="none"/>
+              <path d="M67 71 C70 72 72 72 74 71" stroke="#121217" stroke-width="0.6" fill="none"/>
+
+              <!-- Lace Collar with Pleats -->
+              <path d="M48 74 C54 70 64 72 70 72 C78 72 88 70 94 74 L90 82 L52 82 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.9"/>
+              <path d="M54 73 L56 81 M62 72 L64 81 M70 72 L70 81 M78 72 L76 81 M86 73 L84 81" stroke="#121217" stroke-width="0.5"/>
+
+              <!-- Damask Tunic Doublet -->
+              <path d="M36 82 L124 82 L130 110 L30 110 Z" fill="url(#damaskPattern)" stroke="#121217" stroke-width="1.2"/>
+              <!-- Gilded V-Chest Inlay with Heart Crest -->
+              <path d="M54 82 L80 108 L106 82 Z" fill="#142540" stroke="#121217" stroke-width="1"/>
+              <path d="M56 82 L80 106 L104 82" stroke="url(#goldHilt)" stroke-width="1.8" fill="none"/>
+              <circle cx="80" cy="94" r="5" fill="url(#goldHilt)" stroke="#121217" stroke-width="0.8"/>
+              <!-- Red Heart in Crest -->
+              <path d="M80 91 C78 89 75 90 75 92.5 C75 95 80 97.5 80 97.5 C80 97.5 85 95 85 92.5 C85 90 82 89 80 91 Z" fill="#B3191F"/>
+
+              <!-- Royal Ceremonial Scepter / Golden Axe with Heart Pommel -->
+              <line x1="134" y1="28" x2="134" y2="110" stroke="#7E5627" stroke-width="3"/>
+              <line x1="133.2" y1="28" x2="133.2" y2="110" stroke="#B88A52" stroke-width="0.7"/>
+              <!-- Golden Wire Spiral Binding -->
+              <path d="M132.5 48 L135.5 52 M132.5 60 L135.5 64 M132.5 72 L135.5 76 M132.5 84 L135.5 88" stroke="#F3DC82" stroke-width="0.8"/>
+              <!-- Ornate Heart Finial / Axe Blade -->
+              <path d="M134 26 C124 22 120 34 134 46 C148 34 144 22 134 26 Z" fill="url(#goldHilt)" stroke="#121217" stroke-width="1"/>
+              <path d="M134 29 C127 26 124 33 134 42 C144 33 141 26 134 29 Z" fill="#B3191F" stroke="#121217" stroke-width="0.6"/>
+              <!-- Acanthus Leaf Scroll around hilt -->
+              <path d="M134 46 C128 48 126 56 134 58 C142 56 140 48 134 46 Z" fill="url(#goldHilt)" stroke="#121217" stroke-width="0.8"/>
+            </g>
+
+            <!-- Diagonal Symmetrical Engraving Dividing Line -->
+            <line x1="10" y1="110" x2="150" y2="110" stroke="#B3191F" stroke-width="1.2"/>
+            <line x1="14" y1="108.5" x2="146" y2="108.5" stroke="#121217" stroke-width="0.5" stroke-dasharray="2 2"/>
+            <line x1="14" y1="111.5" x2="146" y2="111.5" stroke="#121217" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+            <!-- LOWER COURT FIGURE (PERFECT 180° REVERSED SYMMETRY) -->
+            <g transform="rotate(180 80 110)">
+              <path d="M42 34 C44 18 78 12 118 26 C122 36 118 44 108 44 L44 42 Z" fill="#142540" stroke="#121217" stroke-width="1.2"/>
+              <circle cx="80" cy="24" r="5" fill="url(#goldHilt)" stroke="#121217" stroke-width="0.8"/>
+              <circle cx="80" cy="24" r="2.2" fill="#B3191F"/>
+              <path d="M78 19 C86 8 106 10 114 18 C104 16 92 18 84 22 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.8"/>
+              <path d="M42 42 C32 54 34 72 44 78 C40 66 44 54 50 44 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M38 56 C34 66 38 74 44 78 M42 50 C38 60 42 70 46 76" stroke="#121217" stroke-width="0.5" fill="none"/>
+              <path d="M96 44 C106 54 108 70 100 78 C104 66 100 54 96 46 Z" fill="#D3A556" stroke="#121217" stroke-width="0.8"/>
+              <path d="M50 40 C46 50 48 62 52 72 C60 80 80 80 88 72 C92 62 94 50 90 40 Z" fill="#FAF8F2" stroke="#121217" stroke-width="1.2"/>
+              <path d="M58 50 C62 48 70 48 74 50" stroke="#121217" stroke-width="1" fill="none"/>
+              <path d="M61 54 C64 52 70 52 73 55 C70 57 64 57 61 54 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.7"/>
+              <circle cx="67" cy="54.5" r="1.6" fill="#142540"/>
+              <path d="M70 54 L71 64 L66 65" stroke="#121217" stroke-width="0.8" fill="none"/>
+              <path d="M66 68 C69 67 73 67 75 69" stroke="#B3191F" stroke-width="0.8" fill="none"/>
+              <path d="M48 74 C54 70 64 72 70 72 C78 72 88 70 94 74 L90 82 L52 82 Z" fill="#FAF8F2" stroke="#121217" stroke-width="0.9"/>
+              <path d="M36 82 L124 82 L130 110 L30 110 Z" fill="url(#damaskPattern)" stroke="#121217" stroke-width="1.2"/>
+              <path d="M54 82 L80 108 L106 82 Z" fill="#142540" stroke="#121217" stroke-width="1"/>
+              <path d="M56 82 L80 106 L104 82" stroke="url(#goldHilt)" stroke-width="1.8" fill="none"/>
+              <circle cx="80" cy="94" r="5" fill="url(#goldHilt)" stroke="#121217" stroke-width="0.8"/>
+              <line x1="134" y1="28" x2="134" y2="110" stroke="#7E5627" stroke-width="3"/>
+              <path d="M134 26 C124 22 120 34 134 46 C148 34 144 22 134 26 Z" fill="url(#goldHilt)" stroke="#121217" stroke-width="1"/>
+              <path d="M134 29 C127 26 124 33 134 42 C144 33 141 26 134 29 Z" fill="#B3191F" stroke="#121217" stroke-width="0.6"/>
+            </g>
+          </svg>
+        `
+      };
+
+      /* ===== 2. REALISTIC STUDIO PORTRAIT SILHOUETTE GENERATOR ===== */
+      /**
+       * Generates a sleek, gallery-grade realistic studio silhouette portrait with
+       * subtle ambient rim lighting if no custom photograph has been uploaded yet.
+       */
+      function createStudioSilhouette(type, uploadHint) {
+        return `
+          <svg viewBox="0 0 240 380" xmlns="http://www.w3.org/2000/svg" style="height:100%; width:auto;">
+            <defs>
+              <linearGradient id="rimGlow_${type}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.55"/>
+                <stop offset="35%" stop-color="#F7F5F0" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#0E0E12" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="bodyGrad_${type}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1E1E26"/>
+                <stop offset="100%" stop-color="#09090C"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Anatomical Upper Body & Head Silhouette -->
+            <path d="
+              M 120 28
+              C 105 28 92 40 92 60
+              C 92 78 102 90 114 95
+              C 88 104 55 124 45 160
+              C 38 188 30 245 24 330
+              C 22 345 35 350 48 348
+              C 54 345 62 300 70 260
+              L 72 380
+              L 168 380
+              L 170 260
+              C 178 300 186 345 192 348
+              C 205 350 218 345 216 330
+              C 210 245 202 188 195 160
+              C 185 124 152 104 126 95
+              C 138 90 148 78 148 60
+              C 148 40 135 28 120 28 Z
+            " fill="url(#bodyGrad_${type})" stroke="url(#rimGlow_${type})" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Subtle Minimalist Coordinate Marker -->
+            <circle cx="120" cy="60" r="1.5" fill="#D4AF37"/>
+          </svg>
+          <button type="button" class="portrait-upload-tag" data-target="${type}">
+            <span>+</span>
+            <span>${uploadHint}</span>
+          </button>
+        `;
+      }
+
+      /* ===== 3. DYNAMIC IMAGE LOADER WITH FALLBACK ===== */
+      function mountPortraitSlot(containerId, src, type, label, inputId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        // Try loading specified image path
+        const img = new Image();
+        img.src = src;
+        img.alt = label;
+        img.className = 'portrait-figure-img';
+
+        img.onload = function () {
+          container.innerHTML = '';
+          container.appendChild(img);
+        };
+
+        img.onerror = function () {
+          // If image does not exist yet, render realistic studio silhouette
+          container.innerHTML = createStudioSilhouette(type, `Add your photo (${src})`);
+          
+          // Wire up upload button
+          const btn = container.querySelector('.portrait-upload-tag');
+          const fileInput = document.getElementById(inputId);
+          if (btn && fileInput) {
+            btn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => {
+              const file = e.target.files[0];
+              if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                  container.innerHTML = `<img src="${event.target.result}" alt="${label}" class="portrait-figure-img">`;
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+          }
+        };
+      }
+
+      /* ===== 4. DOM SETUP & INITIALIZATION ===== */
+      function setupMobileNav() {
+        const header = document.querySelector('.site-nav');
+        const toggle = document.getElementById('mobileMenuToggle');
+        const drawer = document.getElementById('mobileNavDrawer');
+        if (!header || !toggle || !drawer) return;
+
+        const brand = header.querySelector('.brand-monogram');
+        const cta = header.querySelector('.btn-lux');
+        const links = drawer.querySelectorAll('a');
+        let savedStyles = null;
+
+        function setDrawerState(isOpen) {
+          toggle.setAttribute('aria-expanded', String(isOpen));
+          drawer.setAttribute('aria-hidden', String(!isOpen));
+          drawer.classList.toggle('is-open', isOpen);
+          header.classList.toggle('is-menu-open', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+
+          if (isOpen) {
+            savedStyles = {
+              brandColor: brand ? brand.style.color : '',
+              ctaBg: cta ? cta.style.backgroundColor : '',
+              ctaColor: cta ? cta.style.color : '',
+              toggleColor: toggle.style.color,
+              toggleBg: toggle.style.backgroundColor,
+              toggleBorder: toggle.style.borderColor
+            };
+            if (brand) brand.style.color = '#F7F5F0';
+            if (cta) {
+              cta.style.backgroundColor = '#F7F5F0';
+              cta.style.color = '#0A0A0C';
+            }
+            toggle.style.color = '#F7F5F0';
+            toggle.style.backgroundColor = 'rgba(255, 255, 255, 0.12)';
+            toggle.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+          } else if (savedStyles) {
+            if (brand) brand.style.color = savedStyles.brandColor;
+            if (cta) {
+              cta.style.backgroundColor = savedStyles.ctaBg;
+              cta.style.color = savedStyles.ctaColor;
+            }
+            toggle.style.color = savedStyles.toggleColor;
+            toggle.style.backgroundColor = savedStyles.toggleBg;
+            toggle.style.borderColor = savedStyles.toggleBorder;
+            savedStyles = null;
+          }
+        }
+
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          setDrawerState(!isOpen);
+        });
+
+        links.forEach(link => {
+          link.addEventListener('click', () => setDrawerState(false));
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+            setDrawerState(false);
+            toggle.focus();
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 740 && drawer.classList.contains('is-open')) {
+            setDrawerState(false);
+          }
+        });
+      }
+
+      function initPortfolio() {
+        setupMobileNav();
+
+        // Mount Landing Page Portrait with 80% screen height bottom-center positioning
+        mountPortraitSlot('portraitSlot1Content', CONFIG.cutouts.heroPhoto, 'hero', 'Childhood portrait of Divakar', 'heroPhotoUploadInput');
+
+        // Populate Social Chips
+        const socialGrid = document.getElementById('socialLinksGrid');
+        if (socialGrid && CONFIG.contact.socials) {
+          socialGrid.innerHTML = CONFIG.contact.socials.map(s => `
+            <a href="${s.url}" class="social-pill" target="_blank" rel="noopener noreferrer">
+              <span>${s.name}</span>
+              <span style="font-size:0.85em; opacity:0.6;">&nearr;</span>
+            </a>
+          `).join('');
+        }
+
+        // Populate Contact Fields
+        const emailEl = document.getElementById('contactEmail');
+        const locEl = document.getElementById('contactLocation');
+        if (emailEl) { emailEl.href = 'mailto:' + CONFIG.contact.email; emailEl.textContent = CONFIG.contact.email; }
+        if (locEl) { locEl.innerHTML = CONFIG.contact.location; }
+
+        // Back to top
+        const backToTop = document.getElementById('backToTopTrigger');
+        if (backToTop) {
+          backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        // Dispatch Form Demo
+        const form = document.getElementById('dispatchForm');
+        const alertBox = document.getElementById('formSuccessAlert');
+        if (form && alertBox) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.style.display = 'none';
+            alertBox.style.display = 'block';
+          });
+        }
+
+        // Setup GSAP Master Timelines & Card Physics
+        setupProfileStatement();
+        setupStoryTimeline();
+        setupDeckInteractions();
+      }
+
+      /* ===== 4.5 PRACTICE PROFILE STATEMENT DYNAMIC KINETIC ANIMATION ===== */
+      function setupProfileStatement() {
+        const leadEl = document.getElementById('statementLead');
+        if (!leadEl) return;
+
+        const statementText = "An experienced Graphic Designer with over a year of expertise in creating engaging content for platforms like Instagram, LinkedIn, and Facebook, designing logos, brochures, and motion graphics, and effectively communicating with clients to understand their vision and deliver tailored creative solutions.";
+
+        const highlightKeywords = [
+          'Graphic', 'Designer',
+          'Instagram,', 'LinkedIn,', 'Facebook,',
+          'logos,', 'brochures,', 'motion', 'graphics,',
+          'communicating', 'tailored', 'creative', 'solutions.'
+        ];
+
+        const words = statementText.split(' ');
+        leadEl.innerHTML = words.map((w, idx) => {
+          const isHl = highlightKeywords.includes(w);
+          const hlClass = isHl ? 'word-token--highlight' : '';
+          return `<span class="word-token ${hlClass}" data-idx="${idx}">${w}</span>`;
+        }).join(' ');
+
+        const tokens = leadEl.querySelectorAll('.word-token');
+
+        // Check reduced motion preference
+        const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (isReduced) {
+          gsap.set(tokens, { opacity: 1, y: 0 });
+          return;
+        }
+
+        // Fluid kinetic word illumination tied to ScrollTrigger
+        gsap.to(tokens, {
+          opacity: 1,
+          y: 0,
+          stagger: 0.04,
+          ease: 'power1.out',
+          scrollTrigger: {
+            trigger: '#profileStatement',
+            start: 'top 75%',
+            end: 'bottom 45%',
+            scrub: 0.6
+          }
+        });
+
+        // Interactive tactile cursor illumination
+        leadEl.addEventListener('mousemove', (e) => {
+          const token = e.target.closest('.word-token');
+          if (token) {
+            token.classList.add('is-hovered');
+          }
+        });
+        leadEl.addEventListener('mouseout', (e) => {
+          const token = e.target.closest('.word-token');
+          if (token) {
+            token.classList.remove('is-hovered');
+          }
+        });
+
+        // Staggered reveal for pillar cards
+        const pillarCards = document.querySelectorAll('.pillar-card');
+        if (pillarCards.length > 0) {
+          gsap.fromTo(pillarCards,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              stagger: 0.14,
+              duration: 0.8,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: '.statement-pillars',
+                start: 'top 85%'
+              }
+            }
+          );
+        }
+      }
+
+      /* ===== 5. GSAP MASTER PINNED SCROLL TIMELINE ===== */
+      function getFlankOffset() {
+        const w = window.innerWidth;
+        if (w < 600) return Math.min(w * 0.21, 84);
+        if (w < 960) return Math.min(w * 0.20, 175);
+        return Math.min(w * 0.18, 260);
+      }
+
+      function getCardDealOffset() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (h <= 560 && w > h) {
+          return { x: Math.min(w * 0.17, 155), y: 12 };
+        }
+        if (w <= 640) {
+          return { x: Math.min(w * 0.25, 112), y: Math.round(Math.min(h * 0.03, 20)) };
+        }
+        if (w <= 1024) {
+          return { x: Math.min(w * 0.21, 160), y: 20 };
+        }
+        return { x: 175, y: 20 };
+      }
+
+      function setupStoryTimeline() {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        const mm = gsap.matchMedia();
+
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+          // --- HERO MASTER STORY TIMELINE ---
+          const storyTL = gsap.timeline({
+            scrollTrigger: {
+              trigger: '#heroStoryWrapper',
+              start: 'top top',
+              end: '+=780%',
+              pin: '#heroStage',
+              scrub: 0.55,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const prog = document.getElementById('storyProgress');
+                if (prog) prog.style.width = (self.progress * 100) + '%';
+                const hint = document.getElementById('scrollHint');
+                if (hint) hint.style.opacity = self.progress > 0.02 ? '0' : '1';
+              }
+            }
+          });
+
+          // STEP 0: Floating ambient breath for initial portrait
+          gsap.to('#portraitSlot1Content', {
+            y: -6,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          });
+
+          // INITIAL STATES for Hero & Shadow Silhouettes
+          gsap.set(['#heroStage', '#heroStoryWrapper'], { backgroundColor: '#FFFFFF' });
+          gsap.set('.brand-monogram', { color: '#0A0A0C' });
+          gsap.set('.btn-lux', { backgroundColor: '#0A0A0C', color: '#FFFFFF' });
+          gsap.set('.nav-menu-toggle', { color: '#0A0A0C', backgroundColor: 'rgba(10, 10, 12, 0.08)', borderColor: 'rgba(10, 10, 12, 0.18)' });
+          gsap.set('.shadow-figure', { opacity: 0, scale: 0.94 });
+          gsap.set(['#cWhisper1', '#cWhisper2', '#cWhisper4', '#cWhisper5'], { opacity: 0, y: 15 });
+
+          // STEP 1: First scroll -> Whisper 2 slides in smoothly
+          storyTL.addLabel('step1')
+            .fromTo('#whisper2',
+              { y: 15, opacity: 0 },
+              { y: 0, opacity: 1, duration: 1, ease: 'power3.out' },
+              '+=0.4'
+            );
+
+          // STEP 2: Silhouette 1 (Shadow-1: Doctor, top-right) appears with respective text above head
+          storyTL.addLabel('shadow1')
+            .to('#shadowSil1', {
+              opacity: 1,
+              scale: 1.0,
+              duration: 1.2,
+              ease: 'power2.out'
+            })
+            .to('#cWhisper1', {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'back.out(1.5)'
+            }, '<+=0.2');
+
+          // STEP 3: Silhouette 2 (Shadow-2: Engineer, bottom-right) appears + silhouettes increase
+          storyTL.addLabel('shadow2')
+            .to('#shadowSil2', {
+              opacity: 1,
+              scale: 1.0,
+              duration: 1.2,
+              ease: 'power2.out'
+            })
+            .to('#cWhisper2', {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'back.out(1.5)'
+            }, '<+=0.2')
+            .to('#shadowSil1', {
+              scale: 1.22,
+              duration: 1.0,
+              ease: 'power2.out'
+            }, '<');
+
+          // STEP 4: Silhouette 4 (Shadow-4: Corporate Law, bottom-left) appears + silhouettes increase
+          storyTL.addLabel('shadow4')
+            .to('#shadowSil4', {
+              opacity: 1,
+              scale: 1.0,
+              duration: 1.2,
+              ease: 'power2.out'
+            })
+            .to('#cWhisper4', {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'back.out(1.5)'
+            }, '<+=0.2')
+            .to(['#shadowSil1', '#shadowSil2'], {
+              scale: 1.52,
+              duration: 1.0,
+              ease: 'power2.out'
+            }, '<');
+
+          // STEP 5: Silhouette 5 (Shadow-5: Chartered Accountancy, top-left) appears + silhouettes increase
+          storyTL.addLabel('shadow5')
+            .to('#shadowSil5', {
+              opacity: 1,
+              scale: 1.0,
+              duration: 1.2,
+              ease: 'power2.out'
+            })
+            .to('#cWhisper5', {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'back.out(1.5)'
+            }, '<+=0.2')
+            .to(['#shadowSil1', '#shadowSil2', '#shadowSil4'], {
+              scale: 1.95,
+              duration: 1.0,
+              ease: 'power2.out'
+            }, '<');
+
+          // STEP 6: Silhouettes increase massively until covering the whole screen black before next section
+          storyTL.addLabel('blackout')
+            .to('.shadow-figure', {
+              scale: 6.8,
+              duration: 1.4,
+              ease: 'power2.in'
+            })
+            .to('#stageBlackout', {
+              opacity: 1,
+              duration: 1.0,
+              ease: 'power2.inOut'
+            }, '<')
+            .to(['#heroPortraitSlot', '#crowdWhispersLayer', '#silhouettesLayer', '.shadow-figure', '.hero-bg-watermark', '.stage-ambient-glow', '.stage-floor-light'], {
+              autoAlpha: 0,
+              duration: 0.5,
+              ease: 'power1.out'
+            }, '<+=0.2')
+            .to('.brand-monogram', { color: '#F7F5F0', duration: 0.6 }, '<')
+            .to('.btn-lux', { backgroundColor: '#F7F5F0', color: '#0A0A0C', duration: 0.6 }, '<')
+            .to('.nav-menu-toggle', { color: '#F7F5F0', backgroundColor: 'rgba(255, 255, 255, 0.08)', borderColor: 'rgba(255, 255, 255, 0.18)', duration: 0.6 }, '<')
+            .to('.site-nav__links', { autoAlpha: 0, y: -12, duration: 0.6, ease: 'power2.inOut' }, '<')
+            .to(['#heroStage', '#heroStoryWrapper'], { backgroundColor: '#000000', duration: 1.0 }, '<')
+            // Brief cinematic hold in black
+            .to({}, { duration: 0.3 });
+
+          // INITIAL STATE for Phase Two Stage & Figures (100% Center Geometry)
+          gsap.set(['#jackFigureMiddle', '#jackFigureLeft', '#jackFigureRight', '#whisperCurrent3'], {
+            xPercent: -50,
+            left: '50%'
+          });
+          gsap.set(['#jackFigureLeft', '#jackFigureRight'], {
+            x: 0,
+            scale: 0.95,
+            opacity: 0
+          });
+
+          // STEP 5: The Awakening & Reveal of Current Divakar (Middle Image)
+          // (Exact same 80% screen height bottom-center positioning)
+          storyTL.addLabel('step5')
+            .set('#phaseTwoStage', { visibility: 'visible', opacity: 1 })
+            .fromTo('#jackFigureMiddle',
+              { scale: 0.94, opacity: 0, xPercent: -50 },
+              { scale: 1, opacity: 1, xPercent: -50, duration: 1.2, ease: 'power3.out' }
+            )
+            .fromTo('#whisperCurrent1',
+              { y: 15, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
+              '<+=0.3'
+            );
+
+          // STEP 6: "and also…"
+          storyTL.addLabel('step6')
+            .fromTo('#whisperCurrent2',
+              { y: 15, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
+              '+=0.2'
+            );
+
+          // STEP 7: Jack of All Trades punchline + Left & Right images emerge from behind Middle image
+          storyTL.addLabel('step7')
+            .to('#jackFigureLeft', {
+              x: () => -getFlankOffset(),
+              rotation: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 1.6,
+              ease: 'power3.out'
+            })
+            .to('#jackFigureRight', {
+              x: () => getFlankOffset(),
+              rotation: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 1.6,
+              ease: 'power3.out'
+            }, '<')
+            .fromTo('#whisperCurrent3',
+              { scale: 0.9, opacity: 0, y: 20, xPercent: -50 },
+              { scale: 1, opacity: 1, y: 0, xPercent: -50, duration: 1.2, ease: 'power3.out' },
+              '<+=0.3'
+            )
+            .to({}, { duration: 0.6 });
+
+          // --- SECTION 2: THE DECK PINNED DEAL TIMELINE ---
+          const deckTL = gsap.timeline({
+            scrollTrigger: {
+              trigger: '#workDeck',
+              start: 'top top',
+              end: '+=340%',
+              pin: '#deckStage',
+              scrub: 0.65,
+              anticipatePin: 1,
+              invalidateOnRefresh: true
+            }
+          });
+
+          // Cards glide along parabolic arcs, rotate and 3D-flip 180deg revealing face
+          deckTL
+            .to('#cardSpades', {
+              x: () => -getCardDealOffset().x,
+              y: () => getCardDealOffset().y,
+              rotation: -4,
+              duration: 2.2,
+              ease: 'power3.out'
+            })
+            .to('#cardSpades .real-card-inner', {
+              rotateY: 180,
+              duration: 2.2,
+              ease: 'power2.inOut'
+            }, '<')
+            .to('#cardHearts', {
+              x: () => getCardDealOffset().x,
+              y: () => getCardDealOffset().y,
+              rotation: 4,
+              duration: 2.2,
+              ease: 'power3.out'
+            }, '<+=0.2')
+            .to('#cardHearts .real-card-inner', {
+              rotateY: 180,
+              duration: 2.2,
+              ease: 'power2.inOut'
+            }, '<')
+            .to({}, { duration: 1.2 });
+        });
+
+        // Reduced Motion Mode: clean static layout
+        mm.add('(prefers-reduced-motion: reduce)', () => {
+          function applyReducedPositions() {
+            const flankX = getFlankOffset();
+            const cardOffset = getCardDealOffset();
+            gsap.set('#jackFigureLeft', { x: -flankX, rotation: 0, opacity: 1 });
+            gsap.set('#jackFigureRight', { x: flankX, rotation: 0, opacity: 1 });
+            gsap.set('#cardSpades', { x: -cardOffset.x, y: cardOffset.y, rotation: -4 });
+            gsap.set('#cardHearts', { x: cardOffset.x, y: cardOffset.y, rotation: 4 });
+          }
+
+          gsap.set(['#heroPortraitSlot', '#crowdWhispersLayer', '#scrollHint', '.shadow-figure', '#silhouettesLayer', '.hero-bg-watermark', '.stage-ambient-glow', '.stage-floor-light'], { autoAlpha: 0 });
+          gsap.set(['#heroStage', '#heroStoryWrapper'], { backgroundColor: '#000000' });
+          gsap.set('.brand-monogram', { color: '#F7F5F0' });
+          gsap.set('.btn-lux', { backgroundColor: '#F7F5F0', color: '#0A0A0C' });
+          gsap.set('.nav-menu-toggle', { color: '#F7F5F0', backgroundColor: 'rgba(255, 255, 255, 0.08)', borderColor: 'rgba(255, 255, 255, 0.18)' });
+          gsap.set('.site-nav__links', { autoAlpha: 0, y: -12 });
+          gsap.set(['#phaseTwoStage', '#whisperCurrent1', '#whisperCurrent2', '#whisperCurrent3', '#jackFigureMiddle'], {
+            opacity: 1,
+            visibility: 'visible'
+          });
+          gsap.set(['#jackFigureMiddle', '#jackFigureLeft', '#jackFigureRight', '#whisperCurrent3'], {
+            xPercent: -50,
+            left: '50%'
+          });
+          gsap.set('#cardSpades .real-card-inner', { rotateY: 180 });
+          gsap.set('#cardHearts .real-card-inner', { rotateY: 180 });
+          applyReducedPositions();
+
+          window.addEventListener('resize', applyReducedPositions);
+          return () => window.removeEventListener('resize', applyReducedPositions);
+        });
+      }
+
+      /* ===== 6. CARD 3D TILT PHYSICS & CASE STUDY MODAL ===== */
+      function setupDeckInteractions() {
+        const cards = document.querySelectorAll('.real-card-wrapper');
+        const modal = document.getElementById('projectModal');
+        const closeBtn = document.getElementById('modalCloseBtn');
+        const modalHeading = document.getElementById('modalHeading');
+        const modalSub = document.getElementById('modalSubhead');
+        const modalIcon = document.getElementById('modalSuitIcon');
+        const worksGrid = document.getElementById('modalWorksGrid');
+        let triggerEl = null;
+
+        // Realistic 3D Gyro/Pointer Tilt
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          cards.forEach(card => {
+            const inner = card.querySelector('.real-card-inner');
+            const glare = card.querySelector('.card-glare');
+
+            card.addEventListener('mousemove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              const cx = rect.width / 2;
+              const cy = rect.height / 2;
+
+              const rotX = ((y - cy) / cy) * -8;
+              const rotY = ((x - cx) / cx) * 8;
+
+              gsap.to(inner, {
+                rotateX: rotX,
+                rotateY: 180 + rotY,
+                duration: 0.25,
+                ease: 'power1.out'
+              });
+
+              if (glare) {
+                const angle = Math.atan2(y - cy, x - cx) * (180 / Math.PI);
+                glare.style.background = `linear-gradient(${angle + 90}deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 65%)`;
+              }
+            });
+
+            card.addEventListener('mouseleave', () => {
+              gsap.to(inner, {
+                rotateX: 0,
+                rotateY: 180,
+                duration: 0.6,
+                ease: 'power2.out'
+              });
+            });
+          });
+        }
+
+        // Open Case Study Modal
+        function openProjects(category) {
+          triggerEl = document.activeElement;
+          const isCorporate = category === 'corporate';
+          const data = isCorporate ? CONFIG.corporateProjects : CONFIG.passionProjects;
+
+          modalHeading.textContent = isCorporate ? 'Corporate Commissions' : 'Passion Projects';
+          modalSub.textContent = isCorporate
+            ? 'Selected identity systems, wayfinding architecture & commercial visual branding'
+            : 'Self-initiated typographic experiments, printed artifacts & spatial narratives';
+          modalIcon.innerHTML = isCorporate ? '&diams;' : '&hearts;';
+          modalIcon.style.color = isCorporate ? 'var(--accent-gold)' : 'var(--card-crimson)';
+
+          worksGrid.innerHTML = data.map(item => `
+            <article class="work-item-card">
+              <div class="work-item-card__visual">
+                ${item.image ? `<img src="${item.image}" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; display:block;">` : `
+                <svg width="100%" height="100%" viewBox="0 0 320 200" preserveAspectRatio="none">
+                  <rect width="320" height="200" fill="${item.accent}" opacity="0.08"/>
+                  <circle cx="160" cy="100" r="45" fill="none" stroke="${item.accent}" stroke-width="1.2" opacity="0.4"/>
+                  <text x="160" y="105" font-family="'Momo Trust Display', sans-serif" font-size="15" font-weight="600" fill="${item.accent}" text-anchor="middle" letter-spacing="0.05em">${item.title}</text>
+                </svg>`}
+              </div>
+              <div class="work-item-card__body">
+                <div class="work-item-meta">
+                  <span>${item.client}</span>
+                  <span>${item.year}</span>
+                </div>
+                <h4 class="work-item-title">${item.title}</h4>
+                <p class="work-item-desc">${item.description}</p>
+                <div class="work-item-tags">
+                  ${item.tags.map(t => `<span class="work-tag">${t}</span>`).join('')}
+                </div>
+              </div>
+            </article>
+          `).join('');
+
+          modal.classList.add('is-active');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+
+        function closeProjects() {
+          modal.classList.remove('is-active');
+          document.body.style.overflow = '';
+          if (triggerEl) triggerEl.focus();
+        }
+
+        const spadesBtn = document.getElementById('cardSpades');
+        const heartsBtn = document.getElementById('cardHearts');
+
+        if (spadesBtn) {
+          spadesBtn.addEventListener('click', () => {
+            window.location.href = 'projects.html#corporate';
+          });
+          spadesBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              window.location.href = 'projects.html#corporate';
+            }
+          });
+        }
+
+        if (heartsBtn) {
+          heartsBtn.addEventListener('click', () => {
+            window.location.href = 'projects.html#passion';
+          });
+          heartsBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              window.location.href = 'projects.html#passion';
+            }
+          });
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeProjects);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeProjects(); });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('is-active')) closeProjects();
+        });
+      }
+
+      /* Run on DOM ready */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPortfolio);
+      } else {
+        initPortfolio();
+      }
+    })();
+  </script>
+</body>
+</html>

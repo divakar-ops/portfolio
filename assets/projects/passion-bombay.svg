@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bombayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140708"/>
+      <stop offset="50%" stop-color="#240D10"/>
+      <stop offset="100%" stop-color="#0E0506"/>
+    </linearGradient>
+    <linearGradient id="crimsonFlame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="40%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#9B1E22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bombayBg)"/>
+
+  <!-- Subtle Typographic specimen baseline grid -->
+  <g stroke="rgba(230,57,70,0.12)" stroke-width="1">
+    <line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="420" x2="800" y2="420"/>
+  </g>
+
+  <!-- Giant Specimen Ligature & Letterforms -->
+  <!-- Latin Capital 'B' fused with Devanagari Shirorekha / Akshara -->
+  <g transform="translate(180, 80)">
+    <!-- Shirorekha (Top headline bar) -->
+    <rect x="-80" y="30" width="340" height="12" rx="4" fill="url(#crimsonFlame)"/>
+    
+    <!-- Giant Serif 'B' with architectural bracketed serifs -->
+    <path d="M 0 35 L 0 320 M 0 35 C 120 35, 140 160, 0 170 C 140 180, 160 320, 0 320" fill="none" stroke="#F7F5F0" stroke-width="32" stroke-linecap="square"/>
+    <line x1="-30" y1="35" x2="30" y2="35" stroke="#F7F5F0" stroke-width="16"/>
+    <line x1="-30" y1="320" x2="40" y2="320" stroke="#F7F5F0" stroke-width="16"/>
+
+    <!-- Devanagari Kana / loop overlay -->
+    <circle cx="200" cy="190" r="60" fill="none" stroke="url(#crimsonFlame)" stroke-width="18"/>
+    <line x1="260" y1="35" x2="260" y2="320" stroke="url(#crimsonFlame)" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <!-- Typography Specimen Title & Foundry Details -->
+  <text x="520" y="150" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="28" font-weight="800">BOMBAY DISPLAY</text>
+  <text x="520" y="180" fill="#E63946" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="0.25em">LATIN &amp; DEVANAGARI VARIABLE</text>
+  
+  <g transform="translate(520, 220)">
+    <rect width="180" height="34" rx="6" fill="#200B0D" stroke="rgba(230,57,70,0.4)" stroke-width="1"/>
+    <text x="14" y="22" fill="#F7F5F0" font-family="'Cormorant Garamond', serif" font-size="16" font-style="italic">Aa Bb Gg &middot; &#2309; &#2310; &#2325;</text>
+  </g>
+
+  <g transform="translate(520, 275)" fill="#9E9EA7" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" line-height="1.5">
+    <text x="0" y="0">OPTICAL SIZE: 48PT - 144PT</text>
+    <text x="0" y="22">WEIGHT AXIS: 300 &rarr; 900</text>
+    <text x="0" y="44">42 CONTEXTUAL LIGATURES</text>
+  </g>
+
+  <text x="100" y="450" fill="#686772" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" letter-spacing="0.2em">DIVAKAR INDEPENDENT TYPE LAB &middot; OPENTYPE SPECIMEN</text>
+</svg>

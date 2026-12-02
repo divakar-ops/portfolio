@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="aethDetBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0B0E"/>
+      <stop offset="100%" stop-color="#141720"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#aethDetBg)"/>
+
+  <text x="60" y="60" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="22" font-weight="700">4-VOLUME SLIPCASED MONOGRAPH SUITE</text>
+  <text x="60" y="85" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="0.2em">MID-CENTURY BRUTALIST CIVIC ARCHITECTURE</text>
+  <line x1="60" y1="105" x2="740" y2="105" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+  <!-- 4 Volume Spines in Concrete Slipcase -->
+  <g transform="translate(140, 140)">
+    <!-- Heavy Slipcase Frame -->
+    <rect width="520" height="280" rx="8" fill="#1C1E26" stroke="#D4AF37" stroke-width="1.5"/>
+
+    <!-- Volume I -->
+    <rect x="30" y="25" width="100" height="230" rx="4" fill="#14151C" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="80" y="70" fill="#D4AF37" font-family="'Syne', sans-serif" font-size="14" font-weight="800" text-anchor="middle">VOL. I</text>
+    <text x="80" y="95" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" text-anchor="middle">FOUNDATIONS</text>
+    <line x1="50" y1="120" x2="110" y2="120" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>
+
+    <!-- Volume II -->
+    <rect x="155" y="25" width="100" height="230" rx="4" fill="#14151C" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="205" y="70" fill="#D4AF37" font-family="'Syne', sans-serif" font-size="14" font-weight="800" text-anchor="middle">VOL. II</text>
+    <text x="205" y="95" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" text-anchor="middle">CANOPIES</text>
+    <line x1="175" y1="120" x2="235" y2="120" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>
+
+    <!-- Volume III -->
+    <rect x="280" y="25" width="100" height="230" rx="4" fill="#14151C" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="330" y="70" fill="#D4AF37" font-family="'Syne', sans-serif" font-size="14" font-weight="800" text-anchor="middle">VOL. III</text>
+    <text x="330" y="95" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" text-anchor="middle">INTERCHANGES</text>
+    <line x1="300" y1="120" x2="360" y2="120" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>
+
+    <!-- Volume IV -->
+    <rect x="405" y="25" width="85" height="230" rx="4" fill="#14151C" stroke="rgba(212,175,55,0.4)" stroke-width="1.5"/>
+    <text x="447" y="70" fill="#D4AF37" font-family="'Syne', sans-serif" font-size="14" font-weight="800" text-anchor="middle">VOL. IV</text>
+    <text x="447" y="95" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" text-anchor="middle">COMMONS</text>
+    <line x1="420" y1="120" x2="475" y2="120" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="auraDetBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0B0E"/>
+      <stop offset="100%" stop-color="#141722"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#auraDetBg)"/>
+
+  <!-- Design Token Ramp & Algorithmic Scale Specimen -->
+  <text x="60" y="60" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="22" font-weight="700">AURA DESIGN TOKEN SPECIFICATION</text>
+  <text x="60" y="85" fill="#D4AF37" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="0.2em">FINANCIAL DATA HIERARCHY &middot; TOKEN ARCHITECTURE</text>
+  <line x1="60" y1="105" x2="740" y2="105" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+  <!-- Token Color Swatches -->
+  <g transform="translate(60, 130)">
+    <rect x="0" y="0" width="120" height="70" rx="8" fill="#0A0A0C" stroke="rgba(212,175,55,0.4)" stroke-width="1.5"/>
+    <text x="14" y="30" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">AURA-OBSIDIAN</text>
+    <text x="14" y="50" fill="#9E9EA7" font-family="monospace" font-size="10">#0A0A0C &middot; BG-900</text>
+
+    <rect x="140" y="0" width="120" height="70" rx="8" fill="#1B1B24" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="154" y="30" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">AURA-SURFACE</text>
+    <text x="154" y="50" fill="#9E9EA7" font-family="monospace" font-size="10">#1B1B24 &middot; EL-800</text>
+
+    <rect x="280" y="0" width="120" height="70" rx="8" fill="#D4AF37"/>
+    <text x="294" y="30" fill="#0A0A0C" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">AURA-GOLD</text>
+    <text x="294" y="50" fill="#0A0A0C" font-family="monospace" font-size="10">#D4AF37 &middot; ACC-500</text>
+
+    <rect x="420" y="0" width="120" height="70" rx="8" fill="#10B981"/>
+    <text x="434" y="30" fill="#0A0A0C" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">AURA-ALPHA</text>
+    <text x="434" y="50" fill="#0A0A0C" font-family="monospace" font-size="10">#10B981 &middot; GAIN</text>
+
+    <rect x="560" y="0" width="120" height="70" rx="8" fill="#EF4444"/>
+    <text x="574" y="30" fill="#0A0A0C" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">AURA-BETA</text>
+    <text x="574" y="50" fill="#0A0A0C" font-family="monospace" font-size="10">#EF4444 &middot; LOSS</text>
+  </g>
+
+  <!-- Financial Data Charts Mockup -->
+  <g transform="translate(60, 235)">
+    <rect width="680" height="200" rx="12" fill="#10121A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+      <line x1="30" y1="40" x2="650" y2="40"/>
+      <line x1="30" y1="90" x2="650" y2="90"/>
+      <line x1="30" y1="140" x2="650" y2="140"/>
+    </g>
+
+    <path d="M 40 150 C 140 130, 200 60, 280 80 C 360 100, 420 30, 500 50 C 580 70, 620 20, 640 25" fill="none" stroke="url(#goldBar)" stroke-width="3"/>
+    <path d="M 40 150 C 140 130, 200 60, 280 80 C 360 100, 420 30, 500 50 C 580 70, 620 20, 640 25 L 640 180 L 40 180 Z" fill="rgba(212,175,55,0.08)"/>
+
+    <circle cx="280" cy="80" r="5" fill="#FDE047"/>
+    <circle cx="500" cy="50" r="5" fill="#FDE047"/>
+    <circle cx="640" cy="25" r="5" fill="#FDE047"/>
+
+    <text x="35" y="28" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="13" font-weight="700">TRADING FLOOR REAL-TIME MATRIX</text>
+    <text x="520" y="28" fill="#10B981" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">+18.42% VOLATILITY DELTA</text>
+  </g>
+</svg>

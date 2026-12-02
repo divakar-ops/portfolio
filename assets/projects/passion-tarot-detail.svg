@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tarDetBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E0B08"/>
+      <stop offset="100%" stop-color="#1A140E"/>
+    </linearGradient>
+    <linearGradient id="tGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#tarDetBg)"/>
+
+  <text x="60" y="60" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="22" font-weight="700">MAJOR ARCANA FOLKLORIC SUITE</text>
+  <text x="60" y="85" fill="#CA8A04" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="0.2em">78-CARD ILLUSTRATED DECK &middot; COPPERPLATE ENGRAVINGS</text>
+  <line x1="60" y1="105" x2="740" y2="105" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+  <!-- 4 Major Arcana Cards in a Row -->
+  <g transform="translate(60, 130)">
+    <!-- Card 1: The Chaiwala -->
+    <rect x="0" y="0" width="155" height="290" rx="10" fill="#14110D" stroke="url(#tGold)" stroke-width="1.5"/>
+    <text x="77" y="30" fill="url(#tGold)" font-family="'Cormorant Garamond', serif" font-size="12" font-weight="700" text-anchor="middle">X &middot; CHAIWALA</text>
+    <circle cx="77" cy="120" r="45" fill="#0A0806" stroke="url(#tGold)" stroke-width="1"/>
+    <text x="77" y="125" fill="#FDE047" font-family="'Syne', sans-serif" font-size="24" text-anchor="middle">&#9749;</text>
+    <text x="77" y="260" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" text-anchor="middle">THE KETTLE OF TIME</text>
+
+    <!-- Card 2: The Pavement Tailor -->
+    <rect x="175" y="0" width="155" height="290" rx="10" fill="#14110D" stroke="url(#tGold)" stroke-width="1.5"/>
+    <text x="252" y="30" fill="url(#tGold)" font-family="'Cormorant Garamond', serif" font-size="12" font-weight="700" text-anchor="middle">VII &middot; TAILOR</text>
+    <circle cx="252" cy="120" r="45" fill="#0A0806" stroke="url(#tGold)" stroke-width="1"/>
+    <text x="252" y="125" fill="#FDE047" font-family="'Syne', sans-serif" font-size="24" text-anchor="middle">&#9986;</text>
+    <text x="252" y="260" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" text-anchor="middle">THE SEAM OF DESTINY</text>
+
+    <!-- Card 3: The Bookbinder -->
+    <rect x="350" y="0" width="155" height="290" rx="10" fill="#14110D" stroke="url(#tGold)" stroke-width="1.5"/>
+    <text x="427" y="30" fill="url(#tGold)" font-family="'Cormorant Garamond', serif" font-size="12" font-weight="700" text-anchor="middle">IV &middot; BINDER</text>
+    <circle cx="427" cy="120" r="45" fill="#0A0806" stroke="url(#tGold)" stroke-width="1"/>
+    <text x="427" y="125" fill="#FDE047" font-family="'Syne', sans-serif" font-size="24" text-anchor="middle">&#128214;</text>
+    <text x="427" y="260" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" text-anchor="middle">THE ARCHIVAL EMBRACE</text>
+
+    <!-- Card 4: The Knife Sharpener -->
+    <rect x="525" y="0" width="155" height="290" rx="10" fill="#14110D" stroke="url(#tGold)" stroke-width="1.5"/>
+    <text x="602" y="30" fill="url(#tGold)" font-family="'Cormorant Garamond', serif" font-size="12" font-weight="700" text-anchor="middle">XI &middot; SHARPENER</text>
+    <circle cx="602" cy="120" r="45" fill="#0A0806" stroke="url(#tGold)" stroke-width="1"/>
+    <text x="602" y="125" fill="#FDE047" font-family="'Syne', sans-serif" font-size="24" text-anchor="middle">&#9879;</text>
+    <text x="602" y="260" fill="#F7F5F0" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" text-anchor="middle">THE SPARK OF FORTUNE</text>
+  </g>
+</svg>

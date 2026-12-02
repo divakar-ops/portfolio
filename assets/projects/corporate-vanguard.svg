@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="vanBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080E0B"/>
+      <stop offset="50%" stop-color="#0F1A15"/>
+      <stop offset="100%" stop-color="#060907"/>
+    </linearGradient>
+    <linearGradient id="emeraldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#vanBg)"/>
+
+  <!-- Hardcover Book Layout Mockup -->
+  <!-- Left Page -->
+  <g transform="translate(140, 60)">
+    <rect width="250" height="380" rx="4" fill="#14211B" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <!-- Gilded Bookmark ribbon -->
+    <rect x="180" y="0" width="14" height="220" fill="url(#goldAcc)"/>
+    <polygon points="180,220 187,210 194,220" fill="url(#goldAcc)"/>
+
+    <!-- Typographic layout lines -->
+    <text x="35" y="70" fill="url(#emeraldFoil)" font-family="'Cormorant Garamond', serif" font-size="28" font-style="italic">Vanguard Capital</text>
+    <text x="35" y="95" fill="#9E9EA7" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" letter-spacing="0.25em">ANNUAL REVIEW &middot; VOL. XIV</text>
+    <line x1="35" y1="115" x2="160" y2="115" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
+
+    <!-- Column Text Placeholders -->
+    <g fill="rgba(255,255,255,0.18)">
+      <rect x="35" y="140" width="180" height="4" rx="2"/>
+      <rect x="35" y="152" width="170" height="4" rx="2"/>
+      <rect x="35" y="164" width="175" height="4" rx="2"/>
+      <rect x="35" y="176" width="140" height="4" rx="2"/>
+
+      <rect x="35" y="200" width="180" height="4" rx="2"/>
+      <rect x="35" y="212" width="165" height="4" rx="2"/>
+      <rect x="35" y="224" width="170" height="4" rx="2"/>
+      <rect x="35" y="236" width="120" height="4" rx="2"/>
+    </g>
+
+    <!-- Large Stat Callout -->
+    <text x="35" y="310" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="44" font-weight="800">&euro;4.8B</text>
+    <text x="35" y="332" fill="#34D399" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600">CAPITAL ASSETS CONSOLIDATED</text>
+  </g>
+
+  <!-- Central Spine Shadow -->
+  <rect x="388" y="58" width="24" height="384" fill="black" opacity="0.45"/>
+  <line x1="400" y1="60" x2="400" y2="440" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+
+  <!-- Right Page: Sculptural Chart Spread -->
+  <g transform="translate(410, 60)">
+    <rect width="250" height="380" rx="4" fill="#111B16" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- Geometric Financial Chart Graphic -->
+    <path d="M 30 260 L 70 230 L 110 245 L 150 170 L 190 190 L 225 110" fill="none" stroke="url(#goldAcc)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 30 260 L 70 230 L 110 245 L 150 170 L 190 190 L 225 110 L 225 320 L 30 320 Z" fill="url(#emeraldFoil)" opacity="0.12"/>
+
+    <!-- Foil Stamped Geometric Monogram -->
+    <polygon points="125,70 155,120 95,120" fill="none" stroke="url(#goldAcc)" stroke-width="2"/>
+    <circle cx="125" cy="100" r="14" fill="none" stroke="url(#emeraldFoil)" stroke-width="1.5"/>
+
+    <text x="30" y="350" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="12" font-weight="700">140-PAGE HARDCOVER SPECIFICATION</text>
+    <text x="30" y="366" fill="#9E9EA7" font-family="'Plus Jakarta Sans', sans-serif" font-size="9">COLORPLAN SMOKE &middot; DEBOSSED GOLD FOIL</text>
+  </g>
+</svg>

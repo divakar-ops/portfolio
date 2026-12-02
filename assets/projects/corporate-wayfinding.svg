@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="wayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="50%" stop-color="#121620"/>
+      <stop offset="100%" stop-color="#0A0B10"/>
+    </linearGradient>
+    <linearGradient id="amberLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#E89B24"/>
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#wayBg)"/>
+
+  <!-- Subterranean Architectural Grid -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1.5">
+    <line x1="120" y1="60" x2="120" y2="440"/>
+    <line x1="280" y1="60" x2="280" y2="440"/>
+    <line x1="440" y1="60" x2="440" y2="440"/>
+    <line x1="600" y1="60" x2="600" y2="440"/>
+  </g>
+
+  <!-- Route Wayfinding Traces (Metro Network Lines) -->
+  <path d="M 120 360 L 280 360 L 440 200 L 680 200" fill="none" stroke="url(#amberLine)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 120 160 L 360 160 L 440 240 L 440 400 L 680 400" fill="none" stroke="url(#cyanLine)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 280 440 L 280 280 L 380 180 L 520 180 L 680 340" fill="none" stroke="#F43F5E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+
+  <!-- Interchange Stations -->
+  <circle cx="280" cy="360" r="14" fill="#0B0D12" stroke="#D4AF37" stroke-width="4"/>
+  <circle cx="440" cy="200" r="14" fill="#0B0D12" stroke="#D4AF37" stroke-width="4"/>
+  <circle cx="440" cy="240" r="12" fill="#0B0D12" stroke="#38BDF8" stroke-width="4"/>
+  <circle cx="600" cy="200" r="9" fill="#F7F5F0"/>
+  <circle cx="680" cy="200" r="12" fill="#D4AF37"/>
+
+  <!-- Dual-Script Signage Plaque -->
+  <g transform="translate(100, 70)">
+    <rect width="280" height="96" rx="8" fill="#181A22" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="8" height="96" rx="4" fill="#D4AF37"/>
+    <text x="24" y="38" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="20" font-weight="800" letter-spacing="0.04em">PLATFORM 04</text>
+    <text x="24" y="62" fill="#9E9EA7" font-family="'Plus Jakarta Sans', sans-serif" font-size="12">CENTRAL TERMINUS &middot; HUB A</text>
+    <path d="M 230 48 L 255 48 M 245 38 L 255 48 L 245 58" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- High-Legibility Pictogram Icon Badges -->
+  <g transform="translate(480, 75)">
+    <circle cx="28" cy="28" r="24" fill="#181A22" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
+    <!-- Subway train icon silhouette -->
+    <rect x="18" y="18" width="20" height="18" rx="3" fill="#D4AF37"/>
+    <circle cx="22" cy="30" r="2" fill="#0B0D12"/>
+    <circle cx="34" cy="30" r="2" fill="#0B0D12"/>
+
+    <circle cx="88" cy="28" r="24" fill="#181A22" stroke="rgba(56,189,248,0.4)" stroke-width="1"/>
+    <!-- Interchange arrows -->
+    <path d="M 80 24 L 96 24 M 90 19 L 96 24 L 90 29" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 96 32 L 80 32 M 86 27 L 80 32 L 86 37" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+
+    <circle cx="148" cy="28" r="24" fill="#181A22" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+    <circle cx="148" cy="24" r="5" fill="#F7F5F0"/>
+    <path d="M 142 38 C 142 32, 154 32, 154 38" fill="none" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom Legend -->
+  <text x="120" y="440" fill="#686772" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="0.2em">METROPOLIS SUBTERRANEAN TRANSIT SYSTEM &middot; 18 INTERCHANGES</text>
+</svg>

@@ -1,0 +1,3135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Projects Archive &mdash; Divakar &middot; Visual Designer &amp; Art Director</title>
+  <meta name="description"
+    content="Explore selected corporate commissions and personal passion projects by Divakar in an interactive 3D revolving cylinder exhibition.">
+  <meta name="author" content="Divakar">
+  <meta name="theme-color" content="#0A0A0C">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0C'/%3E%3Cpath d='M22 16h12c8.8 0 16 6.2 16 16s-7.2 16-16 16H22V16zm7 25h5c5 0 9-3.6 9-9s-4-9-9-9h-5v18z' fill='%23D4AF37'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Plus Jakarta Sans (Body & Editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Local Font Face: Momo Trust Display */
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Momo Trust Display';
+      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-dark: #0A0A0C;
+      --bg-surface: #141418;
+      --bg-surface-elevated: #1B1B22;
+      --bg-card: #15151C;
+
+      --text-primary: #F7F5F0;
+      --text-muted: #9E9EA7;
+      --text-subtle: #686772;
+
+      --accent-gold: #D4AF37;
+      --accent-gold-soft: rgba(212, 175, 55, 0.15);
+      --accent-gold-glow: rgba(212, 175, 55, 0.35);
+
+      --accent-crimson: #E63946;
+      --accent-crimson-soft: rgba(230, 57, 70, 0.15);
+      --accent-crimson-glow: rgba(230, 57, 70, 0.35);
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.16);
+
+      --font-display: 'Momo Trust Display', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+
+      /* Cylinder 3D Metrics */
+      --cylinder-radius: 410px;
+      --tile-width: 310px;
+      --tile-height: 420px;
+      --stage-height: 600px;
+      --stage-perspective: 1450px;
+    }
+
+    @media (max-width: 1024px) {
+      :root {
+        --cylinder-radius: 320px;
+        --tile-width: 260px;
+        --tile-height: 368px;
+        --stage-height: 520px;
+        --stage-perspective: 1200px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --cylinder-radius: 235px;
+        --tile-width: 205px;
+        --tile-height: 300px;
+        --stage-height: 410px;
+        --stage-perspective: 1100px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      :root {
+        --cylinder-radius: 195px;
+        --tile-width: 178px;
+        --tile-height: 268px;
+        --stage-height: 365px;
+        --stage-perspective: 1000px;
+      }
+    }
+
+    @media (max-height: 560px) and (orientation: landscape) {
+      :root {
+        --cylinder-radius: 240px;
+        --tile-width: 190px;
+        --tile-height: 265px;
+        --stage-height: 355px;
+        --stage-perspective: 1100px;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      text-size-adjust: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* Film Grain Atmospheric Texture */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Selection Highlight */
+    ::selection {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+
+    /* Links & Buttons */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       2. NAVIGATION BAR
+       ========================================================================== */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: max(1.1rem, env(safe-area-inset-top)) clamp(1.15rem, 4vw, 3.5rem) 1rem;
+      pointer-events: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(10, 10, 12, 0.85) 0%, rgba(10, 10, 12, 0) 100%);
+      transition: backdrop-filter 0.4s var(--ease-lux), -webkit-backdrop-filter 0.4s var(--ease-lux), background 0.4s var(--ease-lux);
+    }
+
+    .site-nav.is-scrolled {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: transparent;
+    }
+
+    .site-nav__brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-monogram {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      padding: 0.2rem 0.55rem;
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 99px;
+    }
+
+    .site-nav__links {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      background: rgba(18, 18, 24, 0.88);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 1.6rem;
+      border-radius: 99px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transition: opacity 0.4s var(--ease-lux), transform 0.4s var(--ease-lux);
+    }
+
+    .site-nav__links.is-hidden {
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+    }
+
+    .nav-item {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover,
+    .nav-item.is-active {
+      color: var(--text-primary);
+    }
+
+    .nav-item.is-active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+    }
+
+    .site-nav__actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .site-nav__cta {
+      pointer-events: auto;
+    }
+
+    .btn-lux {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--bg-dark);
+      background: var(--text-primary);
+      border-radius: 99px;
+      transition: all 0.3s var(--ease-lux);
+      white-space: nowrap;
+    }
+
+    .btn-lux:hover {
+      background: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+    }
+
+    .nav-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-menu-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .nav-menu-toggle .icon-close {
+      display: none;
+    }
+
+    .nav-menu-toggle[aria-expanded="true"] .icon-menu {
+      display: none;
+    }
+
+    .nav-menu-toggle[aria-expanded="true"] .icon-close {
+      display: block;
+    }
+
+    .mobile-nav-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(10, 10, 14, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5.5rem 1.75rem 2.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-lux), visibility 0.35s var(--ease-lux);
+    }
+
+    .mobile-nav-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 1rem 0.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color 0.25s ease;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.is-active {
+      color: var(--accent-gold);
+    }
+
+    .mobile-nav-num {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .mobile-nav-footer {
+      max-width: 420px;
+      width: 100%;
+      margin: 2rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .site-nav__links {
+        gap: 1.05rem;
+        padding: 0.42rem 1.05rem;
+      }
+      .nav-item {
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .site-nav__links {
+        display: none;
+      }
+
+      .nav-menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .btn-lux {
+        padding: 0.5rem 0.95rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ==========================================================================
+       3. HERO HEADER FOR PROJECTS PAGE
+       ========================================================================== */
+    .projects-hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(6.25rem, 15vw, 10.5rem) clamp(1.15rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4.5rem);
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow-dot {
+      display: none;
+    }
+
+    .projects-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 6vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      text-wrap: balance;
+      margin-bottom: 1.25rem;
+    }
+
+    .projects-hero__subtitle {
+      max-width: 640px;
+      margin: 0 auto clamp(1.75rem, 4vw, 2.5rem);
+      font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    /* Section Switcher Pills */
+    .section-switchers {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      max-width: 100%;
+      gap: 0.5rem;
+      background: rgba(22, 22, 28, 0.75);
+      border: 1px solid var(--border-subtle);
+      padding: 0.4rem;
+      border-radius: 99px;
+      backdrop-filter: blur(10px);
+    }
+
+    .switcher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.3s var(--ease-lux);
+      white-space: nowrap;
+    }
+
+    .switcher-pill:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .switcher-pill--corp.is-active,
+    .switcher-pill--corp:hover {
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .switcher-pill--pass.is-active,
+    .switcher-pill--pass:hover {
+      color: var(--accent-crimson);
+      background: var(--accent-crimson-soft);
+      border: 1px solid rgba(230, 57, 70, 0.35);
+    }
+
+    /* Background Ambient Watermark */
+    .bg-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 20vw, 22rem);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.015);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    @media (max-width: 440px) {
+      .section-switchers {
+        gap: 0.25rem;
+        padding: 0.3rem;
+      }
+
+      .switcher-pill {
+        padding: 0.46rem 0.72rem;
+        font-size: 0.7rem;
+        gap: 0.32rem;
+      }
+    }
+
+    /* ==========================================================================
+       4. SECTIONS & 3D CYLINDER CAROUSEL
+       ========================================================================== */
+    .archive-section {
+      position: relative;
+      padding: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 3vw, 1.5rem) clamp(4.5rem, 9vw, 8rem);
+      border-top: none;
+      overflow: hidden;
+    }
+
+    .archive-section--corp {
+      background: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
+    }
+
+    .archive-section--pass {
+      background: radial-gradient(circle at 50% 15%, rgba(230, 57, 70, 0.06) 0%, transparent 60%);
+    }
+
+    .section-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto clamp(2.25rem, 6.5vw, 6.5rem);
+    }
+
+    .suit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.95rem;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+    }
+
+    .suit-tag--diamonds {
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .suit-tag--hearts {
+      color: var(--accent-crimson);
+      background: var(--accent-crimson-soft);
+      border: 1px solid rgba(230, 57, 70, 0.3);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-desc {
+      font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    /* 3D CYLINDER VIEWPORT */
+    .cylinder-stage {
+      position: relative;
+      width: 100%;
+      height: var(--stage-height);
+      perspective: var(--stage-perspective);
+      perspective-origin: 50% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+      margin-top: 1rem;
+    }
+
+    .cylinder-stage:active {
+      cursor: grabbing;
+    }
+
+    /* Ambient Cylinder Floor Glow */
+    .cylinder-floor-glow {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(600px, 90vw);
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      filter: blur(20px);
+    }
+
+    .cylinder-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      position: relative;
+      z-index: 4;
+    }
+
+    .cylinder-ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(20, 20, 26, 0.85);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.25s var(--ease-lux);
+    }
+
+    .cylinder-ctrl-btn:hover {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+
+    .archive-section--pass .cylinder-ctrl-btn:hover {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: var(--text-primary);
+    }
+
+    .cylinder-hint-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      text-align: center;
+    }
+
+    .cylinder-floor-glow--pass {
+      background: radial-gradient(ellipse at center, rgba(230, 57, 70, 0.12) 0%, transparent 70%);
+    }
+
+    /* The Rotating Cylinder Drum */
+    .cylinder-drum {
+      position: relative;
+      width: var(--tile-width);
+      height: var(--tile-height);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.05s linear;
+    }
+
+    /* Individual Tile on Cylinder Perimeter */
+    .cylinder-tile {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--tile-width);
+      height: var(--tile-height);
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .cylinder-tile:hover {
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+
+    .archive-section--pass .cylinder-tile:hover {
+      border-color: rgba(230, 57, 70, 0.6);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 25px rgba(230, 57, 70, 0.25);
+    }
+
+    /* Corporate Cylinder Full-Card Styling */
+    .cylinder-tile--corp {
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: #0B0B0E;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 15px rgba(212, 175, 55, 0.12);
+    }
+
+    .cylinder-tile--corp:hover {
+      border-color: rgba(212, 175, 55, 0.9);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Passion Cylinder Full-Card Styling */
+    .cylinder-tile--pass {
+      border: 1px solid rgba(230, 57, 70, 0.4);
+      background: #0B0B0E;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 15px rgba(230, 57, 70, 0.12);
+    }
+
+    .cylinder-tile--pass:hover {
+      border-color: rgba(230, 57, 70, 0.9);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(230, 57, 70, 0.35);
+    }
+
+    .archive-section--pass .tile-card-meta,
+    .cylinder-tile--pass .tile-card-meta {
+      color: var(--accent-crimson);
+    }
+
+    .tile-full-visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tile-full-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-lux);
+    }
+
+    .cylinder-tile:hover .tile-full-img {
+      transform: scale(1.05);
+    }
+
+    .tile-card-scrim {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 1.25rem 1.15rem;
+      background: linear-gradient(180deg, rgba(8, 9, 12, 0) 0%, rgba(8, 9, 12, 0.75) 35%, rgba(8, 9, 12, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      pointer-events: none;
+      transition: background 0.35s ease, transform 0.35s ease;
+    }
+
+    .cylinder-tile:hover .tile-card-scrim {
+      background: linear-gradient(180deg, rgba(8, 9, 12, 0) 0%, rgba(8, 9, 12, 0.85) 30%, rgba(8, 9, 12, 0.98) 100%);
+    }
+
+    .tile-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .tile-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .tile-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 680px) {
+      .tile-card-scrim {
+        padding: 1.15rem 0.95rem 0.9rem;
+        gap: 0.25rem;
+      }
+      .tile-card-meta {
+        font-size: 0.62rem;
+      }
+      .tile-card-title {
+        font-size: 0.92rem;
+      }
+      .tile-pip {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+        top: 10px;
+        right: 10px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .tile-card-scrim {
+        padding: 1rem 0.8rem 0.8rem;
+      }
+      .tile-card-title {
+        font-size: 0.85rem;
+      }
+      .tag-chip {
+        font-size: 0.58rem;
+      }
+      .tile-open-affordance {
+        font-size: 0.68rem;
+      }
+    }
+
+    /* Tile Visual / Image Container */
+    .tile-visual-wrap {
+      position: relative;
+      width: 100%;
+      height: 52%;
+      background: #0D0E12;
+      overflow: hidden;
+    }
+
+    .tile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-lux);
+      display: block;
+    }
+
+    .cylinder-tile:hover .tile-img {
+      transform: scale(1.06);
+    }
+
+    /* Floating Pip on Tile */
+    .tile-pip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(10, 10, 14, 0.75);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      backdrop-filter: blur(8px);
+      z-index: 2;
+    }
+
+    .tile-pip--corp {
+      color: var(--accent-gold);
+    }
+
+    .tile-pip--pass {
+      color: var(--accent-crimson);
+    }
+
+    /* Tile Body */
+    .tile-body {
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(22, 22, 28, 0.5) 0%, rgba(16, 16, 20, 0.95) 100%);
+      pointer-events: none;
+      /* Allows click to pass seamlessly to tile */
+    }
+
+    .tile-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .tile-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .tile-role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tile-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tile-tags-preview {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-chip {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tile-open-affordance {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: transform 0.25s ease;
+    }
+
+    .archive-section--pass .tile-open-affordance {
+      color: var(--accent-crimson);
+    }
+
+    .cylinder-tile:hover .tile-open-affordance {
+      transform: translateX(4px);
+    }
+
+    /* Keep long labels contained when tiles are scaled down */
+    .tile-card-meta {
+      min-width: 0;
+      gap: 0.35rem;
+    }
+
+    .tile-card-meta span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tile-card-meta span:last-child {
+      flex-shrink: 0;
+    }
+
+    .tile-card-footer {
+      min-width: 0;
+    }
+
+    .tile-card-footer .tag-chip {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tile-card-footer .tile-open-affordance {
+      flex-shrink: 0;
+    }
+
+    /* Applied by JS when the cylinder has to shrink to fit a narrow screen */
+    .cylinder-stage.is-compact .tile-card-scrim {
+      padding: 0.9rem 0.7rem 0.7rem;
+      gap: 0.2rem;
+    }
+
+    .cylinder-stage.is-compact .tile-card-meta {
+      font-size: 0.58rem;
+      letter-spacing: 0.04em;
+    }
+
+    .cylinder-stage.is-compact .tile-card-title {
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .cylinder-stage.is-compact .tile-card-footer {
+      gap: 0.3rem;
+      margin-top: 0.15rem;
+      padding-top: 0.4rem;
+    }
+
+    .cylinder-stage.is-compact .tile-card-footer .tag-chip {
+      font-size: 0.54rem;
+      padding: 0.12rem 0.35rem;
+    }
+
+    .cylinder-stage.is-compact .tile-open-affordance {
+      font-size: 0.62rem;
+    }
+
+    .cylinder-stage.is-compact .tile-pip {
+      width: 26px;
+      height: 26px;
+      top: 9px;
+      right: 9px;
+      font-size: 0.8rem;
+    }
+
+    /* ==========================================================================
+       5. FULL-FEATURED PROJECT POPUP MODAL
+       ========================================================================== */
+    .project-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s var(--ease-lux);
+      overflow-y: auto;
+    }
+
+    .project-modal-backdrop.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .project-modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 1320px;
+      margin: 2.5vh auto;
+      background: #111114;
+      border-radius: 16px;
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 0.45s var(--ease-lux), opacity 0.45s var(--ease-lux);
+    }
+
+    .project-modal-backdrop.is-active .project-modal-panel {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal Topbar */
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(17, 17, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .modal-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .modal-suit-emblem {
+      font-size: 1.1rem;
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    .modal-index-counter {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .modal-head-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .modal-nav-btn:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: var(--text-primary);
+    }
+
+    .modal-close-trigger {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      margin-left: 0.25rem;
+    }
+
+    .modal-close-trigger:hover {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    /* Modal Main Body — stacked layout */
+    .modal-main-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Modal Image Showcase — all images visible together */
+    .modal-image-showcase {
+      position: relative;
+      background: #08080A;
+      width: 100%;
+      padding: 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-gallery-grid {
+      display: grid;
+      gap: 1.25rem;
+      padding: 1.75rem 2rem 2rem;
+      width: 100%;
+    }
+
+    /* Single image presentation: centered featured frame */
+    .modal-gallery-grid--single {
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-gallery-grid--single .modal-gallery-card {
+      max-width: 580px;
+      width: 100%;
+    }
+
+    /* Two images presentation: 2 columns side-by-side */
+    .modal-gallery-grid--double {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Multi-image presentation (3+ images, e.g. EKKOO 6 images): 3 columns on desktop */
+    .modal-gallery-grid--multi {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Mixed showcase layout: keeps standard 3-column tile width; portrait cover spans 2 rows, rest are 16:9 */
+    .modal-gallery-grid--showcase {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+    }
+
+    .modal-gallery-grid--showcase .modal-gallery-card:first-child {
+      grid-row: span 2;
+      min-height: 0;
+    }
+
+    .modal-gallery-grid--showcase .modal-gallery-card:first-child .modal-gallery-card__frame {
+      aspect-ratio: auto;
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    .modal-gallery-grid--showcase .modal-gallery-card:first-child .modal-gallery-card__img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .modal-gallery-grid--showcase .modal-gallery-card:first-child .modal-gallery-card__info {
+      flex-grow: 0;
+    }
+
+    .modal-gallery-grid--showcase .modal-gallery-card:not(:first-child) .modal-gallery-card__frame {
+      aspect-ratio: 16 / 9;
+    }
+
+    @media (max-width: 860px) {
+
+      .modal-gallery-grid--multi,
+      .modal-gallery-grid--showcase {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-gallery-grid--showcase .modal-gallery-card:first-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        max-width: 420px;
+        width: 100%;
+        justify-self: center;
+      }
+
+      .modal-gallery-grid--showcase .modal-gallery-card:first-child .modal-gallery-card__frame {
+        aspect-ratio: 4 / 5;
+        flex: 0 0 auto;
+      }
+
+      .modal-gallery-grid--showcase .modal-gallery-card:first-child .modal-gallery-card__img {
+        position: static;
+      }
+
+      .modal-gallery-grid--showcase .modal-gallery-card:first-child .modal-gallery-card__info {
+        flex-grow: 1;
+      }
+    }
+
+    @media (max-width: 580px) {
+
+      .modal-gallery-grid--double,
+      .modal-gallery-grid--multi,
+      .modal-gallery-grid--showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-gallery-grid--showcase .modal-gallery-card:first-child {
+        max-width: none;
+      }
+
+      .modal-gallery-grid {
+        padding: 1rem 1rem 1.25rem;
+        gap: 1rem;
+      }
+    }
+
+    /* Individual Gallery Card inside the popup */
+    .modal-gallery-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-lux), border-color 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
+      position: relative;
+    }
+
+    .modal-gallery-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-gallery-card__frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #050507;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .modal-gallery-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s var(--ease-lux);
+    }
+
+    .modal-gallery-card:hover .modal-gallery-card__img {
+      transform: scale(1.02);
+    }
+
+    /* Passion projects: SVGs contain to preserve entire specimen layout; photos cover cleanly */
+    .modal-gallery-card--pass .modal-gallery-card__img[src$=".svg"] {
+      object-fit: contain;
+      padding: 0.75rem;
+    }
+
+    .modal-gallery-card__info {
+      padding: 0.85rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      background: rgba(10, 10, 14, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      flex-grow: 1;
+    }
+
+    .modal-gallery-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .modal-gallery-card__label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .modal-gallery-card--pass .modal-gallery-card__label {
+      color: var(--accent-crimson);
+    }
+
+    .modal-gallery-card__index {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      letter-spacing: 0.06em;
+    }
+
+    .modal-gallery-card__caption {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .modal-gallery-card__zoom-hint {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .modal-gallery-card:hover .modal-gallery-card__zoom-hint {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (hover: none) {
+      .modal-gallery-card__zoom-hint {
+        opacity: 0.88;
+        transform: scale(1);
+      }
+    }
+
+    /* Lightbox Modal for Full-Size Image Inspection */
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-lux);
+    }
+
+    .image-lightbox.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .image-lightbox__close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .image-lightbox__close:hover {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .image-lightbox__content {
+      max-width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .image-lightbox__img,
+    .image-lightbox__video {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-gallery-card__video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-lightbox__caption {
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+      text-align: center;
+      margin: 0;
+      max-width: 700px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Modal Info Panel — editorial two-column spread below images */
+    .modal-info-panel {
+      padding: 2.5rem 2rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.95fr);
+      gap: clamp(1.75rem, 4.5vw, 4.75rem);
+      align-items: start;
+    }
+
+    .modal-info-main {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .modal-meta-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .modal-meta-row--pass {
+      color: var(--accent-crimson);
+    }
+
+    .modal-meta-sep {
+      opacity: 0.5;
+    }
+
+    .modal-project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .modal-project-role {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-description-text {
+      font-size: 0.98rem;
+      line-height: 1.74;
+      color: #D2D0DA;
+      max-width: 58ch;
+      text-wrap: pretty;
+      margin: 0;
+    }
+
+    /* Right column: Studio specification ledger */
+    .modal-details-sheet {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 0.5rem 1.25rem;
+      align-items: baseline;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .spec-row__label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .spec-row__value {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .modal-tags-shelf {
+      display: block;
+    }
+
+    .modal-tag {
+      display: inline;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .modal-tag:not(:last-child)::after {
+      content: ' \00B7  ';
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      .modal-info-panel {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .modal-info-main,
+      .modal-details-sheet {
+        grid-column: 1;
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .project-modal-panel {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .modal-head {
+        padding: 0.85rem 1rem;
+      }
+
+      .modal-index-counter {
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+      }
+
+      .modal-info-panel {
+        padding: 1.5rem 1rem 2.25rem;
+        gap: 1.5rem;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+        padding: 0.8rem 0;
+      }
+
+      .image-lightbox {
+        padding: 0.75rem;
+      }
+
+      .image-lightbox__close {
+        top: max(0.75rem, env(safe-area-inset-top));
+        right: max(0.75rem, env(safe-area-inset-right));
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
+      }
+
+      .image-lightbox__content {
+        max-width: 96vw;
+        max-height: 88dvh;
+      }
+
+      .image-lightbox__img,
+      .image-lightbox__video {
+        max-height: 75dvh;
+      }
+    }
+
+    /* ==========================================================================
+       6. FOOTER / COLOPHON
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: clamp(2.75rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2rem);
+      background: #08080A;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem 1.85rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-nav">
+    <a href="index.html#heroStoryWrapper" class="site-nav__brand" aria-label="Divakar Portfolio Home">
+      <span class="brand-monogram">Divakar</span>
+    </a>
+    <nav class="site-nav__links" aria-label="Main Navigation">
+      <a href="index.html#heroStoryWrapper" class="nav-item">01 Narrative</a>
+      <a href="index.html#workDeck" class="nav-item">02 Archive</a>
+      <a href="projects.html" class="nav-item is-active">03 Projects</a>
+      <a href="index.html#contactColophon" class="nav-item">04 Connect</a>
+    </nav>
+    <div class="site-nav__actions">
+      <div class="site-nav__cta">
+        <a href="assets/Divakar-Resume.pdf" download="Divakar-Resume.pdf" class="btn-lux" aria-label="Download Resume">
+          Resume
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+      </div>
+      <button type="button" class="nav-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="mobileNavDrawer">
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+      <a href="index.html#heroStoryWrapper" class="mobile-nav-link">
+        <span>Narrative</span>
+        <span class="mobile-nav-num">01</span>
+      </a>
+      <a href="index.html#workDeck" class="mobile-nav-link">
+        <span>The Archive Deck</span>
+        <span class="mobile-nav-num">02</span>
+      </a>
+      <a href="projects.html" class="mobile-nav-link is-active">
+        <span>Projects Cylinder</span>
+        <span class="mobile-nav-num">03</span>
+      </a>
+      <a href="index.html#contactColophon" class="mobile-nav-link">
+        <span>Connect</span>
+        <span class="mobile-nav-num">04</span>
+      </a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <span>Visual Designer &amp; Art Director</span>
+      <a href="assets/Divakar-Resume.pdf" download="Divakar-Resume.pdf"
+        style="color: var(--accent-gold); font-weight: 600;">Download Resume &darr;</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========================================================================
+         HERO INTRO SECTION
+         ======================================================================== -->
+    <section class="projects-hero">
+      <div class="bg-watermark" aria-hidden="true">ARCHIVE</div>
+
+      <div class="hero-eyebrow">
+        <span>03 / Complete Portfolio Archive</span>
+      </div>
+
+      <h1 class="projects-hero__title">Two Hemispheres of Craft.</h1>
+
+      <p class="projects-hero__subtitle">
+        Explore corporate client commissions and self-initiated passion explorations.
+      </p>
+
+      <div class="section-switchers">
+        <a href="#corporate" class="switcher-pill switcher-pill--corp is-active">
+          <span>&diams;</span>
+          <span>Corporate Work</span>
+        </a>
+        <a href="#passion" class="switcher-pill switcher-pill--pass">
+          <span>&hearts;</span>
+          <span>Passion Projects</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 1: CORPORATE WORK (REVOLVING 3D CYLINDER)
+         ======================================================================== -->
+    <section class="archive-section archive-section--corp" id="corporate" aria-label="Corporate Work Projects">
+      <div class="section-container">
+
+        <header class="section-header">
+          <div class="suit-tag suit-tag--diamonds">
+            <span>&diams;</span>
+            <span>Jack of Diamonds &middot; Client Commissions</span>
+          </div>
+          <h2 class="section-heading">Corporate Work</h2>
+          <p class="section-desc">
+            Strategic visual identity systems, international wayfinding architecture, design tokens, and editorial
+            monographs crafted for global enterprises.
+          </p>
+        </header>
+
+        <!-- 3D CYLINDER STAGE -->
+        <div class="cylinder-stage" id="corpStage" role="region" aria-label="Corporate projects 3D revolving cylinder">
+          <div class="cylinder-floor-glow" aria-hidden="true"></div>
+          <div class="cylinder-drum" id="corpDrum">
+            <!-- Tiles rendered via JavaScript with 3D cylindrical geometry -->
+          </div>
+        </div>
+        <div class="cylinder-controls" data-controls-for="corpStage">
+          <button type="button" class="cylinder-ctrl-btn" data-dir="-1" aria-label="Rotate corporate cylinder left">&larr;</button>
+          <span class="cylinder-hint-text">Drag to revolve &middot; Tap card to inspect</span>
+          <button type="button" class="cylinder-ctrl-btn" data-dir="1" aria-label="Rotate corporate cylinder right">&rarr;</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: PASSION PROJECTS (REVOLVING 3D CYLINDER)
+         ======================================================================== -->
+    <section class="archive-section archive-section--pass" id="passion" aria-label="Passion Projects">
+      <div class="section-container">
+
+        <header class="section-header">
+          <div class="suit-tag suit-tag--hearts">
+            <span>&hearts;</span>
+            <span>Jack of Hearts &middot; Personal Explorations</span>
+          </div>
+          <h2 class="section-heading">Passion Projects</h2>
+          <p class="section-desc">
+            Disruptive D2C packaging, sun-drenched grab-and-go sun care campaigns, high-impact YouTube thumbnail art
+            direction, and spatial brutalist prints.
+          </p>
+        </header>
+
+        <!-- 3D CYLINDER STAGE -->
+        <div class="cylinder-stage" id="passStage" role="region" aria-label="Passion projects 3D revolving cylinder">
+          <div class="cylinder-floor-glow cylinder-floor-glow--pass" aria-hidden="true"></div>
+          <div class="cylinder-drum" id="passDrum">
+            <!-- Tiles rendered via JavaScript with 3D cylindrical geometry -->
+          </div>
+        </div>
+        <div class="cylinder-controls" data-controls-for="passStage">
+          <button type="button" class="cylinder-ctrl-btn" data-dir="-1" aria-label="Rotate passion cylinder left">&larr;</button>
+          <span class="cylinder-hint-text">Drag to revolve &middot; Tap card to inspect</span>
+          <button type="button" class="cylinder-ctrl-btn" data-dir="1" aria-label="Rotate passion cylinder right">&rarr;</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       PROJECT POPUP MODAL (SHOWS PROJECT IMAGES & FULL DESCRIPTION)
+       ========================================================================== -->
+  <div class="project-modal-backdrop" id="projectModal" role="dialog" aria-modal="true"
+    aria-labelledby="modalProjectTitle">
+    <div class="project-modal-panel">
+
+      <!-- Modal Header -->
+      <div class="modal-head">
+        <div class="modal-badge-group">
+          <span class="modal-suit-emblem" id="modalSuitEmblem">&diams;</span>
+          <span class="modal-index-counter" id="modalIndexCounter">PROJECT 01 / 06</span>
+        </div>
+        <div class="modal-head-controls">
+          <button class="modal-nav-btn" id="modalPrevProjectBtn" title="Previous Project">&larr;</button>
+          <button class="modal-nav-btn" id="modalNextProjectBtn" title="Next Project">&rarr;</button>
+          <button class="modal-close-trigger" id="modalCloseBtn" aria-label="Close Project Modal">&times;</button>
+        </div>
+      </div>
+
+      <!-- Modal Main Stacked Body -->
+      <div class="modal-main-content">
+        <!-- Top: Project Images Showcase (All Images Displayed Together) -->
+        <div class="modal-image-showcase">
+          <div class="modal-gallery-grid" id="modalGalleryGrid">
+            <!-- All project images rendered together dynamically -->
+          </div>
+        </div>
+
+        <!-- Bottom: Project Information -->
+        <div class="modal-info-panel">
+          <div class="modal-info-main">
+            <div class="modal-meta-row" id="modalMetaRow">
+              <span id="modalClientText">AURA GLOBAL BANKING</span>
+              <span class="modal-meta-sep" aria-hidden="true">&middot;</span>
+              <span id="modalYearText">2025</span>
+            </div>
+
+            <h3 class="modal-project-title" id="modalProjectTitle">Aura Fintech System</h3>
+            <p class="modal-project-role" id="modalProjectRole">Brand System &amp; Identity Architecture</p>
+
+            <p class="modal-description-text" id="modalDescriptionText">
+              Holistic visual identity, algorithmic data charts, and design token architecture for an international
+              next-generation investment bank.
+            </p>
+          </div>
+
+          <dl class="modal-details-sheet">
+            <div class="spec-row">
+              <dt class="spec-row__label">Client</dt>
+              <dd class="spec-row__value" id="modalSpecClient">Aura Global Banking</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-row__label">Deliverables</dt>
+              <dd class="spec-row__value" id="modalSpecDeliverables">Design System, Token Architecture</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-row__label">Disciplines</dt>
+              <dd class="spec-row__value modal-tags-shelf" id="modalTagsShelf">
+                <!-- Discipline labels -->
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Full-Size Image Inspection -->
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="image-lightbox__close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+    <div class="image-lightbox__content">
+      <img src="" alt="Enlarged Artwork View" id="lightboxImg" class="image-lightbox__img">
+      <video src="" id="lightboxVideo" class="image-lightbox__video" controls playsinline loop
+        style="display:none;"></video>
+      <p id="lightboxCaption" class="image-lightbox__caption"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="index.html#heroStoryWrapper" class="site-nav__brand">
+        <span class="brand-monogram">Divakar</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html#heroStoryWrapper">01 Narrative</a>
+        <a href="index.html#workDeck">02 The Archive Deck</a>
+        <a href="projects.html">03 Projects Cylinder</a>
+        <a href="index.html#contactColophon">04 Connect</a>
+      </div>
+      <p class="footer-copy">
+        &copy; 2026 Divakar. Visual Designer &amp; Art Director &middot; Designed &amp; engineered with quiet luxury.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       7. JAVASCRIPT: DATA, 3D CYLINDER PHYSICS & POPUP INTERACTION
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         DATA: CORPORATE & PASSION PROJECTS
+         Each project includes multiple images and rich narrative descriptions.
+         ======================================================================== */
+      const PROJECTS_DATA = {
+        corporate: [
+          {
+            id: 'corp-ekkoo',
+            title: 'EKKOO Luxury Fragrance Campaign',
+            client: 'EKKOO Fragrances',
+            year: '2025',
+            role: 'Luxury Packaging & Campaign Art Direction',
+            category: 'corporate',
+            accent: '#D4AF37',
+            images: [
+              'assets/projects/corporate-1.jpg',
+              'assets/projects/corporate-1-den733-silk.jpg',
+              'assets/projects/corporate-1-den733-entrance.jpg',
+              'assets/projects/corporate-1-madness.jpg',
+              'assets/projects/corporate-1-astral.jpg',
+              'assets/projects/corporate-1-goosebumps.jpg'
+            ],
+            captions: [
+              'White Musk Campaign &middot; Warm Amber Lighting & Cinematic Glasswork',
+              'DEN733 Silk Visual &middot; "Timeless &middot; Confidence &middot; Mysterious" Crimson Satin Drape',
+              'DEN733 Noir Visual &middot; "Make Every Entrance Your Own" Chiaroscuro Portrait',
+              'Madness Edition Visual &middot; "Leave a Little Intrigue Behind" Luxury Still Life',
+              'Astral Edition Campaign &middot; "A Treat Monsters Can\'t Resist" Shadowplay Visual',
+              'Sensory Brand Narrative &middot; "It\'s Just a Perfume" Goosebumps Macro Art Direction'
+            ],
+            labels: [
+              'White Musk',
+              'DEN733 Silk',
+              'DEN733 Noir',
+              'Madness',
+              'Astral',
+              'Brand Concept'
+            ],
+            description: 'A warm, cinematic brand campaign and visual art direction for EKKOO\'s flagship fragrance collection, spanning White Musk, DEN733, Astral, and Madness editions. The visual architecture balances tactile sensuality with refined editorial authority, pairing rich red velvet textures, dramatic chiaroscuro lighting, and golden candlelight reflections with precision typography and minimalist glass bottle design.',
+            specs: {
+              client: 'EKKOO Luxury Fragrances',
+              deliverables: 'Campaign Visuals, Bottle Graphics, Social Creative, Poster Suite'
+            },
+            tags: ['Luxury Packaging', 'Fragrance Campaign', 'Art Direction', 'Product Visuals', 'Brand Identity']
+          },
+          {
+            id: 'corp-deuclid',
+            title: 'D\'Euclid Cafe Brand Identity',
+            client: 'D\'Euclid Cafe',
+            year: '2024',
+            role: 'Brand Identity & Environmental Campaign',
+            category: 'corporate',
+            accent: '#2C5E43',
+            images: [
+              'assets/projects/corporate-2.jpg',
+              'assets/projects/corporate-2-storefront.jpg',
+              'assets/projects/corporate-2-tamping.jpg',
+              'assets/projects/corporate-2-grind-pour.jpg',
+              'assets/projects/corporate-2-roasted-beans.jpg',
+              'assets/projects/corporate-2-coffee-pairing.jpg'
+            ],
+            captions: [
+              'Primary Campaign Artwork &middot; "Skilled Hands. Sharp Senses." Artisanal Barista Storytelling',
+              'Architectural Environmental Branding &middot; "We Are Now Open" Dimensional Facade Signage',
+              'Barista Excellence &middot; "Trained to Brew the Perfect Cup" Ergonomic Portafilter Tamping',
+              'Espresso Extraction Ritual &middot; "From Grind to Pour, Every Detail Matters Here"',
+              'Specialty Bean Sourcing &middot; "Freshly Roasted Beans: No Bitterness, Just Full-Bodied"',
+              'Lifestyle Narrative &middot; "Drink Coffee After Breakfast" Flaky Croissant & Heart Latte Art'
+            ],
+            labels: [
+              'Barista Craft',
+              'Storefront Identity',
+              'Brewing Precision',
+              'Grind to Pour',
+              'Artisanal Roastery',
+              'Ritual & Pairing'
+            ],
+            description: 'Comprehensive visual identity, architectural signage, and editorial social storytelling for D\'Euclid Cafe. The design language celebrates geometric Euclidean precision, artisanal coffee craftsmanship, and the meditative morning ritual. Crisp emerald green typography and architectural emblem graphics harmonize with tactile black-and-white and warm golden photographic narratives across storefronts, roastery menus, and social touchpoints.',
+            specs: {
+              client: 'D\'Euclid Cafe & Artisanal Roastery',
+              deliverables: 'Brand Identity, Dimensional Signage, Social Creative Suite, Packaging'
+            },
+            tags: ['F&B Branding', 'Artisanal Cafe', 'Social Campaign', 'Brand Storytelling', 'Print & Environmental']
+          },
+          {
+            id: 'corp-springsoft',
+            title: 'Spring Soft Touch FMCG Campaign',
+            client: 'Spring Soft Touch',
+            year: '2024',
+            role: 'FMCG Packaging & Campaign Visuals',
+            category: 'corporate',
+            accent: '#E88C38',
+            images: [
+              'assets/projects/corporate-3.jpg',
+              'assets/projects/corporate-3-foot-mask.jpg',
+              'assets/projects/corporate-3-sunblock-mirror.jpg',
+              'assets/projects/corporate-3-sunblock-bag.jpg',
+              'assets/projects/corporate-3-campaign-reel.mp4'
+            ],
+            captions: [
+              'Primary Campaign Artwork &middot; Waterless Manicure Lifestyle Packaging & Direction',
+              'Foot Care Campaign &middot; "Open the Door to Softer Feet" Locker Studio Visual',
+              'Sun Care Editorial &middot; Anti-Aging SPF UV 60 Mirror Reflection & Sunny Sky Narrative',
+              'Summer Lifestyle Touchpoint &middot; Sunblock Tube & Woven Beach Tote Bag',
+              'Commercial Campaign Reel &middot; Animated Product Lineup Motion Design & Clothesline Display'
+            ],
+            labels: [
+              'Hand Mask',
+              'Foot Mask',
+              'Sunblock Editorial',
+              'Summer Lifestyle',
+              'Commercial Reel'
+            ],
+            description: 'Comprehensive packaging architecture, sunlit lifestyle marketing collateral, and animated social video campaign for Spring Soft Touch\'s personal care series. Spanning hydrating waterless manicure/pedicure masks and SPF 60 anti-aging sunblock, the visual identity pairs vibrant dual-tone typography and certified benefit iconography with an aspirational Mediterranean coastal aesthetic.',
+            specs: {
+              client: 'Spring Soft Touch Personal Care',
+              deliverables: 'Retail Packaging, Instructional Iconography, Lifestyle Visuals, Commercial Reel'
+            },
+            tags: ['Packaging Design', 'FMCG Branding', 'Beauty & Skincare', 'Motion Design', 'Advertising']
+          },
+          {
+            id: 'corp-ent',
+            title: 'Advanced ENT Centre Clinical Campaign',
+            client: 'Dr. Mitul Bhatt\'s Advanced ENT Centre',
+            year: '2024',
+            role: 'Healthcare Identity & Patient Outreach Design',
+            category: 'corporate',
+            accent: '#1976D2',
+            images: [
+              'assets/projects/corporate-4.jpg',
+              'assets/projects/corporate-4-doctor-welcome.jpg',
+              'assets/projects/corporate-4-rhinoplasty.jpg',
+              'assets/projects/corporate-4-hearing-assessment.jpg',
+              'assets/projects/corporate-4-vocal-care.jpg',
+              'assets/projects/corporate-4-clinic-location.jpg'
+            ],
+            captions: [
+              'Primary Campaign Visual &middot; "Specialized ENT Care" Ear, Nose & Throat Clinical Trust System',
+              'Physician Profile &middot; Dr. Mitul Chaitan Bhatt (M.S., DNB, MNAMS) Ear, Nose & Throat Surgeon',
+              'Corrective & Aesthetic Surgery &middot; Nasal Airway, Breathing Function & Structural Rhinoplasty',
+              'Audiology Diagnostic Care &middot; "How Well Are You Actually Hearing?" Sound & Frequency Testing',
+              'Laryngology & Voice Diagnostics &middot; "A Hoarse Voice Isn\'t Always Just a Cold" Vocal Cord Care',
+              'Patient Wayfinding & Access &middot; 3D Architectural Map to Grant Road Clinic (Opp. Bhatia Hospital)'
+            ],
+            labels: [
+              'Specialized Care',
+              'Chief Surgeon',
+              'Rhinoplasty',
+              'Hearing Assessment',
+              'Vocal Health',
+              'Clinic Location'
+            ],
+            description: 'A comprehensive multi-channel healthcare communications framework and patient acquisition campaign created for Dr. Mitul Bhatt\'s Advanced ENT Centre. Focused on warmth, clarity, and clinical trust, the design pairs clean medical iconography and human-centric anatomical illustrations with accessible high-contrast typography, clinical blue geometries, and 3D architectural wayfinding maps.',
+            specs: {
+              client: 'Dr. Mitul Bhatt\'s Advanced ENT Centre',
+              deliverables: 'Clinic Brand Identity, Specialized Procedure Posters, Patient Educational Series, Wayfinding'
+            },
+            tags: ['Healthcare Branding', 'Medical Communications', 'Typography', 'Patient Outreach', 'Information Design']
+          },
+          {
+            id: 'corp-srv',
+            title: 'SRV Interiors "The Art of Contrast"',
+            client: 'SRV Interiors',
+            year: '2025',
+            role: 'Luxury Editorial Direction & Spatial Marketing',
+            category: 'corporate',
+            accent: '#C49A58',
+            images: [
+              'assets/projects/corporate-5.jpg',
+              'assets/projects/corporate-5-bedroom.jpg',
+              'assets/projects/corporate-5-bathroom.webp',
+              'assets/projects/corporate-5-reel-1.mp4',
+              'assets/projects/corporate-5-reel-2.mp4',
+              'assets/projects/corporate-5-reel-3.mp4'
+            ],
+            captions: [
+              'Primary Campaign Artwork &middot; "The Art of Contrast" Spatial Textures & Tactile Contrast Editorial',
+              'Master Bedroom Suite &middot; "The Art of Resting" Clean Lines, Fluted Paneling & Ambient Glow',
+              'Artisanal Powder Room &middot; "Every Space Has a Story" Ribbed Walnut Vanity & Slate Tiles',
+              'Architectural Motion Vignette I &middot; Spatial Flow, Ambient Illumination & Textural Harmony',
+              'Architectural Motion Vignette II &middot; Bespoke Joinery & Material Transitions Walkthrough',
+              'Architectural Motion Vignette III &middot; Editorial Living Room Cinematic Perspective'
+            ],
+            labels: [
+              'Living Space',
+              'Bedroom Suite',
+              'Vanity & Bath',
+              'Spatial Reel I',
+              'Spatial Reel II',
+              'Spatial Reel III'
+            ],
+            description: 'High-end architectural and interior design branding for SRV Interiors. Centered around the theme "The Art of Contrast", this campaign highlights tactile harmony between organic wood, velvet, and metallic textures through subtle circular spatial framing, bespoke serif typography, and warm, luminous photographic grading.',
+            specs: {
+              client: 'SRV Interiors',
+              deliverables: 'Brand Identity, Editorial Catalog, Social Campaign Suite'
+            },
+            tags: ['Interior Architecture', 'Luxury Editorial', 'Typography', 'Spatial Marketing', 'Brand Identity']
+          },
+          {
+            id: 'corp-renewsys',
+            title: 'RenewSys TOPCon Solar Technology',
+            client: 'RenewSys India',
+            year: '2024',
+            role: 'Corporate Communications & Technical Campaign',
+            category: 'corporate',
+            accent: '#0088CC',
+            images: [
+              'assets/projects/corporate-6.jpg',
+              'assets/projects/corporate-6-commercial-install.jpg',
+              'assets/projects/corporate-6-top-performer.jpg',
+              'assets/projects/corporate-6-pv-innovation.jpg',
+              'assets/projects/corporate-6-kiwa-perspective.jpg',
+              'assets/projects/corporate-6-kiwa-scorecard.jpg'
+            ],
+            captions: [
+              '5-Star BEE Rating Official Announcement &middot; "Setting the Gold Standard in Solar" Podium Visual',
+              'Commercial PV Installations &middot; "Three Key Advantages" Rooftop Engineering Campaign',
+              'Kiwa PVEL 2025 Reliability Scorecard &middot; TOPCon Upright Panel Technical Showcase',
+              'Photovoltaic Innovation &middot; "Raising the Bar" Precision Wafer & Cell Architecture',
+              'TOPCon Reliability Engineering &middot; Perspective Panel Grid & Certification Badge',
+              'Global Benchmark Certification &middot; RenewSys Modules Recognized by Kiwa PVEL'
+            ],
+            labels: [
+              'BEE 5-Star Rating',
+              'Commercial PV',
+              'Kiwa Top Performer',
+              'PV Innovation',
+              'Module Engineering',
+              'Official Recognition'
+            ],
+            description: 'A multi-part high-impact technical marketing campaign celebrating RenewSys TOPCon photovoltaic solar modules achieving India\'s premier 5-Star BEE energy rating and Kiwa PVEL 2025 Top Performer global recognition. Crafted for industrial B2B leadership, combining clean technological typography, official government and international testing scorecards, and crisp photorealistic module engineering across expansive solar installations.',
+            specs: {
+              client: 'RenewSys India · Enpee Group',
+              deliverables: 'B2B Industrial Adverts, Technical Press Releases, Trade Show Visuals, Social Suite'
+            },
+            tags: ['Renewable Energy', 'Technical Communications', 'Corporate B2B', 'CleanTech', 'Print & Digital Campaign']
+          }
+        ],
+
+        passion: [
+          {
+            id: 'pass-sugar',
+            title: 'Beyond The Sugar "Super Sweetener"',
+            client: 'Beyond The Sugar',
+            year: '2025',
+            role: 'D2C Brand Identity, Packaging & Retention Marketing',
+            category: 'passion',
+            accent: '#7054B6',
+            images: [
+              'assets/projects/passion-sugar-cake.jpg',
+              'assets/projects/passion-sugar-dessert.jpg',
+              'assets/projects/passion-sugar-coffee.jpg',
+              'assets/projects/passion-sugar-emailer.png'
+            ],
+            captions: [
+              'Performance Ad Visual &middot; "Everyday Indulgence Made Guilt-Free" Zero-Calorie Chocolate Cake & Brownies Campaign',
+              'Festive & Wellness Ad Visual &middot; "Lose Weight Without Losing Dessert" Traditional Sweets & Superfood Bowls',
+              'Beverage Pairing Visual &middot; "India\'s Best Sugar Substitute" Zero Aftertaste Morning Coffee & Fine Sweetener Texture',
+              'Retention Editorial Emailer &middot; "The Comeback Crew" Direct-to-Consumer Retention Narrative &middot; <a href="assets/projects/passion-sugar-emailer.pdf" target="_blank" style="color:var(--accent-gold); text-decoration:underline;">View Original PDF</a>'
+            ],
+            labels: [
+              'Guilt-Free Bakes',
+              'Zero-Calorie Sweets',
+              'Morning Brew',
+              'Editorial Emailer'
+            ],
+            description: 'A high-energy, disruptive brand identity, packaging design, and omnichannel growth marketing campaign for Beyond The Sugar (BTS), India\'s 1st superfood sweetener brand crafted with monkfruit and allulose. Engineered to challenge traditional sweetener tropes, the visual system unites retro-pop character packaging, vivid appetite-focused food photography across morning bakes and festive sweets, and an audacious conversational retention emailer celebrating "The Comeback Crew" in their revolt against the sugar industrial complex.',
+            specs: {
+              client: 'Beyond The Sugar · BTS Superfoods',
+              deliverables: 'Packaging Architecture, Social Performance Creatives, Retention Emailer Suite, D2C Collateral'
+            },
+            tags: ['Packaging Design', 'D2C Marketing', 'Brand Identity', 'Email Design', 'Art Direction', 'Food & Beverage']
+          },
+          {
+            id: 'pass-sundaze',
+            title: 'SUNDAZE SPF 50 "Grab-and-Go" Campaign',
+            client: 'SUNDAZE Sun Care',
+            year: '2025',
+            role: 'Brand Identity, Packaging & Social Campaign Art Direction',
+            category: 'passion',
+            accent: '#FF5F1F',
+            images: [
+              'assets/projects/passion-sundaze-car.jpg',
+              'assets/projects/passion-sundaze-door.jpg',
+              'assets/projects/passion-sundaze-model.jpg',
+              'assets/projects/passion-sundaze-pocket.jpg'
+            ],
+            captions: [
+              'Hero Campaign Visual &middot; "Out The Door? Bring Your SPF." High-Energy Suncare Travel Essentials & Sunlit Sky',
+              'Automotive Product Still Life &middot; "SPF But Make It Grab-And-Go." Cobalt Blue Sports Car Hood Reflection & Exposed Balm Texture',
+              'Brand Editorial Portrait &middot; "Meet Sundaze SPF 50" Retro-Pop Summer Model & Monochromatic Cobalt Tile Grid',
+              'Everyday Carry Narrative &middot; "Keys. Phone. Sundaze." Raw Denim Pocket Composition with Daily Summer Essentials'
+            ],
+            labels: [
+              'Out The Door',
+              'Grab-And-Go',
+              'Editorial Portrait',
+              'Everyday Carry'
+            ],
+            description: 'A sun-drenched, high-energy brand identity, packaging art direction, and social campaign for SUNDAZE, an SPF 50 grab-and-go sunscreen stick created for effortless daily protection. Built on the electric chromatic tension between saturated Tangerine Orange and cobalt Riviera Blue, the visual architecture pairs bold, playful headline typography with tactile automotive reflections, poolside tiled backdrops, and spontaneous on-the-go lifestyle narratives.',
+            specs: {
+              client: 'SUNDAZE Sun Care · Personal Project',
+              deliverables: 'Brand Identity, Packaging Architecture, Campaign Art Direction, Social Performance Creatives'
+            },
+            tags: ['Sun Care Campaign', 'Packaging Design', 'Art Direction', 'D2C Branding', 'Social Creative']
+          },
+          {
+            id: 'pass-trs-thumbnails',
+            title: 'Youtube Thumbnails',
+            client: 'Youtube Thumbnails · Concept Series',
+            year: '2025',
+            role: 'YouTube Thumbnail Art Direction & Visual Packaging',
+            category: 'passion',
+            accent: '#FF1F3D',
+            galleryLayout: 'showcase-16x9',
+            images: [
+              'assets/projects/passion-trs-cover.jpg',
+              'assets/projects/passion-trs-gut-health.jpg',
+              'assets/projects/passion-trs-neck-pain.jpg',
+              'assets/projects/passion-trs-chai-wala.jpg',
+              'assets/projects/passion-trs-ozempic.jpg',
+              'assets/projects/passion-trs-gold-note.jpg',
+              'assets/projects/passion-trs-neck-pain-green.jpg'
+            ],
+            captions: [
+              'Series Showcase Cover &middot; Multi-Episode Podcast Thumbnail Collection &amp; 3D YouTube Branding',
+              'Health &amp; Wellness Episode &middot; "Heal Your Gut Health" ft. Dr. Shubham Vatsya',
+              'Spine &amp; Mobility Episode &middot; "Fix Neck Pain Properly" (Edition I) ft. Dr. Ravi Khamar',
+              'Entrepreneurship Episode &middot; "Crorepati Chai Wala" ft. Anubhav Dubey',
+              'Medical Deep-Dive Episode &middot; "Real Truth of Ozempic" ft. Dr. Ambrish Mithal',
+              'Finance &amp; Macro Episode &middot; "World\'s First Gold Note" ft. Rahul Sagar',
+              'Spine &amp; Mobility Episode &middot; "Fix Neck Pain Properly" (Edition II) ft. Dr. Ravi Khamar'
+            ],
+            labels: [
+              'Series Cover',
+              'Gut Health',
+              'Neck Pain I',
+              'Crorepati Chai Wala',
+              'Truth of Ozempic',
+              'First Gold Note',
+              'Neck Pain II'
+            ],
+            description: 'A high-impact YouTube thumbnail art direction series crafted for podcast episodes on The Ranveer Show. Designed for instant mobile and desktop feed legibility, each 16:9 composition balances dramatic dual-subject portrait lighting, expressive guest framing, symbolic foreground storytelling, and bold high-contrast typography tuned to each episode\'s emotional hook.',
+            specs: {
+              client: 'The Ranveer Show · Personal Exploration',
+              deliverables: '16:9 YouTube Thumbnails, Series Cover Showcase, Typography System'
+            },
+            tags: ['YouTube Thumbnails', 'Art Direction', 'Photo Manipulation', 'Typography', 'Podcast Packaging']
+          },
+          {
+            id: 'pass-concrete',
+            title: 'Concrete Poetry Exhibition',
+            client: 'Gallery Poddar',
+            year: '2023',
+            role: 'Print & Spatial Installation',
+            category: 'passion',
+            accent: '#E63946',
+            images: [
+              'assets/projects/passion-concrete.svg',
+              'assets/projects/passion-concrete-detail.svg'
+            ],
+            captions: [
+              'Primary Visual &middot; Silkscreen Posters Triptych & Architectural Overprints',
+              'Detailed Specification &middot; Spatial Exhibition Hanging at Gallery Poddar'
+            ],
+            labels: ['Poster Triptych', 'Exhibition Wall'],
+            description: 'A 12-poster series and gallery installation exploring brutalist municipal infrastructure through overprinted spot colors, geometric structural forms, and typographic concrete poetry grids. Exhibited over three weeks at Gallery Poddar, printed on 300gsm recycled archival kraft card.',
+            specs: {
+              client: 'Gallery Exhibition',
+              deliverables: '12 A1 Silkscreen Posters, Exhibition Catalogue'
+            },
+            tags: ['Posters', 'Exhibition Design', 'Concrete Poetry', 'Serigraphy', 'Brutalism']
+          },
+          {
+            id: 'pass-nocturne',
+            title: 'Kala Ghoda Nocturne Series',
+            client: 'Personal Art Direction',
+            year: '2024',
+            role: 'Analog Film Photography & Photo Essays',
+            category: 'passion',
+            accent: '#E63946',
+            images: [
+              'assets/projects/passion-nocturne.svg',
+              'assets/projects/passion-nocturne-detail.svg'
+            ],
+            captions: [
+              'Primary Visual &middot; 6x7 Medium Format Negative & Night Light Streaks',
+              'Detailed Specification &middot; Contact Sheet Darkroom Proofs (Frames 07, 08, 09)'
+            ],
+            labels: ['Medium Format Frame', 'Contact Sheet Proofs'],
+            description: 'A nocturnal photographic essay exploring Victorian Gothic and Art Deco architectural silhouettes across Mumbai’s heritage arts precinct after midnight. Captured exclusively on medium-format 120 black-and-white film using long exposures that trace passing taxi headlights against centuries-old stone facades.',
+            specs: {
+              client: 'Personal Visual Direction',
+              deliverables: 'Silver Gelatin Darkroom Prints, Slipcased Zine'
+            },
+            tags: ['Film Photography', '120 Medium Format', 'Silver Gelatin', 'Night Architecture', 'Editorial']
+          },
+          {
+            id: 'pass-vernaculars',
+            title: 'Almanac of Lost Vernaculars',
+            client: 'Self-Published Book',
+            year: '2025',
+            role: 'Hand-Bound Letterpress & Foil Edition',
+            category: 'passion',
+            accent: '#E63946',
+            images: [
+              'assets/projects/passion-vernaculars.svg',
+              'assets/projects/passion-vernaculars-detail.svg'
+            ],
+            captions: [
+              'Primary Visual &middot; Hand-Bound Gilded Leather Spine & Debossed Seal',
+              'Detailed Specification &middot; Open Interior Spread & 1948 Woodcut Akshara'
+            ],
+            labels: ['Book Cover & Spine', 'Interior Spread Specimen'],
+            description: 'A hand-bound bibliographic volume documenting vanishing sign-painting scripts, cinema hoarding typography, and tinplate lithography across peninsular India. Featuring debossed gold foil stamping on Nigerian goatskin leather spines and hand-set wood-type letterpress title pages, numbered in a strictly limited run of 100 copies.',
+            specs: {
+              client: 'Independent Book Arts Studio',
+              deliverables: 'Hand-Bound Hardcover Book, Slipcase, Woodcuts'
+            },
+            tags: ['Bookbinding', 'Letterpress', 'Sign Painting', 'Vernacular Typography', 'Archival Edition']
+          }
+        ]
+      };
+
+      /* ========================================================================
+         REVOLVING 3D CYLINDER CONTROLLER CLASS
+         Clean slow-motion revolution without cluttering control buttons.
+         Direct click/touch handling for instant popup activation.
+         ======================================================================== */
+      class CylinderCarousel {
+        constructor(config) {
+          this.category = config.category;
+          this.stage = document.getElementById(config.stageId);
+          this.drum = document.getElementById(config.drumId);
+          this.controls = document.querySelector(`[data-controls-for="${config.stageId}"]`);
+          this.data = PROJECTS_DATA[this.category];
+          this.total = this.data.length;
+          this.angleStep = 360 / this.total;
+
+          this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+          this.prefersReducedMotion = this.reducedMotionQuery.matches;
+          this.currentAngle = 0;
+          this.targetAngle = null;
+          this.speed = 0.12; // Calm slow motion: ~0.12 deg per frame
+          this.isPaused = false;
+          this.isDragging = false;
+          this.radius = 0;
+          this.tileWidth = 0;
+
+          this.updateRadius();
+          this.renderTiles();
+          this.bindEvents();
+          this.startLoop();
+        }
+
+        updateRadius() {
+          // Re-read the stylesheet metrics for the current breakpoint first, so
+          // this method can be called repeatedly on resize without stacking
+          // previous fit overrides.
+          this.stage.style.removeProperty('--cylinder-radius');
+          this.stage.style.removeProperty('--tile-width');
+          this.stage.style.removeProperty('--tile-height');
+          this.stage.style.removeProperty('--stage-height');
+          this.stage.style.removeProperty('--stage-perspective');
+
+          const style = window.getComputedStyle(this.stage);
+          const read = (name, fallback) => {
+            const value = parseFloat(style.getPropertyValue(name));
+            return Number.isFinite(value) ? value : fallback;
+          };
+
+          const base = {
+            radius: read('--cylinder-radius', 410),
+            tileWidth: read('--tile-width', 310),
+            tileHeight: read('--tile-height', 420),
+            stageHeight: read('--stage-height', 600),
+            perspective: read('--stage-perspective', 1450)
+          };
+
+          // The drum is projected with perspective, so tiles near the sides are
+          // magnified and can spill outside a narrow viewport. Measure that
+          // worst-case half-width and shrink the whole rig (radius, tile size
+          // and perspective) uniformly until it fits the stage.
+          const stageWidth = this.stage.clientWidth || window.innerWidth;
+          const availableHalf = Math.max(120, stageWidth / 2 - 10);
+          const baseHalf = this.measureHalfExtent(base.radius, base.tileWidth, base.perspective);
+          const scale = Math.min(1, availableHalf / baseHalf);
+
+          this.radius = base.radius * scale;
+          this.tileWidth = base.tileWidth * scale;
+
+          this.stage.classList.toggle('is-compact', this.tileWidth < 150);
+
+          this.stage.style.setProperty('--cylinder-radius', `${this.radius.toFixed(2)}px`);
+          this.stage.style.setProperty('--tile-width', `${this.tileWidth.toFixed(2)}px`);
+          this.stage.style.setProperty('--tile-height', `${(base.tileHeight * scale).toFixed(2)}px`);
+          this.stage.style.setProperty('--stage-height', `${(base.stageHeight * scale).toFixed(2)}px`);
+          this.stage.style.setProperty('--stage-perspective', `${(base.perspective * scale).toFixed(2)}px`);
+        }
+
+        measureHalfExtent(radius, tileWidth, perspective) {
+          const halfTile = tileWidth / 2;
+          let maxExtent = 0;
+
+          for (let deg = 0; deg <= 90; deg += 0.5) {
+            const rad = (deg * Math.PI) / 180;
+            const sin = Math.sin(rad);
+            const cos = Math.cos(rad);
+            const centerX = radius * sin;
+            const centerZ = radius * cos;
+            const edgeX = halfTile * cos;
+            const edgeZ = -halfTile * sin;
+
+            // Perspective projection of both horizontal edges of the tile.
+            const frontEdge = (centerX + edgeX) * perspective / (perspective - (centerZ + edgeZ));
+            const backEdge = (centerX - edgeX) * perspective / (perspective - (centerZ - edgeZ));
+
+            maxExtent = Math.max(maxExtent, Math.abs(frontEdge), Math.abs(backEdge));
+          }
+
+          return maxExtent;
+        }
+
+        renderTiles() {
+          this.drum.innerHTML = '';
+          const isCorp = this.category === 'corporate';
+          const suitIcon = isCorp ? '&diams;' : '&hearts;';
+          const suitClass = isCorp ? 'tile-pip--corp' : 'tile-pip--pass';
+
+          this.data.forEach((project, index) => {
+            const tile = document.createElement('article');
+            tile.className = isCorp ? 'cylinder-tile cylinder-tile--corp' : 'cylinder-tile cylinder-tile--pass';
+            tile.dataset.index = index;
+            tile.dataset.id = project.id;
+            tile.setAttribute('tabindex', '0');
+            tile.setAttribute('role', 'button');
+            tile.setAttribute('aria-label', `${project.title}: Click to view project images and description`);
+
+            const angle = index * this.angleStep;
+            tile.style.transform = `rotateY(${angle}deg) translateZ(${this.radius}px)`;
+
+            tile.innerHTML = `
+              <div class="tile-full-visual">
+                <img src="${project.images[0]}" alt="${project.title} project card" class="tile-full-img" loading="lazy" onerror="this.onerror=null; this.src='assets/deck-back.png';">
+                <div class="tile-pip ${suitClass}" aria-hidden="true">${suitIcon}</div>
+                <div class="tile-card-scrim">
+                  <div class="tile-card-meta">
+                    <span>${project.client}</span>
+                    <span>${project.year}</span>
+                  </div>
+                  <h3 class="tile-card-title">${project.title}</h3>
+                  <div class="tile-card-footer">
+                    <span class="tag-chip">${project.tags[0] || 'Design'}</span>
+                    <span class="tile-open-affordance">Inspect &rarr;</span>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            this.drum.appendChild(tile);
+          });
+        }
+
+        bindEvents() {
+          window.addEventListener('resize', () => {
+            this.updateRadius();
+            this.updateTilePositions();
+          });
+
+          if (this.reducedMotionQuery && this.reducedMotionQuery.addEventListener) {
+            this.reducedMotionQuery.addEventListener('change', (e) => {
+              this.prefersReducedMotion = e.matches;
+            });
+          }
+
+          // Hover pauses rotation smoothly (mouse only so touch taps never get sticky-paused)
+          this.stage.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'mouse') {
+              this.isPaused = true;
+            }
+          });
+          this.stage.addEventListener('pointerleave', (e) => {
+            if (e.pointerType === 'mouse' && !this.isDragging) {
+              this.isPaused = false;
+            }
+          });
+
+          // Prev / Next nudge controls
+          if (this.controls) {
+            this.controls.querySelectorAll('.cylinder-ctrl-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const dir = parseInt(btn.dataset.dir, 10) || 1;
+                const base = this.targetAngle !== null ? this.targetAngle : this.currentAngle;
+                const snapped = Math.round(base / this.angleStep) * this.angleStep;
+                if (this.prefersReducedMotion) {
+                  this.currentAngle = snapped - dir * this.angleStep;
+                  this.targetAngle = null;
+                } else {
+                  this.targetAngle = snapped - dir * this.angleStep;
+                }
+              });
+            });
+          }
+
+          // Intuitive drag & click handling without fighting vertical touch scrolling
+          let downX = 0;
+          let downY = 0;
+          let isPointerDown = false;
+          let hasDragged = false;
+          let isVerticalScroll = false;
+          let startAngle = 0;
+          let clickedTile = null;
+
+          this.stage.addEventListener('pointerdown', (e) => {
+            isPointerDown = true;
+            hasDragged = false;
+            isVerticalScroll = false;
+            downX = e.clientX;
+            downY = e.clientY;
+            startAngle = this.currentAngle;
+            this.targetAngle = null;
+            clickedTile = e.target.closest('.cylinder-tile');
+          });
+
+          window.addEventListener('pointermove', (e) => {
+            if (!isPointerDown || isVerticalScroll) return;
+            const deltaX = e.clientX - downX;
+            const deltaY = e.clientY - downY;
+
+            if (!hasDragged) {
+              if (Math.hypot(deltaX, deltaY) < 6) return;
+              if (e.pointerType === 'touch' && Math.abs(deltaY) > Math.abs(deltaX)) {
+                isVerticalScroll = true;
+                return;
+              }
+            }
+
+            hasDragged = true;
+            this.isDragging = true;
+            this.currentAngle = startAngle + deltaX * 0.35;
+          });
+
+          const onPointerEnd = (e) => {
+            if (!isPointerDown) return;
+            isPointerDown = false;
+
+            if (!hasDragged && !isVerticalScroll && clickedTile) {
+              const idx = parseInt(clickedTile.dataset.index, 10);
+              if (!isNaN(idx)) {
+                openProjectModal(this.category, idx);
+              }
+            }
+
+            setTimeout(() => {
+              this.isDragging = false;
+              if (e.pointerType !== 'mouse' || !this.stage.matches(':hover')) {
+                this.isPaused = false;
+              }
+            }, 60);
+          };
+
+          window.addEventListener('pointerup', onPointerEnd);
+          window.addEventListener('pointercancel', onPointerEnd);
+
+          // Keyboard accessibility (Enter / Space on focused tile)
+          this.drum.addEventListener('keydown', (e) => {
+            const tile = e.target.closest('.cylinder-tile');
+            if (!tile) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const idx = parseInt(tile.dataset.index, 10);
+              if (!isNaN(idx)) {
+                openProjectModal(this.category, idx);
+              }
+            }
+          });
+        }
+
+        updateTilePositions() {
+          const tiles = this.drum.querySelectorAll('.cylinder-tile');
+          tiles.forEach((tile, index) => {
+            const angle = index * this.angleStep;
+            tile.style.transform = `rotateY(${angle}deg) translateZ(${this.radius}px)`;
+          });
+        }
+
+        startLoop() {
+          const loop = () => {
+            if (this.targetAngle !== null) {
+              const diff = this.targetAngle - this.currentAngle;
+              if (Math.abs(diff) < 0.25) {
+                this.currentAngle = this.targetAngle;
+                this.targetAngle = null;
+              } else {
+                this.currentAngle += diff * 0.14;
+              }
+            } else if (!this.prefersReducedMotion && !this.isPaused && !this.isDragging) {
+              this.currentAngle += this.speed;
+            }
+            this.drum.style.transform = `rotateY(${this.currentAngle}deg)`;
+
+            // Depth calculation: adjust opacity and interactions for front vs back tiles
+            const tiles = this.drum.querySelectorAll('.cylinder-tile');
+            tiles.forEach((tile, index) => {
+              const tileBaseAngle = index * this.angleStep;
+              let netAngle = (this.currentAngle + tileBaseAngle) % 360;
+              if (netAngle < 0) netAngle += 360;
+              const rad = (netAngle * Math.PI) / 180;
+              const zFactor = Math.cos(rad); // 1 = front, -1 = back
+
+              if (zFactor > 0.05) {
+                // Front hemisphere
+                tile.style.opacity = '1';
+                tile.style.filter = 'none';
+                tile.style.pointerEvents = 'auto';
+              } else {
+                // Back hemisphere: gentle atmospheric dimming
+                tile.style.opacity = '0.35';
+                tile.style.filter = 'blur(1.2px)';
+                tile.style.pointerEvents = 'none';
+              }
+            });
+
+            requestAnimationFrame(loop);
+          };
+          requestAnimationFrame(loop);
+        }
+      }
+
+      /* ========================================================================
+         POPUP MODAL CONTROLLER
+         Renders the set image, multiple gallery views, and comprehensive description.
+         ======================================================================== */
+      let currentCategory = 'corporate';
+      let currentProjectIndex = 0;
+      let currentImageIndex = 0;
+      let modalTriggerElement = null;
+
+      const modalEl = document.getElementById('projectModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalPrevBtn = document.getElementById('modalPrevProjectBtn');
+      const modalNextBtn = document.getElementById('modalNextProjectBtn');
+
+      const modalSuit = document.getElementById('modalSuitEmblem');
+      const modalCounter = document.getElementById('modalIndexCounter');
+      const modalGalleryGrid = document.getElementById('modalGalleryGrid');
+      const imageLightbox = document.getElementById('imageLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxVideo = document.getElementById('lightboxVideo');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      const modalMeta = document.getElementById('modalMetaRow');
+      const modalClient = document.getElementById('modalClientText');
+      const modalYear = document.getElementById('modalYearText');
+      const modalTitle = document.getElementById('modalProjectTitle');
+      const modalRole = document.getElementById('modalProjectRole');
+      const modalDesc = document.getElementById('modalDescriptionText');
+      const modalSpecClient = document.getElementById('modalSpecClient');
+      const modalSpecDeliverables = document.getElementById('modalSpecDeliverables');
+      const modalTags = document.getElementById('modalTagsShelf');
+
+      function openLightbox(src, caption) {
+        if (!imageLightbox) return;
+        const isVideo = src.endsWith('.mp4') || src.endsWith('.webm');
+        if (isVideo) {
+          if (lightboxImg) lightboxImg.style.display = 'none';
+          if (lightboxVideo) {
+            lightboxVideo.style.display = 'block';
+            lightboxVideo.src = src;
+            lightboxVideo.play().catch(() => { });
+          }
+        } else {
+          if (lightboxVideo) {
+            lightboxVideo.pause();
+            lightboxVideo.style.display = 'none';
+          }
+          if (lightboxImg) {
+            lightboxImg.style.display = 'block';
+            lightboxImg.src = src;
+          }
+        }
+        lightboxCaption.innerHTML = caption || '';
+        imageLightbox.classList.add('is-active');
+        imageLightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        if (!imageLightbox) return;
+        if (lightboxVideo) {
+          lightboxVideo.pause();
+          lightboxVideo.currentTime = 0;
+        }
+        imageLightbox.classList.remove('is-active');
+        imageLightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      function openProjectModal(category, index) {
+        modalTriggerElement = document.activeElement;
+        currentCategory = category;
+        currentProjectIndex = index;
+        renderModalContent();
+
+        modalEl.classList.add('is-active');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeProjectModal() {
+        closeLightbox();
+        modalEl.classList.remove('is-active');
+        document.body.style.overflow = '';
+        if (modalTriggerElement && typeof modalTriggerElement.focus === 'function') {
+          modalTriggerElement.focus();
+        }
+      }
+
+      function renderModalContent() {
+        const list = PROJECTS_DATA[currentCategory];
+        const project = list[currentProjectIndex];
+        const isCorp = currentCategory === 'corporate';
+
+        // Suit & Theme
+        modalSuit.innerHTML = isCorp ? '&diams;' : '&hearts;';
+        modalSuit.style.color = isCorp ? 'var(--accent-gold)' : 'var(--accent-crimson)';
+        modalCounter.textContent = `PROJECT 0${currentProjectIndex + 1} / 0${list.length}`;
+
+        if (isCorp) {
+          modalMeta.classList.remove('modal-meta-row--pass');
+        } else {
+          modalMeta.classList.add('modal-meta-row--pass');
+        }
+
+        // Render All Project Images Together in the Gallery Grid
+        const imgCount = project.images.length;
+        const gridClass = project.galleryLayout === 'showcase-16x9'
+          ? 'modal-gallery-grid--showcase'
+          : (imgCount === 1
+            ? 'modal-gallery-grid--single'
+            : (imgCount === 2 ? 'modal-gallery-grid--double' : 'modal-gallery-grid--multi'));
+
+        modalGalleryGrid.className = `modal-gallery-grid ${gridClass}`;
+        modalGalleryGrid.innerHTML = project.images.map((imgSrc, imgIdx) => {
+          const caption = project.captions && project.captions[imgIdx] ? project.captions[imgIdx] : '';
+          const label = project.labels && project.labels[imgIdx] ? project.labels[imgIdx] : `Artwork 0${imgIdx + 1}`;
+          const passClass = !isCorp ? 'modal-gallery-card--pass' : '';
+          const suitIcon = isCorp ? '&#9670;' : '&#9829;';
+          const isVideo = imgSrc.endsWith('.mp4') || imgSrc.endsWith('.webm');
+
+          return `
+            <div class="modal-gallery-card ${passClass}" data-imgidx="${imgIdx}">
+              <div class="modal-gallery-card__frame">
+                ${isVideo ? `
+                  <video src="${imgSrc}" class="modal-gallery-card__video" autoplay loop muted playsinline></video>
+                  <span class="modal-gallery-card__zoom-hint" title="Click to expand video">&#x25B6;</span>
+                ` : `
+                  <img src="${imgSrc}" alt="${project.title} &mdash; ${label}" class="modal-gallery-card__img" loading="lazy" onerror="this.onerror=null; this.src='assets/deck-back.png';">
+                  <span class="modal-gallery-card__zoom-hint" title="Click to view full artwork">&#x26F6;</span>
+                `}
+              </div>
+              <div class="modal-gallery-card__info">
+                <div class="modal-gallery-card__header">
+                  <span class="modal-gallery-card__label">${suitIcon} ${label}</span>
+                  <span class="modal-gallery-card__index">${imgIdx + 1} / ${imgCount}</span>
+                </div>
+                ${caption ? `<p class="modal-gallery-card__caption">${caption}</p>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Attach click listeners to cards to open full lightbox
+        const cards = modalGalleryGrid.querySelectorAll('.modal-gallery-card');
+        cards.forEach(card => {
+          card.addEventListener('click', () => {
+            const idx = parseInt(card.dataset.imgidx, 10);
+            if (!isNaN(idx) && project.images[idx]) {
+              openLightbox(project.images[idx], project.captions && project.captions[idx] ? project.captions[idx] : project.title);
+            }
+          });
+        });
+
+        // Content & Narrative
+        modalClient.textContent = project.client.toUpperCase();
+        modalYear.textContent = project.year;
+        modalTitle.textContent = project.title;
+        modalRole.textContent = project.role;
+        modalDesc.textContent = project.description;
+
+        // Specs Grid
+        modalSpecClient.textContent = project.specs.client;
+        modalSpecDeliverables.textContent = project.specs.deliverables;
+
+        // Tags
+        modalTags.innerHTML = project.tags
+          .map(t => `<span class="modal-tag">${t}</span>`)
+          .join('');
+      }
+
+      function prevModalProject() {
+        const list = PROJECTS_DATA[currentCategory];
+        currentProjectIndex = (currentProjectIndex - 1 + list.length) % list.length;
+        renderModalContent();
+      }
+
+      function nextModalProject() {
+        const list = PROJECTS_DATA[currentCategory];
+        currentProjectIndex = (currentProjectIndex + 1) % list.length;
+        renderModalContent();
+      }
+
+      // Modal & Lightbox Event Listeners
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (imageLightbox) {
+        imageLightbox.addEventListener('click', (e) => {
+          if (e.target === imageLightbox) closeLightbox();
+        });
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
+      if (modalPrevBtn) modalPrevBtn.addEventListener('click', prevModalProject);
+      if (modalNextBtn) modalNextBtn.addEventListener('click', nextModalProject);
+
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeProjectModal();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (imageLightbox && imageLightbox.classList.contains('is-active')) {
+          if (e.key === 'Escape') {
+            e.stopPropagation();
+            closeLightbox();
+            return;
+          }
+        }
+        if (!modalEl.classList.contains('is-active')) return;
+        if (e.key === 'Escape') closeProjectModal();
+        if (e.key === 'ArrowLeft') prevModalProject();
+        if (e.key === 'ArrowRight') nextModalProject();
+      });
+
+      /* ========================================================================
+         INITIALIZATION
+         ======================================================================== */
+      function setupMobileNav() {
+        const toggle = document.getElementById('mobileMenuToggle');
+        const drawer = document.getElementById('mobileNavDrawer');
+        if (!toggle || !drawer) return;
+
+        function setDrawerState(isOpen) {
+          toggle.setAttribute('aria-expanded', String(isOpen));
+          drawer.setAttribute('aria-hidden', String(!isOpen));
+          drawer.classList.toggle('is-open', isOpen);
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          setDrawerState(!isOpen);
+        });
+
+        drawer.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => setDrawerState(false));
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+            setDrawerState(false);
+            toggle.focus();
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 740 && drawer.classList.contains('is-open')) {
+            setDrawerState(false);
+          }
+        });
+      }
+
+      function initProjectsPage() {
+        setupMobileNav();
+
+        // Hide center nav pill and blur backdrop on scroll
+        const navLinks = document.querySelector('.site-nav__links');
+        const siteNav = document.querySelector('.site-nav');
+        const corpPill = document.querySelector('.switcher-pill--corp');
+        const passPill = document.querySelector('.switcher-pill--pass');
+        const passSection = document.getElementById('passion');
+        const scrollThreshold = 50;
+
+        function updateActiveSwitcher() {
+          if (!corpPill || !passPill || !passSection) return;
+          const passTop = passSection.getBoundingClientRect().top;
+          const isPass = passTop <= window.innerHeight * 0.45;
+          corpPill.classList.toggle('is-active', !isPass);
+          passPill.classList.toggle('is-active', isPass);
+        }
+
+        if (corpPill && passPill) {
+          corpPill.addEventListener('click', () => {
+            corpPill.classList.add('is-active');
+            passPill.classList.remove('is-active');
+          });
+          passPill.addEventListener('click', () => {
+            passPill.classList.add('is-active');
+            corpPill.classList.remove('is-active');
+          });
+        }
+
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > scrollThreshold) {
+            if (navLinks) navLinks.classList.add('is-hidden');
+            if (siteNav) siteNav.classList.add('is-scrolled');
+          } else {
+            if (navLinks) navLinks.classList.remove('is-hidden');
+            if (siteNav) siteNav.classList.remove('is-scrolled');
+          }
+          updateActiveSwitcher();
+        }, { passive: true });
+
+        // Corporate 3D Cylinder
+        new CylinderCarousel({
+          category: 'corporate',
+          stageId: 'corpStage',
+          drumId: 'corpDrum'
+        });
+
+        // Passion 3D Cylinder
+        new CylinderCarousel({
+          category: 'passion',
+          stageId: 'passStage',
+          drumId: 'passDrum'
+        });
+
+        // Check URL hash (#corporate or #passion) on landing
+        if (window.location.hash) {
+          const target = document.querySelector(window.location.hash);
+          if (target) {
+            setTimeout(() => {
+              target.scrollIntoView({ behavior: 'smooth' });
+              updateActiveSwitcher();
+            }, 250);
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initProjectsPage);
+      } else {
+        initProjectsPage();
+      }
+    })();
+  </script>
+</body>
+
+</html>

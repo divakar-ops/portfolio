@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="vernBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E0B0A"/>
+      <stop offset="50%" stop-color="#1A1310"/>
+      <stop offset="100%" stop-color="#090706"/>
+    </linearGradient>
+    <linearGradient id="verGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#vernBg)"/>
+
+  <!-- Ornate Gilded Book Cover & Spine -->
+  <g transform="translate(240, 60)">
+    <!-- Book Cover -->
+    <rect width="320" height="380" rx="8" fill="#1C1410" stroke="url(#verGold)" stroke-width="2"/>
+    <rect x="12" y="12" width="296" height="356" rx="6" fill="none" stroke="rgba(252,211,77,0.3)" stroke-width="1"/>
+
+    <!-- Spine Indentation -->
+    <line x1="40" y1="0" x2="40" y2="380" stroke="rgba(0,0,0,0.5)" stroke-width="6"/>
+    <line x1="43" y1="0" x2="43" y2="380" stroke="url(#verGold)" stroke-width="1"/>
+
+    <!-- Corner Ornaments (Letterpress flourishes) -->
+    <g stroke="url(#verGold)" stroke-width="1.5" fill="none">
+      <path d="M 60 40 Q 60 70, 90 70"/>
+      <circle cx="60" cy="40" r="3" fill="#FCD34D"/>
+      <path d="M 280 40 Q 280 70, 250 70"/>
+      <circle cx="280" cy="40" r="3" fill="#FCD34D"/>
+      <path d="M 60 340 Q 60 310, 90 310"/>
+      <circle cx="60" cy="340" r="3" fill="#FCD34D"/>
+      <path d="M 280 340 Q 280 310, 250 310"/>
+      <circle cx="280" cy="340" r="3" fill="#FCD34D"/>
+    </g>
+
+    <!-- Center Debossed Seal / Medallion -->
+    <circle cx="175" cy="190" r="75" fill="#140E0B" stroke="url(#verGold)" stroke-width="2"/>
+    <circle cx="175" cy="190" r="68" fill="none" stroke="rgba(252,211,77,0.4)" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <text x="175" y="165" fill="#FCD34D" font-family="'Cormorant Garamond', serif" font-size="14" font-style="italic" text-anchor="middle">AN</text>
+    <text x="175" y="195" fill="#F7F5F0" font-family="'Syne', sans-serif" font-size="20" font-weight="800" letter-spacing="0.1em" text-anchor="middle">ALMANAC</text>
+    <text x="175" y="218" fill="#FCD34D" font-family="'Cormorant Garamond', serif" font-size="13" font-style="italic" text-anchor="middle">OF LOST VERNACULARS</text>
+
+    <!-- Bottom details -->
+    <text x="175" y="320" fill="#9E9EA7" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" letter-spacing="0.2em" text-anchor="middle">HAND-BOUND LETTERPRESS EDITION</text>
+    <text x="175" y="335" fill="#686772" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" text-anchor="middle">DEBOSSED GOLD FOIL &middot; 100 COPIES</text>
+  </g>
+
+  <!-- Left Side Annotations -->
+  <g transform="translate(60, 210)">
+    <text x="0" y="0" fill="#FCD34D" font-family="'Syne', sans-serif" font-size="18" font-weight="700">PRINTED ARTIFACT</text>
+    <text x="0" y="22" fill="#9E9EA7" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">TRADITIONAL BOOK ARTS</text>
+    <text x="0" y="42" fill="#686772" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">ARCHIVAL COTTON PAPER</text>
+  </g>
+</svg>
