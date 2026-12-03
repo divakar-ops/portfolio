@@ -1,10 +1,13 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Divakar &mdash; Visual Designer &amp; Art Director</title>
-  <meta name="description" content="Portfolio of Divakar, a multidisciplinary graphic designer and art director specializing in brand identity systems, typography, and visual storytelling.">
+  <meta name="description"
+    content="Portfolio of Divakar, a multidisciplinary graphic designer and art director specializing in brand identity systems, typography, and visual storytelling.">
   <meta name="theme-color" content="#0A0A0C">
   <meta name="color-scheme" content="dark light">
 
@@ -15,12 +18,15 @@
   <meta property="og:site_name" content="Divakar Studio">
 
   <!-- Monogram Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0C'/%3E%3Cpath d='M22 16h12c8.8 0 16 6.2 16 16s-7.2 16-16 16H22V16zm7 25h5c5 0 9-3.6 9-9s-4-9-9-9h-5v18z' fill='%23D4AF37'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0C'/%3E%3Cpath d='M22 16h12c8.8 0 16 6.2 16 16s-7.2 16-16 16H22V16zm7 25h5c5 0 9-3.6 9-9s-4-9-9-9h-5v18z' fill='%23D4AF37'/%3E%3C/svg%3E">
 
   <!-- Google Fonts: Plus Jakarta Sans (Body & Editorial) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet">
 
   <!-- GSAP 3 & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -32,27 +38,6 @@
       font-family: 'Momo Trust Display';
       src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
       font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Momo Trust Display';
-      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Momo Trust Display';
-      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Momo Trust Display';
-      src: url('assets/fonts/MomoTrustDisplay-Regular.ttf') format('truetype');
-      font-weight: 800;
       font-style: normal;
       font-display: swap;
     }
@@ -111,7 +96,9 @@
       --duration-normal: 0.5s;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -165,13 +152,16 @@
     ::-webkit-scrollbar {
       width: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: var(--bg-dark);
     }
+
     ::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.15);
       border-radius: 99px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(212, 175, 55, 0.4);
     }
@@ -189,7 +179,8 @@
       cursor: pointer;
     }
 
-    img, svg {
+    img,
+    svg {
       display: block;
       max-width: 100%;
     }
@@ -268,7 +259,8 @@
       white-space: nowrap;
     }
 
-    .nav-item:hover, .nav-item.is-active {
+    .nav-item:hover,
+    .nav-item.is-active {
       color: var(--text-primary);
     }
 
@@ -562,7 +554,7 @@
       width: auto;
       max-width: 100%;
       aspect-ratio: 0.58;
-      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
     }
 
     .portrait-upload-tag {
@@ -610,8 +602,6 @@
       gap: 0.55rem;
       background: rgba(255, 255, 255, 0.96);
       border: 1px solid rgba(10, 10, 12, 0.16);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       padding: 0.65rem 1.25rem;
       border-radius: 99px;
       font-family: var(--font-body);
@@ -660,6 +650,7 @@
       border: 1px solid rgba(255, 255, 255, 0.4);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
+
     .whisper-badge--punchline .whisper-dot {
       display: none;
     }
@@ -730,16 +721,38 @@
       filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
     }
 
-    .shadow-slot-1 .shadow-img { object-position: right top; }
-    .shadow-slot-2 .shadow-img { object-position: right bottom; }
-    .shadow-slot-4 .shadow-img { object-position: left bottom; }
-    .shadow-slot-5 .shadow-img { object-position: left top; }
+    .shadow-slot-1 .shadow-img {
+      object-position: right top;
+    }
+
+    .shadow-slot-2 .shadow-img {
+      object-position: right bottom;
+    }
+
+    .shadow-slot-4 .shadow-img {
+      object-position: left bottom;
+    }
+
+    .shadow-slot-5 .shadow-img {
+      object-position: left top;
+    }
 
     /* Transform origins centered at each silhouette's body/pivot for realistic expansion */
-    .shadow-slot-1 { transform-origin: 83% 25%; }
-    .shadow-slot-2 { transform-origin: 78% 72%; }
-    .shadow-slot-4 { transform-origin: 24% 75%; }
-    .shadow-slot-5 { transform-origin: 15% 25%; }
+    .shadow-slot-1 {
+      transform-origin: 83% 25%;
+    }
+
+    .shadow-slot-2 {
+      transform-origin: 78% 72%;
+    }
+
+    .shadow-slot-4 {
+      transform-origin: 24% 75%;
+    }
+
+    .shadow-slot-5 {
+      transform-origin: 15% 25%;
+    }
 
     /* The Crowd Whispers Layer (Positioned Above Each Silhouette's Head) */
     .crowd-whispers-stage {
@@ -760,10 +773,33 @@
     }
 
     /* Precise placement directly above each silhouette's head */
-    #cWhisper1 { top: 9%;  left: 83%; transform: translate(-50%, -100%); opacity: 0; }
-    #cWhisper2 { top: 46%; left: 77%; transform: translate(-50%, -100%); opacity: 0; }
-    #cWhisper4 { top: 49%; left: 24%; transform: translate(-50%, -100%); opacity: 0; }
-    #cWhisper5 { top: 10%; left: 15%; transform: translate(-50%, -100%); opacity: 0; }
+    #cWhisper1 {
+      top: 9%;
+      left: 83%;
+      transform: translate(-50%, -100%);
+      opacity: 0;
+    }
+
+    #cWhisper2 {
+      top: 46%;
+      left: 77%;
+      transform: translate(-50%, -100%);
+      opacity: 0;
+    }
+
+    #cWhisper4 {
+      top: 49%;
+      left: 24%;
+      transform: translate(-50%, -100%);
+      opacity: 0;
+    }
+
+    #cWhisper5 {
+      top: 10%;
+      left: 15%;
+      transform: translate(-50%, -100%);
+      opacity: 0;
+    }
 
     /* Cinematic Blackout Overlay */
     .cinematic-blackout {
@@ -887,13 +923,33 @@
     }
 
     @keyframes scrollPulse {
-      0%, 100% { transform: scaleY(0.4); opacity: 0.3; transform-origin: top; }
-      50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+
+      0%,
+      100% {
+        transform: scaleY(0.4);
+        opacity: 0.3;
+        transform-origin: top;
+      }
+
+      50% {
+        transform: scaleY(1);
+        opacity: 1;
+        transform-origin: top;
+      }
     }
 
     @keyframes arrowBounce {
-      0%, 100% { transform: translateY(0); opacity: 0.5; }
-      50% { transform: translateY(6px); opacity: 1; }
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: translateY(6px);
+        opacity: 1;
+      }
     }
 
     /* ==========================================================================
@@ -919,7 +975,6 @@
       height: min(420px, 60vh);
       background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 45%, transparent 75%);
       pointer-events: none;
-      filter: blur(40px);
     }
 
     .statement-container {
@@ -972,8 +1027,17 @@
     }
 
     @keyframes statusBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.35;
+        transform: scale(0.85);
+      }
     }
 
     .statement-lead {
@@ -1155,7 +1219,6 @@
       transform: translateX(-50%);
       pointer-events: none;
       z-index: 1;
-      filter: blur(10px);
     }
 
     /* Physical Layered Deck Stack (Simulates 52 compressed playing cards) */
@@ -1196,7 +1259,7 @@
       position: absolute;
       inset: -1px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(0,0,0,0.2) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(0, 0, 0, 0.2) 100%);
       pointer-events: none;
     }
 
@@ -1205,15 +1268,28 @@
       inset: 0;
       border-radius: 10px;
       background: #FAF8F2;
-      border: 1px solid rgba(0,0,0,0.12);
+      border: 1px solid rgba(0, 0, 0, 0.12);
     }
-    .deck-stack-sheet:nth-child(1) { transform: translate(0, 0) rotate(-0.2deg); }
-    .deck-stack-sheet:nth-child(2) { transform: translate(0.4px, 1.5px) rotate(0.25deg); }
-    .deck-stack-sheet:nth-child(3) { transform: translate(-0.4px, 3px) rotate(-0.1deg); }
-    .deck-stack-sheet:nth-child(4) { transform: translate(0, 4.5px) rotate(0.1deg); }
+
+    .deck-stack-sheet:nth-child(1) {
+      transform: translate(0, 0) rotate(-0.2deg);
+    }
+
+    .deck-stack-sheet:nth-child(2) {
+      transform: translate(0.4px, 1.5px) rotate(0.25deg);
+    }
+
+    .deck-stack-sheet:nth-child(3) {
+      transform: translate(-0.4px, 3px) rotate(-0.1deg);
+    }
+
+    .deck-stack-sheet:nth-child(4) {
+      transform: translate(0, 4.5px) rotate(0.1deg);
+    }
+
     .deck-stack-sheet:nth-child(5) {
       transform: translate(0, 6px) rotate(0deg);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     }
 
     /* Individual Interactive Playing Card */
@@ -1341,7 +1417,7 @@
       inset: 0;
       pointer-events: none;
       border-radius: inherit;
-      background: linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.06) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0.06) 100%);
       opacity: 0.6;
       mix-blend-mode: soft-light;
       z-index: 15;
@@ -1371,8 +1447,16 @@
       letter-spacing: 0.02em;
     }
 
-    .card-corner-index--tl { top: 7px; left: 8px; }
-    .card-corner-index--br { bottom: 7px; right: 8px; transform: rotate(180deg); }
+    .card-corner-index--tl {
+      top: 7px;
+      left: 8px;
+    }
+
+    .card-corner-index--br {
+      bottom: 7px;
+      right: 8px;
+      transform: rotate(180deg);
+    }
 
     .card-pip {
       font-size: clamp(0.95rem, 1.35vw, 1.25rem);
@@ -1380,8 +1464,13 @@
       line-height: 1;
     }
 
-    .suit-spades { color: #16161C; }
-    .suit-hearts { color: #B3191F; }
+    .suit-spades {
+      color: #16161C;
+    }
+
+    .suit-hearts {
+      color: #B3191F;
+    }
 
     /* Center Double-Ended Court Figure Slot */
     .card-court-figure {
@@ -1445,9 +1534,8 @@
       bottom: -44px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(22, 22, 28, 0.9);
+      background: rgba(22, 22, 28, 0.94);
       border: 1px solid var(--border-medium);
-      backdrop-filter: blur(12px);
       color: var(--text-primary);
       padding: 0.35rem 0.85rem;
       border-radius: 99px;
@@ -1486,13 +1574,22 @@
       display: none;
     }
 
-    @media (hover: none), (max-width: 900px) {
+    @media (hover: none),
+    (max-width: 900px) {
       .deck-touch-cue {
         display: inline-flex;
         align-items: center;
       }
+
       .card-view-hint {
         display: none;
+      }
+
+      .portrait-figure-img,
+      #heroPortraitSlot .portrait-figure-img,
+      .jack-middle-figure img,
+      .jack-flank-figure img {
+        filter: none;
       }
     }
 
@@ -1686,9 +1783,11 @@
         min-height: 100dvh;
         max-height: none;
       }
+
       .modal-head {
         padding: 0.9rem 1.25rem;
       }
+
       .modal-grid-body {
         grid-template-columns: 1fr;
         padding: 1.25rem;
@@ -1780,6 +1879,7 @@
       border-bottom: 1px solid var(--accent-gold);
       transition: color var(--duration-fast);
     }
+
     .direct-link-row a:hover {
       color: var(--accent-gold);
     }
@@ -1851,7 +1951,8 @@
       color: var(--text-muted);
     }
 
-    .luxury-input, .luxury-textarea {
+    .luxury-input,
+    .luxury-textarea {
       width: 100%;
       font-family: inherit;
       background: #181820;
@@ -1863,7 +1964,8 @@
       transition: all var(--duration-fast);
     }
 
-    .luxury-input:focus, .luxury-textarea:focus {
+    .luxury-input:focus,
+    .luxury-textarea:focus {
       outline: none;
       border-color: var(--accent-gold);
       background: #1C1C26;
@@ -1929,9 +2031,11 @@
         gap: 1.1rem;
         padding: 0.42rem 1.05rem;
       }
+
       .nav-item {
         font-size: 0.72rem;
       }
+
       .deck-stage {
         --deck-card-w: clamp(170px, 24vw, 220px);
       }
@@ -1949,6 +2053,7 @@
         grid-template-columns: 1fr;
         gap: 2.5rem;
       }
+
       .statement-lead {
         text-align: left;
       }
@@ -1958,6 +2063,7 @@
       .site-nav__links {
         display: none;
       }
+
       .nav-menu-toggle {
         display: inline-flex;
       }
@@ -2006,10 +2112,29 @@
         object-fit: contain;
       }
 
-      .shadow-slot-1 { top: 14%; right: -4vw; transform-origin: 88% 36%; }
-      .shadow-slot-2 { bottom: 0; right: -17vw; transform-origin: 84% 76%; }
-      .shadow-slot-4 { bottom: 0; left: -17vw; transform-origin: 16% 76%; }
-      .shadow-slot-5 { top: 13%; left: -4vw; transform-origin: 12% 36%; }
+      .shadow-slot-1 {
+        top: 14%;
+        right: -4vw;
+        transform-origin: 88% 36%;
+      }
+
+      .shadow-slot-2 {
+        bottom: 0;
+        right: -17vw;
+        transform-origin: 84% 76%;
+      }
+
+      .shadow-slot-4 {
+        bottom: 0;
+        left: -17vw;
+        transform-origin: 16% 76%;
+      }
+
+      .shadow-slot-5 {
+        top: 13%;
+        left: -4vw;
+        transform-origin: 12% 36%;
+      }
 
       /* Soften the lower edge of the top silhouettes so their cropped
          shoulders fade instead of ending in a hard horizontal cut. */
@@ -2021,10 +2146,37 @@
 
       /* Keep all crowd whispers in the clear band above the portrait so
          they never sit on the child's face on narrow screens. */
-      #cWhisper5 { top: max(84px, 10%); left: 3%; right: auto; bottom: auto; transform: none; }
-      #cWhisper1 { top: max(84px, 13%); right: 3%; left: auto; bottom: auto; transform: none; }
-      #cWhisper4 { top: auto; bottom: calc(30.3vw + 8px); left: 3%; right: auto; transform: none; }
-      #cWhisper2 { top: auto; bottom: calc(31.9vw + 8px); right: 3%; left: auto; transform: none; }
+      #cWhisper5 {
+        top: max(84px, 10%);
+        left: 3%;
+        right: auto;
+        bottom: auto;
+        transform: none;
+      }
+
+      #cWhisper1 {
+        top: max(84px, 13%);
+        right: 3%;
+        left: auto;
+        bottom: auto;
+        transform: none;
+      }
+
+      #cWhisper4 {
+        top: auto;
+        bottom: calc(30.3vw + 8px);
+        left: 3%;
+        right: auto;
+        transform: none;
+      }
+
+      #cWhisper2 {
+        top: auto;
+        bottom: calc(31.9vw + 8px);
+        right: 3%;
+        left: auto;
+        transform: none;
+      }
 
       .jack-middle-figure {
         height: min(72svh, 134vw);
@@ -2077,10 +2229,12 @@
         padding: 0.36rem 0.75rem;
         max-width: calc(100vw - 1.5rem);
       }
+
       .whisper-badge--punchline {
         font-size: clamp(0.84rem, 3.6vw, 1.02rem);
         padding: 0.6rem 1.2rem;
       }
+
       /* Lift the opening whispers above the portrait so they never sit on the face */
       #whisper1 {
         top: auto;
@@ -2088,12 +2242,14 @@
         right: 1rem;
         left: auto;
       }
+
       #whisper2 {
         top: auto;
         bottom: calc(100% + 0.5rem);
         right: 1rem;
         left: auto;
       }
+
       /* Crowd whispers stay in the clear band above the portrait on phones;
          tablets (601px+) keep the original edge placement. */
       #cWhisper5 {
@@ -2103,6 +2259,7 @@
         right: auto;
         transform: none;
       }
+
       #cWhisper1 {
         top: max(84px, 13%);
         bottom: auto;
@@ -2110,6 +2267,7 @@
         left: auto;
         transform: none;
       }
+
       #cWhisper4 {
         top: 22%;
         bottom: auto;
@@ -2117,6 +2275,7 @@
         right: auto;
         transform: none;
       }
+
       #cWhisper2 {
         top: max(30%, 250px);
         bottom: auto;
@@ -2124,6 +2283,7 @@
         left: auto;
         transform: none;
       }
+
       .scroll-indicator {
         bottom: 1rem;
         right: 0.9rem;
@@ -2136,9 +2296,11 @@
         border: 1px solid rgba(10, 10, 12, 0.08);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
       }
+
       .scroll-indicator__line {
         height: 24px;
       }
+
       .colophon-footer {
         flex-direction: column;
         align-items: flex-start;
@@ -2160,6 +2322,7 @@
       .btn-lux {
         padding: 0.5rem 0.95rem;
       }
+
       .whisper-badge {
         font-size: 0.64rem;
         padding: 0.32rem 0.64rem;
@@ -2172,10 +2335,12 @@
         padding-top: 0.65rem;
         padding-bottom: 0.65rem;
       }
+
       .hero-bg-watermark {
         top: 14%;
         bottom: auto;
       }
+
       .portrait-slot {
         height: 76svh;
         max-height: 76svh;
@@ -2185,84 +2350,112 @@
         right: auto;
         transform: translateX(-50%);
       }
+
       .whisper-badge {
         font-size: 0.72rem;
         padding: 0.35rem 0.75rem;
       }
+
       #whisper1 {
         top: 12%;
         bottom: auto;
         left: calc(50% + clamp(75px, 13vw, 160px));
         right: auto;
       }
+
       #whisper2 {
         top: 26%;
         bottom: auto;
         left: calc(50% + clamp(85px, 15vw, 180px));
         right: auto;
       }
-      #cWhisper1, #cWhisper5 { top: 14%; }
-      #cWhisper2 { top: 52%; }
-      #cWhisper4 { top: 54%; }
+
+      #cWhisper1,
+      #cWhisper5 {
+        top: 14%;
+      }
+
+      #cWhisper2 {
+        top: 52%;
+      }
+
+      #cWhisper4 {
+        top: 54%;
+      }
+
       .jack-middle-figure {
         height: 76svh;
         max-height: 76svh;
       }
+
       .jack-flank-figure {
         height: 72svh;
         max-height: 72svh;
       }
+
       .jack-flank--right {
         height: 72.5svh;
         max-height: 72.5svh;
       }
+
       #whisperCurrent1 {
         top: 14%;
         bottom: auto;
         left: calc(50% + clamp(70px, 12vw, 150px));
         right: auto;
       }
+
       #whisperCurrent2 {
         top: 22%;
         bottom: auto;
         right: calc(50% + clamp(70px, 12vw, 150px));
         left: auto;
       }
+
       #whisperCurrent3 {
         bottom: 5%;
         padding: 0.45rem 1rem;
         font-size: 0.85rem;
       }
+
       .scroll-indicator {
         bottom: 0.75rem;
         right: 1rem;
         gap: 0.25rem;
       }
+
       .scroll-indicator__line {
         height: 18px;
       }
+
       .deck-stage {
         --deck-card-w: clamp(105px, 24vh, 160px);
         --deck-center-y: calc(50% + 42px);
       }
+
       .card-waist-ribbon {
         width: calc(100% - 10px);
         padding: 2px 3px;
       }
+
       .card-waist-ribbon span {
         font-size: 0.44rem;
         letter-spacing: 0.04em;
       }
+
       .deck-section-header {
         top: 4rem;
       }
+
       .deck-title {
         font-size: clamp(1.5rem, 4vw, 2.2rem);
       }
+
       .deck-subtitle {
         font-size: 0.82rem;
         margin-top: 0.2rem;
       }
+
       .deck-touch-cue {
         bottom: 0.5rem;
         padding: 0.25rem 0.75rem;
@@ -2280,6 +2473,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Film Grain Atmosphere Overlay -->
@@ -2303,12 +2497,24 @@
       <div class="site-nav__cta">
         <a href="assets/Divakar-Resume.pdf" download="Divakar-Resume.pdf" class="btn-lux" aria-label="Download Resume">
           Resume
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
         </a>
       </div>
-      <button type="button" class="nav-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
-        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      <button type="button" class="nav-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="mobileNavDrawer">
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
       </button>
     </div>
   </header>
@@ -2335,7 +2541,8 @@
     </nav>
     <div class="mobile-nav-footer">
       <span>Visual Designer &amp; Art Director</span>
-      <a href="assets/Divakar-Resume.pdf" download="Divakar-Resume.pdf" style="color: var(--accent-gold); font-weight: 600;">Download Resume &darr;</a>
+      <a href="assets/Divakar-Resume.pdf" download="Divakar-Resume.pdf"
+        style="color: var(--accent-gold); font-weight: 600;">Download Resume &darr;</a>
     </div>
   </div>
 
@@ -2361,7 +2568,7 @@
              -------------------------------------------------------------------- -->
         <div class="portrait-slot" id="heroPortraitSlot">
           <div class="portrait-placeholder-render" id="portraitSlot1Content">
-            <img src="assets/hero-photo.png" alt="Childhood portrait of Divakar" class="portrait-figure-img">
+            <img src="assets/hero-photo.png" alt="Childhood portrait of Divakar" class="portrait-figure-img" fetchpriority="high" decoding="async">
           </div>
           <div class="portrait-contact-shadow" aria-hidden="true"></div>
 
@@ -2383,17 +2590,17 @@
         <div class="phase-two-stage" id="phaseTwoStage" aria-hidden="true">
           <!-- Left Flanking Figure (emerges from behind middle on Step 7) -->
           <div class="jack-flank-figure jack-flank--left" id="jackFigureLeft">
-            <img src="assets/left-cutout.png" alt="Divakar alternate craft" class="portrait-figure-img">
+            <img src="assets/left-cutout.png" alt="Divakar alternate craft" class="portrait-figure-img" decoding="async">
           </div>
 
           <!-- Right Flanking Figure (emerges from behind middle on Step 7) -->
           <div class="jack-flank-figure jack-flank--right" id="jackFigureRight">
-            <img src="assets/right-cutout.png" alt="Divakar alternate craft" class="portrait-figure-img">
+            <img src="assets/right-cutout.png" alt="Divakar alternate craft" class="portrait-figure-img" decoding="async">
           </div>
 
           <!-- Middle Center Figure (covers 80% screen height vertically) -->
           <div class="jack-middle-figure" id="jackFigureMiddle">
-            <img src="assets/middle-cutout.png" alt="Divakar current portrait" class="portrait-figure-img">
+            <img src="assets/middle-cutout.png" alt="Divakar current portrait" class="portrait-figure-img" decoding="async">
             <div class="portrait-contact-shadow" aria-hidden="true"></div>
           </div>
 
@@ -2419,16 +2626,16 @@
              -------------------------------------------------------------------- -->
         <div class="silhouettes-stage" id="silhouettesLayer" aria-hidden="true">
           <div class="shadow-figure shadow-slot-1" id="shadowSil1">
-            <img src="assets/Shadow-1.png" alt="Doctor shadow silhouette" class="shadow-img" draggable="false">
+            <img src="assets/Shadow-1.png" alt="Doctor shadow silhouette" class="shadow-img" draggable="false" decoding="async">
           </div>
           <div class="shadow-figure shadow-slot-2" id="shadowSil2">
-            <img src="assets/Shadow-2.png" alt="Engineer shadow silhouette" class="shadow-img" draggable="false">
+            <img src="assets/Shadow-2.png" alt="Engineer shadow silhouette" class="shadow-img" draggable="false" decoding="async">
           </div>
           <div class="shadow-figure shadow-slot-4" id="shadowSil4">
-            <img src="assets/Shadow-4.png" alt="Lawyer shadow silhouette" class="shadow-img" draggable="false">
+            <img src="assets/Shadow-4.png" alt="Lawyer shadow silhouette" class="shadow-img" draggable="false" decoding="async">
           </div>
           <div class="shadow-figure shadow-slot-5" id="shadowSil5">
-            <img src="assets/Shadow-5.png" alt="Accountant shadow silhouette" class="shadow-img" draggable="false">
+            <img src="assets/Shadow-5.png" alt="Accountant shadow silhouette" class="shadow-img" draggable="false" decoding="async">
           </div>
         </div>
 
@@ -2478,7 +2685,9 @@
       <div class="statement-ambient-glow" aria-hidden="true"></div>
       <div class="statement-container">
         <p class="statement-lead" id="statementLead">
-          An experienced Graphic Designer with over a year of expertise in creating engaging content for platforms like Instagram, LinkedIn, and Facebook, designing logos, brochures, and motion graphics, and effectively communicating with clients to understand their vision and deliver tailored creative solutions.
+          An experienced Graphic Designer with over a year of expertise in creating engaging content for platforms like
+          Instagram, LinkedIn, and Facebook, designing logos, brochures, and motion graphics, and effectively
+          communicating with clients to understand their vision and deliver tailored creative solutions.
         </p>
 
         <!-- Tactile Craft Matrix -->
@@ -2488,21 +2697,24 @@
               <span class="pillar-symbol">&diams;</span>
               <span class="pillar-label">Social Content</span>
             </div>
-            <p class="pillar-desc">Engaging, audience-tested creative systems designed for Instagram, LinkedIn &amp; Facebook.</p>
+            <p class="pillar-desc">Engaging, audience-tested creative systems designed for Instagram, LinkedIn &amp;
+              Facebook.</p>
           </div>
           <div class="pillar-card">
             <div class="pillar-top">
               <span class="pillar-symbol">&diams;</span>
               <span class="pillar-label">Brand &amp; Collateral</span>
             </div>
-            <p class="pillar-desc">Distinctive logos, editorial brochures, and tactile brand collateral with lasting presence.</p>
+            <p class="pillar-desc">Distinctive logos, editorial brochures, and tactile brand collateral with lasting
+              presence.</p>
           </div>
           <div class="pillar-card">
             <div class="pillar-top">
               <span class="pillar-symbol">&diams;</span>
               <span class="pillar-label">Motion Graphics</span>
             </div>
-            <p class="pillar-desc">Dynamic animated visuals and tailored creative solutions aligned with client visions.</p>
+            <p class="pillar-desc">Dynamic animated visuals and tailored creative solutions aligned with client visions.
+            </p>
           </div>
         </div>
 
@@ -2538,7 +2750,7 @@
             <div class="deck-stack-sheet"></div>
             <div class="deck-stack-sheet">
               <div class="real-card-back" style="border:none;">
-                <img src="assets/deck-back.png" alt="Playing Card Deck Back" class="card-rendered-img">
+                <img src="assets/deck-back.jpg" alt="Playing Card Deck Back" class="card-rendered-img" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
@@ -2546,19 +2758,20 @@
           <!-- ------------------------------------------------------------------
                CARD 1: CLASSIC JACK OF DIAMONDS (CORPORATE WORK)
                ------------------------------------------------------------------ -->
-          <div class="real-card-wrapper" id="cardSpades" role="button" tabindex="0" aria-label="Classic Jack of Diamonds: Open Corporate Work Projects">
+          <div class="real-card-wrapper" id="cardSpades" role="button" tabindex="0"
+            aria-label="Classic Jack of Diamonds: Open Corporate Work Projects">
             <div class="real-card-inner">
               <div class="card-glare" aria-hidden="true"></div>
 
               <!-- Card Back -->
               <div class="real-card-back">
-                <img src="assets/deck-back.png" alt="Playing card back" class="card-rendered-img">
+                <img src="assets/deck-back.jpg" alt="Playing card back" class="card-rendered-img" loading="lazy" decoding="async">
               </div>
 
               <!-- Card Face: Classic Jack of Diamonds -->
               <div class="real-card-face">
                 <div class="card-linen-texture" aria-hidden="true"></div>
-                <img src="assets/card-diamonds.png" alt="Classic Jack of Diamonds Card" class="card-rendered-img">
+                <img src="assets/card-diamonds.jpg" alt="Classic Jack of Diamonds Card" class="card-rendered-img" loading="lazy" decoding="async">
 
                 <!-- Gilded Waist Ribbon -->
                 <div class="card-waist-ribbon card-waist-ribbon--diamonds">
@@ -2572,19 +2785,20 @@
           <!-- ------------------------------------------------------------------
                CARD 2: CRISP JACK OF HEARTS (PASSION PROJECTS)
                ------------------------------------------------------------------ -->
-          <div class="real-card-wrapper" id="cardHearts" role="button" tabindex="0" aria-label="Crisp Jack of Hearts: Open Passion Projects">
+          <div class="real-card-wrapper" id="cardHearts" role="button" tabindex="0"
+            aria-label="Crisp Jack of Hearts: Open Passion Projects">
             <div class="real-card-inner">
               <div class="card-glare" aria-hidden="true"></div>
 
               <!-- Card Back -->
               <div class="real-card-back">
-                <img src="assets/deck-back.png" alt="Playing card back" class="card-rendered-img">
+                <img src="assets/deck-back.jpg" alt="Playing card back" class="card-rendered-img" loading="lazy" decoding="async">
               </div>
 
               <!-- Card Face: Crisp Jack of Hearts -->
               <div class="real-card-face">
                 <div class="card-linen-texture" aria-hidden="true"></div>
-                <img src="assets/card-hearts.png" alt="Crisp Jack of Hearts Playing Card" class="card-rendered-img">
+                <img src="assets/card-hearts.jpg" alt="Crisp Jack of Hearts Playing Card" class="card-rendered-img" loading="lazy" decoding="async">
 
                 <!-- Gilded Waist Ribbon -->
                 <div class="card-waist-ribbon card-waist-ribbon--crimson">
@@ -2615,7 +2829,8 @@
             </div>
             <h2 class="contact-headline">Let&rsquo;s create something timeless.</h2>
             <p class="contact-lead">
-              Available for visual identity systems, bespoke editorial direction, brand strategy, and select collaborative inquiries.
+              Available for visual identity systems, bespoke editorial direction, brand strategy, and select
+              collaborative inquiries.
             </p>
 
             <div class="direct-links-stack">
@@ -2623,7 +2838,8 @@
                 <span style="color: var(--accent-gold); font-size: 0.9em;">&rarr;</span>
                 <a href="mailto:divakarb13@gmail.com" id="contactEmail">divakarb13@gmail.com</a>
               </div>
-              <div class="direct-link-row" style="font-family: var(--font-body); font-size: var(--fs-base); color: var(--text-muted);">
+              <div class="direct-link-row"
+                style="font-family: var(--font-body); font-size: var(--fs-base); color: var(--text-muted);">
                 <span id="contactLocation">Mumbai, India &middot; Worldwide Remote</span>
               </div>
             </div>
@@ -2650,7 +2866,8 @@
               </div>
               <div class="luxury-input-group">
                 <label for="formDetails" class="luxury-label">Project Scope &amp; Timeline</label>
-                <textarea id="formDetails" class="luxury-textarea" placeholder="Describe your vision, goals, and anticipated timeline..." required></textarea>
+                <textarea id="formDetails" class="luxury-textarea"
+                  placeholder="Describe your vision, goals, and anticipated timeline..." required></textarea>
               </div>
               <button type="submit" class="btn-submit">Dispatch Message &rarr;</button>
             </form>
@@ -2708,53 +2925,61 @@
       <!-- Card Back Art: Intricate Luxury Guilloche Fine Engraving & Medallion -->
       <symbol id="card-back-engraving" viewBox="0 0 200 280">
         <!-- Parchment border margin -->
-        <rect width="200" height="280" fill="#FAF8F2"/>
+        <rect width="200" height="280" fill="#FAF8F2" />
         <!-- Outer hairline border -->
-        <rect x="6" y="6" width="188" height="268" rx="6" fill="none" stroke="#C89828" stroke-width="1"/>
-        <rect x="8" y="8" width="184" height="264" rx="5" fill="#0C0D12"/>
+        <rect x="6" y="6" width="188" height="268" rx="6" fill="none" stroke="#C89828" stroke-width="1" />
+        <rect x="8" y="8" width="184" height="264" rx="5" fill="#0C0D12" />
 
         <!-- Complex Guilloche Geometric Mesh -->
         <pattern id="guillocheMesh" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M0 10 Q5 0 10 10 T20 10 M10 0 Q20 5 10 10 T10 20 M0 0 L20 20 M20 0 L0 20" stroke="#1D202D" stroke-width="0.6" fill="none"/>
-          <circle cx="10" cy="10" r="5" stroke="#C89828" stroke-width="0.4" fill="none" opacity="0.45"/>
-          <circle cx="10" cy="10" r="2" fill="#C89828" opacity="0.3"/>
+          <path d="M0 10 Q5 0 10 10 T20 10 M10 0 Q20 5 10 10 T10 20 M0 0 L20 20 M20 0 L0 20" stroke="#1D202D"
+            stroke-width="0.6" fill="none" />
+          <circle cx="10" cy="10" r="5" stroke="#C89828" stroke-width="0.4" fill="none" opacity="0.45" />
+          <circle cx="10" cy="10" r="2" fill="#C89828" opacity="0.3" />
         </pattern>
-        <rect x="10" y="10" width="180" height="260" rx="4" fill="url(#guillocheMesh)"/>
+        <rect x="10" y="10" width="180" height="260" rx="4" fill="url(#guillocheMesh)" />
 
         <!-- Ornate Gold Filigree Inner Frame -->
-        <rect x="13" y="13" width="174" height="254" rx="4" fill="none" stroke="#C89828" stroke-width="1.2"/>
-        <rect x="16" y="16" width="168" height="248" rx="3" fill="none" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="2 2"/>
+        <rect x="13" y="13" width="174" height="254" rx="4" fill="none" stroke="#C89828" stroke-width="1.2" />
+        <rect x="16" y="16" width="168" height="248" rx="3" fill="none" stroke="#D4AF37" stroke-width="0.5"
+          stroke-dasharray="2 2" />
 
         <!-- Corner Ornate Acanthus Flourishes -->
         <g stroke="#C89828" stroke-width="1" fill="none">
           <!-- Top Left -->
-          <path d="M18 36 C22 28 28 22 36 18 M20 28 C26 24 28 22 36 20 M24 38 C28 32 32 28 38 24"/>
+          <path d="M18 36 C22 28 28 22 36 18 M20 28 C26 24 28 22 36 20 M24 38 C28 32 32 28 38 24" />
           <!-- Top Right -->
-          <path d="M182 36 C178 28 172 22 164 18 M180 28 C174 24 172 22 164 20 M176 38 C172 32 168 28 162 24"/>
+          <path d="M182 36 C178 28 172 22 164 18 M180 28 C174 24 172 22 164 20 M176 38 C172 32 168 28 162 24" />
           <!-- Bottom Left -->
-          <path d="M18 244 C22 252 28 258 36 262 M20 252 C26 256 28 258 36 260 M24 242 C28 248 32 252 38 256"/>
+          <path d="M18 244 C22 252 28 258 36 262 M20 252 C26 256 28 258 36 260 M24 242 C28 248 32 252 38 256" />
           <!-- Bottom Right -->
-          <path d="M182 244 C178 252 172 258 164 262 M180 252 C174 256 172 258 164 260 M176 242 C172 248 168 252 162 256"/>
+          <path
+            d="M182 244 C178 252 172 258 164 262 M180 252 C174 256 172 258 164 260 M176 242 C172 248 168 252 162 256" />
         </g>
 
         <!-- Symmetrical Mandala / Radial Center Medallion -->
-        <circle cx="100" cy="140" r="44" fill="#0C0D12" stroke="#C89828" stroke-width="1.5"/>
-        <circle cx="100" cy="140" r="41" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="2 2"/>
-        <circle cx="100" cy="140" r="38" fill="none" stroke="#C89828" stroke-width="0.8"/>
-        
+        <circle cx="100" cy="140" r="44" fill="#0C0D12" stroke="#C89828" stroke-width="1.5" />
+        <circle cx="100" cy="140" r="41" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="2 2" />
+        <circle cx="100" cy="140" r="38" fill="none" stroke="#C89828" stroke-width="0.8" />
+
         <!-- Radiant Star Rays -->
         <g stroke="#C89828" stroke-width="0.6" opacity="0.65">
-          <line x1="100" y1="98" x2="100" y2="103"/><line x1="100" y1="177" x2="100" y2="182"/>
-          <line x1="58" y1="140" x2="63" y2="140"/><line x1="137" y1="140" x2="142" y2="140"/>
-          <line x1="70" y1="110" x2="74" y2="114"/><line x1="130" y1="170" x2="126" y2="166"/>
-          <line x1="130" y1="110" x2="126" y2="114"/><line x1="70" y1="170" x2="74" y2="166"/>
+          <line x1="100" y1="98" x2="100" y2="103" />
+          <line x1="100" y1="177" x2="100" y2="182" />
+          <line x1="58" y1="140" x2="63" y2="140" />
+          <line x1="137" y1="140" x2="142" y2="140" />
+          <line x1="70" y1="110" x2="74" y2="114" />
+          <line x1="130" y1="170" x2="126" y2="166" />
+          <line x1="130" y1="110" x2="126" y2="114" />
+          <line x1="70" y1="170" x2="74" y2="166" />
         </g>
 
-        <circle cx="100" cy="140" r="30" fill="#111219" stroke="#C89828" stroke-width="1.8"/>
-        <circle cx="100" cy="140" r="26" fill="none" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="1.5 1.5"/>
+        <circle cx="100" cy="140" r="30" fill="#111219" stroke="#C89828" stroke-width="1.8" />
+        <circle cx="100" cy="140" r="26" fill="none" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="1.5 1.5" />
 
         <!-- Engraved Monogram "D" -->
-        <text x="100" y="152" font-family="'Momo Trust Display', 'Plus Jakarta Sans', sans-serif" font-size="34" font-weight="700" fill="#E2BD56" text-anchor="middle" letter-spacing="0.02em">D</text>
+        <text x="100" y="152" font-family="'Momo Trust Display', 'Plus Jakarta Sans', sans-serif" font-size="34"
+          font-weight="700" fill="#E2BD56" text-anchor="middle" letter-spacing="0.02em">D</text>
       </symbol>
 
     </defs>
@@ -3276,7 +3501,7 @@
         img.onerror = function () {
           // If image does not exist yet, render realistic studio silhouette
           container.innerHTML = createStudioSilhouette(type, `Add your photo (${src})`);
-          
+
           // Wire up upload button
           const btn = container.querySelector('.portrait-upload-tag');
           const fileInput = document.getElementById(inputId);
@@ -3644,7 +3869,7 @@
           // STEP 6: Silhouettes increase massively until covering the whole screen black before next section
           storyTL.addLabel('blackout')
             .to('.shadow-figure', {
-              scale: 6.8,
+              scale: 3.6,
               duration: 1.4,
               ease: 'power2.in'
             })
@@ -3867,7 +4092,7 @@
           worksGrid.innerHTML = data.map(item => `
             <article class="work-item-card">
               <div class="work-item-card__visual">
-                ${item.image ? `<img src="${item.image}" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; display:block;">` : `
+                ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">` : `
                 <svg width="100%" height="100%" viewBox="0 0 320 200" preserveAspectRatio="none">
                   <rect width="320" height="200" fill="${item.accent}" opacity="0.08"/>
                   <circle cx="160" cy="100" r="45" fill="none" stroke="${item.accent}" stroke-width="1.2" opacity="0.4"/>
@@ -3942,4 +4167,5 @@
     })();
   </script>
 </body>
+
 </html>

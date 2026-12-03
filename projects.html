@@ -2620,7 +2620,7 @@
 
             tile.innerHTML = `
               <div class="tile-full-visual">
-                <img src="${project.images[0]}" alt="${project.title} project card" class="tile-full-img" loading="lazy" onerror="this.onerror=null; this.src='assets/deck-back.png';">
+                <img src="${project.images[0]}" alt="${project.title} project card" class="tile-full-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/deck-back.jpg';">
                 <div class="tile-pip ${suitClass}" aria-hidden="true">${suitIcon}</div>
                 <div class="tile-card-scrim">
                   <div class="tile-card-meta">
@@ -2933,7 +2933,7 @@
                   <video src="${imgSrc}" class="modal-gallery-card__video" autoplay loop muted playsinline></video>
                   <span class="modal-gallery-card__zoom-hint" title="Click to expand video">&#x25B6;</span>
                 ` : `
-                  <img src="${imgSrc}" alt="${project.title} &mdash; ${label}" class="modal-gallery-card__img" loading="lazy" onerror="this.onerror=null; this.src='assets/deck-back.png';">
+                  <img src="${imgSrc}" alt="${project.title} &mdash; ${label}" class="modal-gallery-card__img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/deck-back.jpg';">
                   <span class="modal-gallery-card__zoom-hint" title="Click to view full artwork">&#x26F6;</span>
                 `}
               </div>
