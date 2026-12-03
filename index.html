@@ -3615,6 +3615,19 @@
         setupProfileStatement();
         setupStoryTimeline();
         setupDeckInteractions();
+
+        // Re-align hash target after GSAP ScrollTrigger pin spacers are created
+        if (window.location.hash && window.location.hash !== '#heroStoryWrapper') {
+          const target = document.querySelector(window.location.hash);
+          if (target) {
+            const alignToHash = () => {
+              if (window.ScrollTrigger) ScrollTrigger.refresh();
+              target.scrollIntoView({ behavior: 'instant', block: 'start' });
+            };
+            requestAnimationFrame(() => requestAnimationFrame(alignToHash));
+            window.addEventListener('load', alignToHash, { once: true });
+          }
+        }
       }
 
       /* ===== 4.5 PRACTICE PROFILE STATEMENT DYNAMIC KINETIC ANIMATION ===== */
