@@ -135,6 +135,40 @@
       }
     }
 
+    /* Passion cylinder has 4 tiles (90deg apart); tighten its radius slightly while scaling perspective proportionally so tile height stays identical */
+    .archive-section--pass .cylinder-stage {
+      --cylinder-radius: 305px;
+      --stage-perspective: 1079px;
+    }
+
+    @media (max-width: 1024px) {
+      .archive-section--pass .cylinder-stage {
+        --cylinder-radius: 240px;
+        --stage-perspective: 900px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .archive-section--pass .cylinder-stage {
+        --cylinder-radius: 180px;
+        --stage-perspective: 843px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .archive-section--pass .cylinder-stage {
+        --cylinder-radius: 150px;
+        --stage-perspective: 769px;
+      }
+    }
+
+    @media (max-height: 560px) and (orientation: landscape) {
+      .archive-section--pass .cylinder-stage {
+        --cylinder-radius: 180px;
+        --stage-perspective: 825px;
+      }
+    }
+
     *,
     *::before,
     *::after {
@@ -2427,76 +2461,34 @@
             tags: ['YouTube Thumbnails', 'Art Direction', 'Photo Manipulation', 'Typography', 'Podcast Packaging']
           },
           {
-            id: 'pass-concrete',
-            title: 'Concrete Poetry Exhibition',
-            client: 'Gallery Poddar',
-            year: '2023',
-            role: 'Print & Spatial Installation',
-            category: 'passion',
-            accent: '#E63946',
-            images: [
-              'assets/projects/passion-concrete.svg',
-              'assets/projects/passion-concrete-detail.svg'
-            ],
-            captions: [
-              'Primary Visual &middot; Silkscreen Posters Triptych & Architectural Overprints',
-              'Detailed Specification &middot; Spatial Exhibition Hanging at Gallery Poddar'
-            ],
-            labels: ['Poster Triptych', 'Exhibition Wall'],
-            description: 'A 12-poster series and gallery installation exploring brutalist municipal infrastructure through overprinted spot colors, geometric structural forms, and typographic concrete poetry grids. Exhibited over three weeks at Gallery Poddar, printed on 300gsm recycled archival kraft card.',
-            specs: {
-              client: 'Gallery Exhibition',
-              deliverables: '12 A1 Silkscreen Posters, Exhibition Catalogue'
-            },
-            tags: ['Posters', 'Exhibition Design', 'Concrete Poetry', 'Serigraphy', 'Brutalism']
-          },
-          {
-            id: 'pass-nocturne',
-            title: 'Kala Ghoda Nocturne Series',
-            client: 'Personal Art Direction',
-            year: '2024',
-            role: 'Analog Film Photography & Photo Essays',
-            category: 'passion',
-            accent: '#E63946',
-            images: [
-              'assets/projects/passion-nocturne.svg',
-              'assets/projects/passion-nocturne-detail.svg'
-            ],
-            captions: [
-              'Primary Visual &middot; 6x7 Medium Format Negative & Night Light Streaks',
-              'Detailed Specification &middot; Contact Sheet Darkroom Proofs (Frames 07, 08, 09)'
-            ],
-            labels: ['Medium Format Frame', 'Contact Sheet Proofs'],
-            description: 'A nocturnal photographic essay exploring Victorian Gothic and Art Deco architectural silhouettes across Mumbai’s heritage arts precinct after midnight. Captured exclusively on medium-format 120 black-and-white film using long exposures that trace passing taxi headlights against centuries-old stone facades.',
-            specs: {
-              client: 'Personal Visual Direction',
-              deliverables: 'Silver Gelatin Darkroom Prints, Slipcased Zine'
-            },
-            tags: ['Film Photography', '120 Medium Format', 'Silver Gelatin', 'Night Architecture', 'Editorial']
-          },
-          {
-            id: 'pass-vernaculars',
-            title: 'Almanac of Lost Vernaculars',
-            client: 'Self-Published Book',
+            id: 'pass-football',
+            title: 'Football Editorial Posters',
+            client: 'Sports Poster Series',
             year: '2025',
-            role: 'Hand-Bound Letterpress & Foil Edition',
+            role: 'Sports Art Direction & Photo Manipulation',
             category: 'passion',
-            accent: '#E63946',
+            accent: '#F5C518',
             images: [
-              'assets/projects/passion-vernaculars.svg',
-              'assets/projects/passion-vernaculars-detail.svg'
+              'assets/projects/passion-football-ozil-guler.jpg',
+              'assets/projects/passion-football-mourinho-madrid.jpg',
+              'assets/projects/passion-football-ronaldo-1000.jpg'
             ],
             captions: [
-              'Primary Visual &middot; Hand-Bound Gilded Leather Spine & Debossed Seal',
-              'Detailed Specification &middot; Open Interior Spread & 1948 Woodcut Akshara'
+              'Real Madrid Tribute &middot; "Feels Like He Never Left" Mesut Ozil &amp; Arda Guler Composite Poster',
+              'UEFA Champions League Concept &middot; "Real Madrid &middot; Jose Mourinho" ft. Mbappe, Bellingham &amp; Guler',
+              'Al Nassr Milestone Poster &middot; "Road to 1000 Goals" Cristiano Ronaldo (987 Goals Done)'
             ],
-            labels: ['Book Cover & Spine', 'Interior Spread Specimen'],
-            description: 'A hand-bound bibliographic volume documenting vanishing sign-painting scripts, cinema hoarding typography, and tinplate lithography across peninsular India. Featuring debossed gold foil stamping on Nigerian goatskin leather spines and hand-set wood-type letterpress title pages, numbered in a strictly limited run of 100 copies.',
+            labels: [
+              'Feels Like He Never Left',
+              'Mourinho · Real Madrid',
+              'Road to 1000 Goals'
+            ],
+            description: 'A self-initiated football poster and sports art direction series celebrating iconic club narratives and milestone chases. Each composition pairs multi-layered photo manipulation, dramatic stadium atmosphere, and textured typographic hierarchy across Real Madrid and Al Nassr visual tributes.',
             specs: {
-              client: 'Independent Book Arts Studio',
-              deliverables: 'Hand-Bound Hardcover Book, Slipcase, Woodcuts'
+              client: 'Personal Sports Art Direction',
+              deliverables: 'Editorial Sports Posters, Photo Composites, Typography Treatments'
             },
-            tags: ['Bookbinding', 'Letterpress', 'Sign Painting', 'Vernacular Typography', 'Archival Edition']
+            tags: ['Sports Posters', 'Photo Manipulation', 'Art Direction', 'Typography', 'Football']
           }
         ]
       };
